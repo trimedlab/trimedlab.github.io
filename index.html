@@ -427,6 +427,10 @@
     .contact-item p, .contact-item a { font-size: 1.15rem; color: white; text-decoration: none; transition: color 0.3s; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
     .contact-item a:hover { color: #93c5fd; }
     .contact-item .map-link { display: inline-block; margin-top: 0.65rem; font-size: 0.95rem; color: #93c5fd; }
+    .campus-map {
+      display: block; width: 100%; height: 280px; margin-top: 1rem;
+      border: 0; border-radius: 8px; background: #0f172a;
+    }
     .travel strong {
       display: block; color: #93c5fd; font-size: 0.8rem; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; margin: 1rem 0 0.35rem;
@@ -623,6 +627,7 @@
       .team-grid { grid-template-columns: 1fr; gap: 2rem; }
       .gallery-grid { grid-template-columns: 1fr; }
       .contact { padding: 6rem 1.5rem; }
+      .campus-map { height: 220px; }
       .contact-grid { gap: 3rem; }
       .contact-info h2 { font-size: 2.5rem; }
       .research { padding: 6rem 1.5rem; }
@@ -1250,6 +1255,7 @@
           <h4><span class="en">Address</span><span class="zh">地址</span></h4>
           <p><span class="en">Graduate Institute of Medical Sciences<br>National Defense Medical University<br>No. 161, Sec. 6, Minquan E. Rd., Neihu District<br>Taipei 114201, Taiwan</span><span class="zh">醫學科學研究所<br>國防醫學大學<br>台北市內湖區民權東路六段161號<br>台北 114201，台灣</span></p>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E5%85%AD%E6%AE%B5161%E8%99%9F" target="_blank" rel="noopener noreferrer"><span class="en">Open in Google Maps</span><span class="zh">在 Google 地圖開啟</span></a>
+          <iframe class="campus-map" title="國防醫學大學 National Defense Medical University" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://maps.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E5%85%AD%E6%AE%B5161%E8%99%9F&amp;hl=zh-TW&amp;z=16&amp;output=embed"></iframe>
         </div>
         <div class="contact-item travel" data-animate>
           <h4><span class="en">Getting Here</span><span class="zh">交通方式</span></h4>

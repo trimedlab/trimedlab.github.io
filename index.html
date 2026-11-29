@@ -426,6 +426,18 @@
     }
     .contact-item p, .contact-item a { font-size: 1.15rem; color: white; text-decoration: none; transition: color 0.3s; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
     .contact-item a:hover { color: #93c5fd; }
+    .contact-item .map-link { display: inline-block; margin-top: 0.65rem; font-size: 0.95rem; color: #93c5fd; }
+    .travel strong {
+      display: block; color: #93c5fd; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; margin: 1rem 0 0.35rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+    .travel ul { margin: 0; padding-left: 1.15rem; }
+    .travel li {
+      font-size: 0.92rem; line-height: 1.55; color: white; margin-bottom: 0.4rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    }
+    .travel .travel-source { font-size: 0.85rem; margin-top: 0.85rem; }
     .contact-form {
       display: flex; flex-direction: column; gap: 1.75rem; opacity: 0;
       transform: translateY(40px); transition: all 1s 0.3s;
@@ -1237,6 +1249,47 @@
         <div class="contact-item" data-animate>
           <h4><span class="en">Address</span><span class="zh">地址</span></h4>
           <p><span class="en">Graduate Institute of Medical Sciences<br>National Defense Medical University<br>No. 161, Sec. 6, Minquan E. Rd., Neihu District<br>Taipei 114201, Taiwan</span><span class="zh">醫學科學研究所<br>國防醫學大學<br>台北市內湖區民權東路六段161號<br>台北 114201，台灣</span></p>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E5%85%AD%E6%AE%B5161%E8%99%9F" target="_blank" rel="noopener noreferrer"><span class="en">Open in Google Maps</span><span class="zh">在 Google 地圖開啟</span></a>
+        </div>
+        <div class="contact-item travel" data-animate>
+          <h4><span class="en">Getting Here</span><span class="zh">交通方式</span></h4>
+          <div>
+            <strong><span class="en">By car</span><span class="zh">開車</span></strong>
+            <ul>
+              <li><span class="en">National Highway 1 (Zhongshan Fwy.): Take the Neihu Chenggong Rd. exit, head north toward Neihu, continue to the Minquan E. Rd. / Chenggong Rd. intersection, then turn right and drive about 500 m. The university is on the left.</span><span class="zh">中山高：內湖成功路交流道出口下，往內湖方向往北走，直行至民權東路與成功路交叉口後，右轉約 500 公尺，左側即為國防醫學大學。</span></li>
+              <li><span class="en">National Highway 3: Take the Xizhi system south onto Hwy. 1 toward Taipei / Neihu, then the Neihu Chenggong Rd. exit (not the Nanjing E. Rd. exit). Head north toward Neihu to the Minquan E. Rd. / Chenggong Rd. intersection, then turn right about 500 m. The university is on the left.</span><span class="zh">北二高：汐止系統接中山高南下（臺北、內湖）方向，在內湖成功路交流道出口下（不要下南京東路出口），往內湖方向往北走，直行至民權東路與成功路交叉口，右轉約 500 公尺，左側即為國防醫學大學。</span></li>
+            </ul>
+          </div>
+          <div>
+            <strong><span class="en">By train</span><span class="zh">火車</span></strong>
+            <ul>
+              <li><span class="en">Taipei Station (TRA / HSR): Take the MRT Bannan (Blue) Line to Kunyang Station, then a taxi to the university (about NT$100), or bus Blue 36 to the university, or buses 284 / Blue 20 to Tri-Service General Hospital.</span><span class="zh">臺北站（臺鐵、高鐵）：搭乘捷運板南線（藍線）至昆陽站，下車後搭計程車至國防醫學大學（車資約 100 元）；或轉乘藍 36 至本校、284 或藍 20 至三軍總醫院。</span></li>
+              <li><span class="en">Songshan Station (TRA): Take bus 28 on Bade Rd. Sec. 4, or buses 284 / 286 on Songshan Rd., to Tri-Service General Hospital.</span><span class="zh">松山站（臺鐵）：於八德路四段搭乘 28，或於松山路搭乘 284、286，至三軍總醫院。</span></li>
+              <li><span class="en">Nangang Station (TRA / HSR): Take the Minquan Trunk Bus (formerly Red 32) on Nangang Rd. Sec. 1 to the university.</span><span class="zh">南港站（臺鐵、高鐵）：於南港路一段搭乘民權幹線（原紅 32）至本校。</span></li>
+            </ul>
+          </div>
+          <div>
+            <strong><span class="en">From Songshan Airport</span><span class="zh">松山機場</span></strong>
+            <ul>
+              <li><span class="en">Take bus 617 to Tri-Service General Hospital.</span><span class="zh">搭乘 617 路線公車至三軍總醫院。</span></li>
+            </ul>
+          </div>
+          <div>
+            <strong><span class="en">By bus</span><span class="zh">公車</span></strong>
+            <ul>
+              <li><span class="en">Near the university: Minquan Trunk (formerly Red 32), Blue 36, 284 Express, 617, 645, 903. Get off at “NDMU (Tennis Center)” and walk about 5 minutes.</span><span class="zh">國防醫學大學周邊：民權幹線（原紅 32）、藍 36、284 直、617、645、903。於「國防醫學大學（網球中心）」下車，步行約 5 分鐘。</span></li>
+              <li><span class="en">Near Tri-Service General Hospital: Mini 10, Mini 3, Blue 20, Blue 27, Brown 9, 214, 256, 278, 284, 551, 617, 630, 645, 652, 903. Get off at “National Defense Medical Center” and walk about 10 minutes.</span><span class="zh">三軍總醫院周邊：市民小巴 10、小 3、藍 20、藍 27、棕 9、214、256、278、284、551、617、630、645、652、903。於「國防醫學中心」下車，步行約 10 分鐘。</span></li>
+              <li><span class="en">Into the hospital: Mini 10, Blue 20, Blue 27, Red 29, 0 East, 28, 278, 284, 521, 551, 617, 645. Get off at “TSGH Neihu Station” (routed 08:00–21:30).</span><span class="zh">進入三軍總醫院：市民小巴 10、藍 20、藍 27、紅 29、0 東、28、278、284、521、551、617、645。於「三總內湖站」下車（繞駛時間 08:00–21:30）。</span></li>
+            </ul>
+          </div>
+          <div>
+            <strong><span class="en">By MRT</span><span class="zh">捷運</span></strong>
+            <ul>
+              <li><span class="en">Bannan (Blue) Line to Kunyang Station. Across the road, transfer to bus 284, Blue 20, or Blue 36 for Tri-Service General Hospital or the university.</span><span class="zh">板南線（藍線）至昆陽站。出站後於對向車道轉乘 284、藍 20 或藍 36，至三軍總醫院或國防醫學大學下車。</span></li>
+              <li><span class="en">Wenhu (Brown) Line to Neihu Station, then bus 284, 630, or the Nanjing Trunk (formerly Brown 9) to Tri-Service General Hospital.</span><span class="zh">文湖線（棕線）至內湖站，出站後轉乘 284、630 或南京幹線（原棕 9）至三軍總醫院下車。</span></li>
+            </ul>
+          </div>
+          <p class="travel-source"><a href="https://nmms-conf.ndmutsgh.edu.tw/traffic" target="_blank" rel="noopener noreferrer"><span class="en">University travel page</span><span class="zh">學校交通資訊頁</span></a></p>
         </div>
         <div class="contact-item" data-animate>
           <h4><span class="en">Email</span><span class="zh">電子郵件</span></h4>

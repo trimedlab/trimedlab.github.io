@@ -1524,6 +1524,14 @@
         statusEl.textContent = '';
       }
 
+      ['input', 'change'].forEach(function(evt) {
+        form.addEventListener(evt, function() {
+          if (statusEl.classList.contains('is-error') || statusEl.classList.contains('is-pending')) {
+            clearStatus();
+          }
+        });
+      });
+
       form.addEventListener('submit', function(e) {
         e.preventDefault();
         clearStatus();

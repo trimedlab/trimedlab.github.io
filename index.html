@@ -29,6 +29,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       -webkit-text-size-adjust: 100%;
@@ -404,21 +405,35 @@
     .team-member h4 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
     .team-member p { font-size: 0.9rem; opacity: 0.5; }
 
-    .contact { background: url('images/contact_bg.webp') center/cover no-repeat; padding: 10rem 3rem; position: relative; overflow: hidden; }
+    .contact { background: url('images/contact_bg.webp') center/cover no-repeat; padding: 10rem 3rem; position: relative; overflow: hidden; scroll-margin-top: 5.5rem; }
     .contact::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.45); z-index: 0; }
     .contact > .contact-grid { position: relative; z-index: 1; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; max-width: 1200px; margin: 0 auto; }
-    .contact-info h2 {
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "brand form"
+        "details form";
+      column-gap: 8rem;
+      row-gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .contact-brand { grid-area: brand; }
+    .contact-details { grid-area: details; }
+    .contact-form { grid-area: form; scroll-margin-top: 5.5rem; }
+    .contact-brand h2 {
       font-family: 'Playfair Display', 'Noto Sans TC', serif; font-size: 3.5rem; color: white;
       margin-bottom: 3rem; opacity: 0; transform: translateY(40px); transition: all 1s;
       text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.7);
     }
-    .contact-info h2.visible { opacity: 1; transform: translateY(0); }
+    .contact-brand h2.visible { opacity: 1; transform: translateY(0); }
     .contact-item { margin-bottom: 2.5rem; opacity: 0; transform: translateX(-20px); transition: all 0.6s; }
     .contact-item.visible { opacity: 1; transform: translateX(0); }
-    .contact-item:nth-child(2) { transition-delay: 0.1s; }
-    .contact-item:nth-child(3) { transition-delay: 0.2s; }
-    .contact-item:nth-child(4) { transition-delay: 0.3s; }
+    .contact-details .contact-item:nth-child(2) { transition-delay: 0.1s; }
+    .contact-details .contact-item:nth-child(3) { transition-delay: 0.2s; }
+    .contact-details .contact-item:nth-child(4) { transition-delay: 0.3s; }
     .contact-item h4 {
       font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
       color: #93c5fd; margin-bottom: 0.75rem;
@@ -657,7 +672,14 @@
       .about-image-wrapper > div > div { max-width: 100% !important; }
       .research-grid { grid-template-columns: 1fr; }
       .team-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "brand"
+          "form"
+          "details";
+        gap: 4rem;
+      }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
 @media (max-width: 768px) {
@@ -703,10 +725,11 @@
       .pub-number { font-size: 1.5rem; }
       .team-grid { grid-template-columns: 1fr; gap: 2rem; }
       .gallery-grid { grid-template-columns: 1fr; }
-      .contact { padding: 6rem 1.5rem; }
+      .contact { padding: 5rem 1.5rem; }
       .campus-map { height: 220px; }
-      .contact-grid { gap: 3rem; }
-      .contact-info h2 { font-size: 2.5rem; }
+      .contact-grid { gap: 2.25rem; }
+      .contact-logo { width: min(180px, 70%); margin-bottom: 1rem; }
+      .contact-brand h2 { font-size: 2.5rem; margin-bottom: 0.35rem; }
       .research { padding: 6rem 1.5rem; }
       .research-header h2 { font-size: 2.5rem; }
       .gallery-section { padding: 6rem 1.5rem; }
@@ -728,7 +751,7 @@
       .stat-number { font-size: 3rem; }
       .stat-card.funding-card { width: 280px; }
       .funding-card .stat-number { font-size: 1.35rem; }
-      .contact-info h2, .research-header h2, .gallery-header h2 { font-size: 2rem; }
+      .contact-brand h2, .research-header h2, .gallery-header h2 { font-size: 2rem; }
     }
     @media print {
       nav, .hamburger, .mobile-overlay, .scroll-indicator, .hero::before, footer { display: none !important; }
@@ -755,7 +778,7 @@
         transition-duration: 0.01ms !important; scroll-behavior: auto !important;
       }
       .hero-subtitle, .hero h1, .hero-tagline, .scroll-indicator { opacity: 1; transform: none; animation: none; }
-      .research-card, .gallery-item, .team-member, .pub-item, .section-label, .contact-item, .contact-form, .contact-info h2 {
+      .research-card, .gallery-item, .team-member, .pub-item, .section-label, .contact-item, .contact-form, .contact-brand h2 {
         opacity: 1; transform: none; transition: none;
       }
       .horizontal-track { animation: none; }
@@ -911,7 +934,7 @@
       <li><a href="#publications"><span class="en">Publications</span><span class="zh">論文</span></a></li>
       <li><a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a></li>
       <li><a href="team.html#teaching"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
-      <li><a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="#contact-form"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
       <li><a href="#donate"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
     </ul>
     <div class="lang-toggle">
@@ -933,7 +956,7 @@
       <li><a href="#publications" class="mobile-nav-link"><span class="en">Publications</span><span class="zh">論文</span></a></li>
       <li><a href="team.html" class="mobile-nav-link"><span class="en">Team</span><span class="zh">團隊</span></a></li>
       <li><a href="team.html#teaching" class="mobile-nav-link"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
-      <li><a href="#contact" class="mobile-nav-link"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="#contact-form" class="mobile-nav-link"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
       <li><a href="#donate" class="mobile-nav-link"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
     </ul>
     <div class="lang-toggle">
@@ -1394,7 +1417,7 @@
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               <span class="label"><span class="en">Email</span><span class="zh">電子郵件</span></span>
             </a>
-            <a class="collaborate-icon-link" href="#contact">
+            <a class="collaborate-icon-link" href="#contact-form">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
               <span class="label"><span class="en">Contact form</span><span class="zh">聯絡表單</span></span>
             </a>
@@ -1429,10 +1452,12 @@
 
   <section class="contact" id="contact">
     <div class="contact-grid">
-      <div class="contact-info">
+      <div class="contact-brand">
         <img class="contact-logo" src="images/trimed-logo.png?v=2k" alt="TriMED — Theranostic Research and Intelligent Medicine Lab">
         <span class="section-label" data-animate><span class="en">Contact</span><span class="zh">聯絡</span></span>
         <h2 data-animate><span class="en">Get in Touch</span><span class="zh">聯絡我們</span></h2>
+      </div>
+      <div class="contact-details">
         <div class="contact-item" data-animate>
           <h4><span class="en">Address</span><span class="zh">地址</span></h4>
           <p><span class="en">Graduate Institute of Medical Sciences<br>National Defense Medical University<br>No. 161, Sec. 6, Minquan E. Rd., Neihu District<br>Taipei 114201, Taiwan</span><span class="zh">醫學科學研究所<br>國防醫學大學<br>台北市內湖區民權東路六段161號<br>台北 114201，台灣</span></p>
@@ -1575,7 +1600,6 @@
 
     mobileNavLinks.forEach(function(link) {
       link.addEventListener('click', closeMobileMenu);
-      link.addEventListener('touchstart', function(e) { e.preventDefault(); closeMobileMenu(); window.location.href = this.href; }, { passive: false });
     });
 
     var navbar = document.getElementById('navbar');
@@ -1609,13 +1633,55 @@
       });
     }, 2000);
 
+    function revealSection(target) {
+      if (!target) return;
+      if (target.hasAttribute('data-animate')) target.classList.add('visible');
+      target.querySelectorAll('[data-animate]').forEach(function(el) {
+        el.classList.add('visible');
+      });
+    }
+
+    function scrollToHashTarget(href, updateHistory) {
+      if (!href || href.charAt(0) !== '#' || href.length < 2) return false;
+      var target = document.querySelector(href);
+      if (!target) return false;
+      revealSection(target);
+      if (href === '#contact' || href === '#contact-form') {
+        revealSection(document.getElementById('contact'));
+        revealSection(document.getElementById('contact-form'));
+      }
+      if (updateHistory) {
+        if (history.pushState) history.pushState(null, '', href);
+        else location.hash = href;
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+
     document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
       anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        var target = document.querySelector(this.getAttribute('href'));
-        if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        var href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        if (scrollToHashTarget(href, true)) e.preventDefault();
       });
     });
+
+    mobileNavLinks.forEach(function(link) {
+      link.addEventListener('touchstart', function(e) {
+        var href = this.getAttribute('href');
+        closeMobileMenu();
+        if (href && href.charAt(0) === '#' && href.length > 1 && scrollToHashTarget(href, true)) {
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        window.location.href = this.href;
+      }, { passive: false });
+    });
+
+    if (location.hash) {
+      scrollToHashTarget(location.hash, false);
+    }
 
     window.addEventListener('scroll', function() {
       var items = document.querySelectorAll('.gallery-item img');

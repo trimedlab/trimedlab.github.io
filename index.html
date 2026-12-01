@@ -522,6 +522,33 @@
       font-size: 1.05rem;
     }
     .form-status-body + .form-status-body { margin-top: 0.55rem; }
+    .form-status-promise {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+    .form-status-actions {
+      margin-top: 1rem;
+    }
+    .form-reset-btn {
+      appearance: none; -webkit-appearance: none;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.12);
+      color: inherit;
+      border-radius: 8px;
+      padding: 0.7rem 1.1rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .form-reset-btn:hover { background: rgba(255,255,255,0.2); }
     .form-status.is-success {
       background: rgba(6, 95, 70, 0.92);
       border-color: #4ade80;
@@ -1407,6 +1434,9 @@
           </div>
         </div>
         <button type="submit" class="submit-btn" id="contact-submit"><span><span class="en">Send Message</span><span class="zh">送出訊息</span></span></button>
+        <button type="button" class="form-reset-btn" id="contact-reset" hidden>
+          <span class="en">Send another message</span><span class="zh">再寫一則訊息</span>
+        </button>
       </form>
     </div>
   </section>
@@ -1525,7 +1555,8 @@
       var form = document.getElementById('contact-form');
       var statusEl = document.getElementById('contact-form-status');
       var submitBtn = document.getElementById('contact-submit');
-      if (!form || !statusEl || !submitBtn) return;
+      var resetBtn = document.getElementById('contact-reset');
+      if (!form || !statusEl || !submitBtn || !resetBtn) return;
 
       var FORM_ENDPOINT = 'https://formsubmit.co/ajax/johnnylin99@gmail.com';
       var DEST_EMAIL = 'johnnylin99@gmail.com';
@@ -1543,13 +1574,16 @@
         return '<span class="en">' + text.en + '</span><span class="zh">' + text.zh + '</span>';
       }
 
-      function setStatus(kind, title, bodyLines) {
+      function setStatus(kind, title, bodyLines, options) {
+        options = options || {};
         var html = '<p class="form-status-title">' + bilingual(title) + '</p>';
         (bodyLines || []).forEach(function(line) {
-          html += '<p class="form-status-body">' + bilingual(line) + '</p>';
+          var cls = line.promise ? 'form-status-body form-status-promise' : 'form-status-body';
+          html += '<p class="' + cls + '">' + bilingual(line) + '</p>';
         });
         statusEl.className = 'form-status is-visible is-' + kind;
         statusEl.innerHTML = html;
+        resetBtn.hidden = !options.showReset;
         try { statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
       }
 
@@ -1557,6 +1591,7 @@
         statusEl.className = 'form-status';
         statusEl.textContent = '';
         form.classList.remove('is-sent');
+        resetBtn.hidden = true;
       }
 
       function showSuccess(name) {
@@ -1564,19 +1599,21 @@
         setStatus(
           'success',
           {
-            en: 'Thank you, ' + safe + '!',
-            zh: '謝謝您，' + safe + '！'
+            en: 'Dear ' + safe + ', thank you for contacting TriMED Lab.',
+            zh: '親愛的 ' + safe + '，感謝您與 TriMED Lab 聯絡。'
           },
           [
             {
-              en: 'Your message has been sent successfully.',
-              zh: '您的訊息已成功送出。'
+              en: 'We have received your message.',
+              zh: '我們已收到您的訊息。'
             },
             {
               en: 'We will reply within 24 hours.',
-              zh: '我們將於 24 小時內回覆您。'
+              zh: '我們將於 24 小時內回覆您。',
+              promise: true
             }
-          ]
+          ],
+          { showReset: true }
         );
         form.classList.add('is-sent');
         form.reset();
@@ -1634,6 +1671,13 @@
         );
       }
 
+      resetBtn.addEventListener('click', function() {
+        clearStatus();
+        form.classList.remove('is-sent');
+        var nameInput = form.elements.namedItem('name');
+        if (nameInput && typeof nameInput.focus === 'function') nameInput.focus();
+      });
+
       ['input', 'change'].forEach(function(evt) {
         form.addEventListener(evt, function() {
           if (statusEl.classList.contains('is-error') || statusEl.classList.contains('is-pending') || statusEl.classList.contains('is-activation')) {
@@ -1683,6 +1727,7 @@
             name: name,
             email: email,
             message: message,
+            _replyto: email,
             _subject: 'TriMED Lab website contact from ' + name,
             _template: 'table',
             _captcha: 'false'

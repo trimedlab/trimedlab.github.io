@@ -794,6 +794,76 @@
     .join-email { font-size: 1.15rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.3s; }
     .join-email:hover { border-color: var(--accent); }
 
+    /* Collaborate / Get in touch */
+    .collaborate-cta {
+      margin-top: 4rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .collaborate-cta .section-label { margin-bottom: 1rem; }
+    .collaborate-cta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      line-height: 1.25;
+    }
+    .collaborate-lead {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin: 0 auto 1.75rem;
+      max-width: 560px;
+    }
+    .collaborate-icons {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .collaborate-icon-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-width: 140px;
+      padding: 1.15rem 1.35rem;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 12px;
+      background: var(--bg-alt);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s, color 0.3s;
+    }
+    .collaborate-icon-link svg {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      transition: transform 0.3s;
+    }
+    .collaborate-icon-link span.label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .collaborate-icon-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .collaborate-icon-link:hover svg { transform: translateY(-2px); }
+    .collaborate-icon-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* Donate */
     .donate { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); padding: 10rem 3rem; color: white; text-align: center; }
     .donate .section-label { color: rgba(255,255,255,0.4); }
@@ -823,6 +893,10 @@
       .join-content h2 { font-size: 2.4rem; }
       .join-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .join-card { padding: 1.75rem 1.25rem; }
+      .collaborate-cta { margin-top: 3rem; padding-top: 2.5rem; }
+      .collaborate-cta h3 { font-size: 1.55rem; }
+      .collaborate-icons { gap: 0.85rem; }
+      .collaborate-icon-link { min-width: 120px; padding: 1rem 1.1rem; }
       .donate-options { flex-direction: column; align-items: center; }
     }
   </style>
@@ -1306,6 +1380,29 @@
         <div class="join-cta" data-animate>
           <p><span class="en">Interested? Send your CV and research interests to</span><span class="zh">有興趣？請將您的履歷與研究興趣寄至</span></p>
           <a href="mailto:yslin@mail.ndmutsgh.edu.tw" class="join-email">yslin@mail.ndmutsgh.edu.tw</a>
+        </div>
+        <div class="collaborate-cta" data-animate>
+          <span class="section-label"><span class="en">Collaborate</span><span class="zh">合作</span></span>
+          <h3 id="collaborate-heading"><span class="en">Get in touch</span><span class="zh">取得聯繫</span></h3>
+          <p class="collaborate-lead">
+            <span class="en">For those interested in working together to advance the field.</span><span class="zh">歡迎有意共同推進本領域的夥伴與我們聯繫。</span>
+            <br>
+            <span class="en">The team is currently seeking collaborators to help advance this project.</span><span class="zh">本團隊目前誠摯尋求合作夥伴，共同推進此計畫。</span>
+          </p>
+          <div class="collaborate-icons" role="group" aria-labelledby="collaborate-heading">
+            <a class="collaborate-icon-link" href="mailto:yslin@mail.ndmutsgh.edu.tw">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span class="label"><span class="en">Email</span><span class="zh">電子郵件</span></span>
+            </a>
+            <a class="collaborate-icon-link" href="#contact">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <span class="label"><span class="en">Contact form</span><span class="zh">聯絡表單</span></span>
+            </a>
+            <a class="collaborate-icon-link" href="#contact">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span class="label"><span class="en">Phone</span><span class="zh">電話</span></span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

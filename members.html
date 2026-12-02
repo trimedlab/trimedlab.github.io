@@ -152,7 +152,7 @@
     }
 
     .members-shell {
-      max-width: 920px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
@@ -379,6 +379,216 @@
     }
     .how-to-list li { margin-bottom: 0.55rem; }
 
+    .orientation-preview {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .orientation-preview h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      color: var(--primary);
+    }
+    .orientation-preview ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .orientation-preview li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .orientation-preview .step-num {
+      flex-shrink: 0;
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.05rem;
+    }
+
+    .members-layout {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .members-toc {
+      position: sticky;
+      top: 5.5rem;
+      padding: 1rem 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .members-toc h2 {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.85rem;
+    }
+    .members-toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .members-toc a {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.35;
+      padding: 0.45rem 0.4rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      min-height: 0;
+      min-width: 0;
+    }
+    .members-toc a:hover {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--accent);
+    }
+    .members-toc .toc-num {
+      flex-shrink: 0;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.05rem;
+    }
+    .members-main { min-width: 0; }
+
+    .orient-path {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.1rem 0 0.5rem;
+    }
+    .orient-step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    a.orient-step:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+    .orient-step .step-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orient-step .step-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    .orient-step .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+    .orient-step.done-step .step-badge {
+      background: #0f172a;
+    }
+
+    .section-anchor {
+      scroll-margin-top: 6rem;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+    .section-kicker .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      font-size: 0.7rem;
+      letter-spacing: 0;
+    }
+
+    .form-tbd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin: 1rem 0 0.25rem;
+      padding: 0.85rem 1rem;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .form-tbd .tbd-badge {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+    }
+    .form-tbd strong { color: var(--text); font-weight: 600; }
+
     .gate-note {
       margin-top: 2rem;
       padding: 1rem 1.1rem;
@@ -387,6 +597,25 @@
       border: 1px solid var(--border);
       font-size: 0.85rem;
       color: var(--text-light);
+    }
+
+    @media (max-width: 860px) {
+      .members-layout {
+        grid-template-columns: 1fr;
+      }
+      .members-toc {
+        position: static;
+        top: auto;
+      }
+      .members-toc ol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.25rem 0.5rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .members-toc ol { grid-template-columns: 1fr; }
     }
 
     footer {
@@ -427,7 +656,8 @@
     }
 
     @media print {
-      nav, .hamburger, .mobile-overlay, footer, .members-toolbar, .login-panel { display: none !important; }
+      nav, .hamburger, .mobile-overlay, footer, .members-toolbar, .members-toc, .login-panel { display: none !important; }
+      .members-layout { display: block; }
     }
   </style>
 </head>
@@ -480,20 +710,20 @@
         <span class="section-label"><span class="en">Members</span><span class="zh">會員</span></span>
         <h1><span class="en">Lab Materials</span><span class="zh">實驗室教材</span></h1>
         <p id="hero-lead-logged-out">
-          <span class="en">Sign in to access onboarding materials and orientation downloads for TriMED Lab members.</span>
-          <span class="zh">登入後可存取 TriMED 實驗室會員專用的新進人員導覽與訓練教材下載。</span>
+          <span class="en">Sign in (step 1), then follow the orientation path: role expectations → checklist → agreements → downloads.</span>
+          <span class="zh">請先登入（步驟 1），再依導覽路徑完成：角色期待 → 檢核表 → 協議 → 下載。</span>
         </p>
         <p id="hero-lead-logged-in" hidden>
-          <span class="en">Role-scoped onboarding materials and orientation downloads for TriMED Lab members.</span>
-          <span class="zh">依角色顯示的 TriMED 實驗室新進導覽說明與訓練教材下載。</span>
+          <span class="en">Follow the numbered orientation path below. Materials are filtered to your lab role.</span>
+          <span class="zh">請依下方編號導覽路徑進行；教材會依您的實驗室角色篩選顯示。</span>
         </p>
       </header>
 
       <section id="login-view" class="login-panel" aria-labelledby="login-heading">
-        <h2 id="login-heading"><span class="en">Member login</span><span class="zh">會員登入</span></h2>
+        <h2 id="login-heading"><span class="en">1. Member login</span><span class="zh">1. 會員登入</span></h2>
         <p class="login-lead">
-          <span class="en">Enter your lab account and password.</span>
-          <span class="zh">請輸入實驗室帳號與密碼。</span>
+          <span class="en">Enter your lab account and password to unlock the rest of the orientation path.</span>
+          <span class="zh">請輸入實驗室帳號與密碼，以解鎖後續導覽步驟。</span>
         </p>
         <div id="login-error" class="login-error" role="alert">
           <span class="en">Incorrect account or password. Please try again.</span>
@@ -512,6 +742,15 @@
             <span class="en">Sign in</span><span class="zh">登入</span>
           </button>
         </form>
+        <div class="orientation-preview" aria-label="Orientation path preview">
+          <h3><span class="en">After you sign in</span><span class="zh">登入後請依序完成</span></h3>
+          <ol>
+            <li><span class="step-num">2</span><span class="en">Read role expectations for your track</span><span class="zh">閱讀您軌道的角色期待</span></li>
+            <li><span class="step-num">3</span><span class="en">Complete the shared onboarding checklist</span><span class="zh">完成共用到職檢核表</span></li>
+            <li><span class="step-num">4</span><span class="en">Fill and sign your research agreement</span><span class="zh">填寫並簽署研究協議</span></li>
+            <li><span class="step-num">5</span><span class="en">Download printable PDFs / editable DOCX</span><span class="zh">下載可列印 PDF／可編輯 DOCX</span></li>
+          </ol>
+        </div>
       </section>
 
       <section id="members-view" class="members-panel" hidden aria-labelledby="members-heading">
@@ -525,466 +764,535 @@
           </button>
         </div>
 
-        <div class="content-block en-block">
-          <h2 id="members-heading">Student Onboarding Pack</h2>
-          <p>English onboarding materials for trainees and research staff at TriMED Lab (NDMU / TSGH), supervised by <strong>Prof. Yen-Sheng (Johnny) Lin</strong>.</p>
-          <p class="muted" data-admin-copy>Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Research Coordinator (CRC), Research Engineer, and graduate / visiting collaborator. Reuse lab-wide docs; fill a blank template (or adapt a personalized pack) for agreements.</p>
-          <p class="muted" data-role-copy hidden>Showing materials for your track: <strong id="role-track-en">your role</strong>. Shared lab docs (checklist, data ethics, PMP) are included; other role packs stay hidden.</p>
-          <p class="muted">Traditional Chinese (Taiwan) materials are available via the 中 language toggle.</p>
+        <div class="members-layout">
+          <nav class="members-toc" aria-label="Members orientation navigation">
+            <h2><span class="en">On this page</span><span class="zh">本頁導覽</span></h2>
+            <ol>
+              <li><a href="#orientation"><span class="toc-num">1</span><span class="en">Orientation path</span><span class="zh">導覽路徑</span></a></li>
+              <li><a href="#expectations"><span class="toc-num">2</span><span class="en">Role expectations</span><span class="zh">角色期待</span></a></li>
+              <li><a href="#checklist"><span class="toc-num">3</span><span class="en">Checklist</span><span class="zh">檢核表</span></a></li>
+              <li><a href="#agreements"><span class="toc-num">4</span><span class="en">Agreements</span><span class="zh">協議</span></a></li>
+              <li><a href="#downloads"><span class="toc-num">5</span><span class="en">Downloads</span><span class="zh">下載</span></a></li>
+            </ol>
+          </nav>
 
-          <h3>Index</h3>
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>Document</th>
-                <th>Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a></td>
-                <td>Undergraduate researchers</td>
-              </tr>
-              <tr data-roles="masters">
-                <td><a href="members/docs/lab-expectations-masters.md">lab-expectations-masters.md</a></td>
-                <td>Master’s students (碩士班)</td>
-              </tr>
-              <tr data-roles="phd">
-                <td><a href="members/docs/lab-expectations-phd.md">lab-expectations-phd.md</a></td>
-                <td>PhD students (博士班)</td>
-              </tr>
-              <tr data-roles="postdoc">
-                <td><a href="members/docs/lab-expectations-postdoc.md">lab-expectations-postdoc.md</a></td>
-                <td>Postdoctoral fellows (博士後)</td>
-              </tr>
-              <tr data-roles="research-engineer">
-                <td><a href="members/docs/lab-expectations-research-engineer.md">lab-expectations-research-engineer.md</a></td>
-                <td>Research Engineers</td>
-              </tr>
-              <tr data-roles="crc">
-                <td><a href="members/docs/lab-expectations-clinical-research-coordinator.md">lab-expectations-clinical-research-coordinator.md</a></td>
-                <td>Clinical Research Coordinators (CRC)</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/lab-expectations-graduate.md">lab-expectations-graduate.md</a></td>
-                <td>Graduate / visiting collaborators (general)</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/onboarding-checklist.md">onboarding-checklist.md</a></td>
-                <td>Shared Day-1 / Week-1 / Month-1 checklist</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/data-ethics-and-compute.md">data-ethics-and-compute.md</a></td>
-                <td>IRB, de-identification, residency, air-gap, approved tools</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/pmp-aligned-lab-practices.md">pmp-aligned-lab-practices.md</a></td>
-                <td>PMP® ECO–aligned lab habits (People / Process / Business Environment)</td>
-              </tr>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a></td>
-                <td>Personalized undergrad pack (Edeline)</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a></td>
-                <td>Personalized graduate/collaborator pack (Alexander)</td>
-              </tr>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a></td>
-                <td>Blank undergrad agreement</td>
-              </tr>
-              <tr data-roles="masters">
-                <td><a href="members/docs/templates/masters-research-agreement.md">masters-research-agreement.md</a></td>
-                <td>Blank master’s agreement</td>
-              </tr>
-              <tr data-roles="phd">
-                <td><a href="members/docs/templates/phd-research-agreement.md">phd-research-agreement.md</a></td>
-                <td>Blank PhD agreement</td>
-              </tr>
-              <tr data-roles="postdoc">
-                <td><a href="members/docs/templates/postdoc-research-agreement.md">postdoc-research-agreement.md</a></td>
-                <td>Blank postdoc agreement</td>
-              </tr>
-              <tr data-roles="research-engineer">
-                <td><a href="members/docs/templates/research-engineer-agreement.md">research-engineer-agreement.md</a></td>
-                <td>Blank Research Engineer agreement</td>
-              </tr>
-              <tr data-roles="crc">
-                <td><a href="members/docs/templates/clinical-research-coordinator-agreement.md">clinical-research-coordinator-agreement.md</a></td>
-                <td>Blank Clinical Research Coordinator agreement</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a></td>
-                <td>Blank graduate/collaborator agreement</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="members-main">
+            <div id="orientation" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">1</span><span class="en">Start here</span><span class="zh">由此開始</span></p>
+              <h2 id="members-heading">
+                <span class="en">Orientation path</span>
+                <span class="zh">導覽路徑</span>
+              </h2>
+              <p class="en-block">English onboarding for TriMED Lab (NDMU / TSGH), supervised by <strong>Prof. Yen-Sheng (Johnny) Lin</strong>. Use the steps below in order; the sidebar jumps to each section.</p>
+              <p class="zh-block">國防醫學大學（NDMU）／三軍總醫院（TSGH）<strong>TriMED Lab</strong> 到職導覽。指導教授：<strong>林彥聖教授（Prof. Yen-Sheng / Johnny Lin）</strong>。請依序完成下列步驟；左側（或上方）導覽可跳至各區。</p>
+              <p class="muted en-block" data-admin-copy>Admin view: all tracks are visible (undergraduate, master’s, PhD, postdoc, CRC, Research Engineer, graduate / visiting collaborator).</p>
+              <p class="muted zh-block" data-admin-copy>管理員檢視：顯示全部軌道（大學部、碩士班、博士班、博士後、CRC、Research Engineer、研究生／訪問合作者）。</p>
+              <p class="muted en-block" data-role-copy hidden>Showing materials for your track: <strong id="role-track-en">your role</strong>. Shared docs (checklist, data ethics, PMP) are included; other role packs stay hidden.</p>
+              <p class="muted zh-block" data-role-copy hidden>目前顯示軌道：<strong id="role-track-zh">您的角色</strong>。共用文件（檢核表、資料倫理、PMP）會一併顯示；其他角色專用資料包不會出現。</p>
+              <p class="muted en-block">Toggle <strong>中</strong> for Traditional Chinese (Taiwan) labels and ZH downloads.</p>
+              <p class="muted zh-block">切換 <strong>EN</strong> 可查看英文標籤與英文下載。</p>
 
-          <h3>How to use</h3>
-          <ol class="how-to-list">
-            <li>Complete the onboarding checklist and read the track-appropriate expectations doc plus data ethics &amp; compute.</li>
-            <li>PI and trainee fill the matching blank template (or a personalized pack), then sign.</li>
-            <li>Keep signed copies in the lab’s secure records; do not store patient identifiers in these documents.</li>
-          </ol>
-        </div>
+              <div class="orient-path" aria-label="Orientation steps">
+                <div class="orient-step done-step">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <div>
+                    <p class="step-title"><span class="en">Login complete</span><span class="zh">已完成登入</span></p>
+                    <p class="step-desc"><span class="en">You are signed in. Continue with steps 2–5.</span><span class="zh">您已登入。請繼續步驟 2–5。</span></p>
+                  </div>
+                </div>
+                <a class="orient-step" href="#expectations">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <div>
+                    <p class="step-title"><span class="en">Read role expectations</span><span class="zh">閱讀角色期待</span></p>
+                    <p class="step-desc"><span class="en">Open the expectations doc for your track (plus data ethics &amp; PMP habits).</span><span class="zh">開啟您軌道的期待文件（並閱讀資料倫理與 PMP 習慣）。</span></p>
+                  </div>
+                </a>
+                <a class="orient-step" href="#checklist">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <div>
+                    <p class="step-title"><span class="en">Complete the checklist</span><span class="zh">完成檢核表</span></p>
+                    <p class="step-desc"><span class="en">Work through Day-1 / Week-1 / Month-1 items. Live Form link: TBD.</span><span class="zh">完成 Day-1／Week-1／Month-1 項目。線上表單連結：TBD。</span></p>
+                  </div>
+                </a>
+                <a class="orient-step" href="#agreements">
+                  <span class="step-badge" aria-hidden="true">4</span>
+                  <div>
+                    <p class="step-title"><span class="en">Agreements &amp; acknowledgments</span><span class="zh">協議與確認</span></p>
+                    <p class="step-desc"><span class="en">Fill your research agreement (and data-ethics ack when available). Live Forms: TBD.</span><span class="zh">填寫研究協議（以及資料倫理確認，若已開放）。線上表單：TBD。</span></p>
+                  </div>
+                </a>
+                <a class="orient-step" href="#downloads">
+                  <span class="step-badge" aria-hidden="true">5</span>
+                  <div>
+                    <p class="step-title"><span class="en">Downloads</span><span class="zh">下載</span></p>
+                    <p class="step-desc"><span class="en">Print PDFs or edit DOCX copies for signing and lab records.</span><span class="zh">下載 PDF 列印或 DOCX 編輯，供簽署與實驗室存檔。</span></p>
+                  </div>
+                </a>
+              </div>
+            </div>
 
-        <div class="content-block zh-block">
-          <h2>學生到職／導向資料包（繁體中文）</h2>
-          <p>國防醫學大學（NDMU）／三軍總醫院（TSGH）<strong>TriMED Lab</strong> 繁體中文（台灣）到職資料。指導教授：<strong>林彥聖教授（Prof. Yen-Sheng / Johnny Lin）</strong>。</p>
-          <p class="muted" data-admin-copy>涵蓋軌道：大學部、碩士班、博士班、博士後、臨床研究協調員（CRC）、Research Engineer，以及研究生／訪問合作者。</p>
-          <p class="muted" data-role-copy hidden>目前顯示軌道：<strong id="role-track-zh">您的角色</strong>。共用文件（檢核表、資料倫理、PMP）會一併顯示；其他角色專用資料包不會出現。</p>
-          <p class="muted" data-admin-copy>完整繁中說明見 <a href="members/docs/zh/README.md">members/docs/zh/README.md</a>。下方另有繁中 PDF／DOCX 下載區。</p>
-          <p class="muted" data-role-copy hidden>下方另有對應軌道的繁中 PDF／DOCX 下載區。</p>
+            <div id="expectations" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">2</span><span class="en">Role expectations</span><span class="zh">角色期待</span></p>
+              <h2><span class="en">Read your track expectations</span><span class="zh">閱讀您的軌道期待</span></h2>
+              <p class="muted en-block">Start with the expectations doc for your role, then read the shared data ethics &amp; compute guide and PMP-aligned lab practices.</p>
+              <p class="muted zh-block">請先閱讀您角色的期待文件，再閱讀共用「資料倫理與運算」與「PMP 對齊實驗室習慣」。</p>
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th><span class="en">Document</span><span class="zh">文件</span></th>
+                    <th><span class="en">Purpose</span><span class="zh">用途</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-roles="undergrad">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a>
+                    </td>
+                    <td><span class="en">Undergraduate researchers</span><span class="zh">大學部研究員</span></td>
+                  </tr>
+                  <tr data-roles="masters">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-masters.md">lab-expectations-masters.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-masters.md">lab-expectations-masters.md</a>
+                    </td>
+                    <td><span class="en">Master’s students</span><span class="zh">碩士班研究生</span></td>
+                  </tr>
+                  <tr data-roles="phd">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-phd.md">lab-expectations-phd.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-phd.md">lab-expectations-phd.md</a>
+                    </td>
+                    <td><span class="en">PhD students</span><span class="zh">博士班研究生</span></td>
+                  </tr>
+                  <tr data-roles="postdoc">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-postdoc.md">lab-expectations-postdoc.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-postdoc.md">lab-expectations-postdoc.md</a>
+                    </td>
+                    <td><span class="en">Postdoctoral fellows</span><span class="zh">博士後研究員</span></td>
+                  </tr>
+                  <tr data-roles="research-engineer">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-research-engineer.md">lab-expectations-research-engineer.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-research-engineer.md">lab-expectations-research-engineer.md</a>
+                    </td>
+                    <td>Research Engineer</td>
+                  </tr>
+                  <tr data-roles="crc">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-clinical-research-coordinator.md">lab-expectations-clinical-research-coordinator.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-clinical-research-coordinator.md">lab-expectations-clinical-research-coordinator.md</a>
+                    </td>
+                    <td><span class="en">Clinical Research Coordinators (CRC)</span><span class="zh">臨床研究協調員（CRC）</span></td>
+                  </tr>
+                  <tr data-roles="collaborator">
+                    <td>
+                      <a class="en" href="members/docs/lab-expectations-graduate.md">lab-expectations-graduate.md</a>
+                      <a class="zh" href="members/docs/zh/lab-expectations-graduate.md">lab-expectations-graduate.md</a>
+                    </td>
+                    <td><span class="en">Graduate / visiting collaborators</span><span class="zh">研究生／訪問合作者</span></td>
+                  </tr>
+                  <tr data-roles="shared">
+                    <td>
+                      <a class="en" href="members/docs/data-ethics-and-compute.md">data-ethics-and-compute.md</a>
+                      <a class="zh" href="members/docs/zh/data-ethics-and-compute.md">data-ethics-and-compute.md</a>
+                    </td>
+                    <td><span class="en">IRB, de-identification, residency, air-gap, approved tools</span><span class="zh">IRB、去識別、資料駐留、氣隙、核准工具</span></td>
+                  </tr>
+                  <tr data-roles="shared">
+                    <td>
+                      <a class="en" href="members/docs/pmp-aligned-lab-practices.md">pmp-aligned-lab-practices.md</a>
+                      <a class="zh" href="members/docs/zh/pmp-aligned-lab-practices.md">pmp-aligned-lab-practices.md</a>
+                    </td>
+                    <td><span class="en">PMP® ECO–aligned lab habits</span><span class="zh">對齊 PMP® ECO 之實驗室習慣</span></td>
+                  </tr>
+                  <tr data-roles="undergrad">
+                    <td>
+                      <a class="en" href="members/docs/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a>
+                      <a class="zh" href="members/docs/zh/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a>
+                    </td>
+                    <td><span class="en">Personalized undergrad pack (Edeline)</span><span class="zh">Edeline 大學部個人化資料包</span></td>
+                  </tr>
+                  <tr data-roles="collaborator">
+                    <td>
+                      <a class="en" href="members/docs/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a>
+                      <a class="zh" href="members/docs/zh/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a>
+                    </td>
+                    <td><span class="en">Personalized graduate/collaborator pack (Alexander)</span><span class="zh">Alexander 研究生／合作者個人化資料包</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-          <h3>目錄</h3>
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>文件</th>
-                <th>用途</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/zh/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a></td>
-                <td>大學部研究員</td>
-              </tr>
-              <tr data-roles="masters">
-                <td><a href="members/docs/zh/lab-expectations-masters.md">lab-expectations-masters.md</a></td>
-                <td>碩士班研究生</td>
-              </tr>
-              <tr data-roles="phd">
-                <td><a href="members/docs/zh/lab-expectations-phd.md">lab-expectations-phd.md</a></td>
-                <td>博士班研究生</td>
-              </tr>
-              <tr data-roles="postdoc">
-                <td><a href="members/docs/zh/lab-expectations-postdoc.md">lab-expectations-postdoc.md</a></td>
-                <td>博士後研究員</td>
-              </tr>
-              <tr data-roles="research-engineer">
-                <td><a href="members/docs/zh/lab-expectations-research-engineer.md">lab-expectations-research-engineer.md</a></td>
-                <td>Research Engineer</td>
-              </tr>
-              <tr data-roles="crc">
-                <td><a href="members/docs/zh/lab-expectations-clinical-research-coordinator.md">lab-expectations-clinical-research-coordinator.md</a></td>
-                <td>臨床研究協調員（CRC）</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/zh/lab-expectations-graduate.md">lab-expectations-graduate.md</a></td>
-                <td>研究生／訪問合作者（通用）</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/zh/onboarding-checklist.md">onboarding-checklist.md</a></td>
-                <td>共用 Day-1／Week-1／Month-1 檢核表</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/zh/data-ethics-and-compute.md">data-ethics-and-compute.md</a></td>
-                <td>IRB、去識別、資料駐留、氣隙、核准工具</td>
-              </tr>
-              <tr data-roles="shared">
-                <td><a href="members/docs/zh/pmp-aligned-lab-practices.md">pmp-aligned-lab-practices.md</a></td>
-                <td>對齊 PMP® ECO 之精簡實驗室習慣</td>
-              </tr>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/zh/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a></td>
-                <td>Edeline 大學部個人化資料包</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/zh/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a></td>
-                <td>Alexander 研究生／合作者個人化資料包</td>
-              </tr>
-              <tr data-roles="undergrad">
-                <td><a href="members/docs/zh/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a></td>
-                <td>大學部協議空白範本</td>
-              </tr>
-              <tr data-roles="masters">
-                <td><a href="members/docs/zh/templates/masters-research-agreement.md">masters-research-agreement.md</a></td>
-                <td>碩士班協議空白範本</td>
-              </tr>
-              <tr data-roles="phd">
-                <td><a href="members/docs/zh/templates/phd-research-agreement.md">phd-research-agreement.md</a></td>
-                <td>博士班協議空白範本</td>
-              </tr>
-              <tr data-roles="postdoc">
-                <td><a href="members/docs/zh/templates/postdoc-research-agreement.md">postdoc-research-agreement.md</a></td>
-                <td>博士後協議空白範本</td>
-              </tr>
-              <tr data-roles="research-engineer">
-                <td><a href="members/docs/zh/templates/research-engineer-agreement.md">research-engineer-agreement.md</a></td>
-                <td>Research Engineer 協議空白範本</td>
-              </tr>
-              <tr data-roles="crc">
-                <td><a href="members/docs/zh/templates/clinical-research-coordinator-agreement.md">clinical-research-coordinator-agreement.md</a></td>
-                <td>臨床研究協調員（CRC）協議空白範本</td>
-              </tr>
-              <tr data-roles="collaborator">
-                <td><a href="members/docs/zh/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a></td>
-                <td>研究生／合作者協議空白範本</td>
-              </tr>
-            </tbody>
-          </table>
+            <div id="checklist" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">3</span><span class="en">Checklist</span><span class="zh">檢核表</span></p>
+              <h2><span class="en">Complete the onboarding checklist</span><span class="zh">完成到職檢核表</span></h2>
+              <p class="muted en-block">Use the shared Day-1 / Week-1 / Month-1 checklist. Keep signed records in the lab’s secure store; never put patient identifiers in these docs.</p>
+              <p class="muted zh-block">使用共用 Day-1／Week-1／Month-1 檢核表。簽名紀錄存於實驗室安全處；請勿存放病患識別資料。</p>
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th><span class="en">Document</span><span class="zh">文件</span></th>
+                    <th><span class="en">Purpose</span><span class="zh">用途</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-roles="shared">
+                    <td>
+                      <a class="en" href="members/docs/onboarding-checklist.md">onboarding-checklist.md</a>
+                      <a class="zh" href="members/docs/zh/onboarding-checklist.md">onboarding-checklist.md</a>
+                    </td>
+                    <td><span class="en">Shared Day-1 / Week-1 / Month-1 checklist</span><span class="zh">共用 Day-1／Week-1／Month-1 檢核表</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="form-tbd" data-roles="shared">
+                <span class="tbd-badge">TBD</span>
+                <span class="en">Microsoft Form — <strong>Onboarding Checklist</strong> fill/share link not published yet.</span>
+                <span class="zh">Microsoft 表單 — <strong>到職檢核表</strong> 填寫／分享連結尚未公布。</span>
+              </div>
+            </div>
 
-          <h3>使用方式</h3>
-          <ol class="how-to-list">
-            <li>完成到職檢核表，並閱讀對應軌道期待文件與資料倫理／運算規範。</li>
-            <li>指導教授與成員填寫空白範本或個人化資料包並簽名。</li>
-            <li>簽名副本存於實驗室安全紀錄；請勿存放病患識別資料。</li>
-          </ol>
-        </div>
+            <div id="agreements" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">4</span><span class="en">Agreements</span><span class="zh">協議</span></p>
+              <h2><span class="en">Agreements &amp; acknowledgments</span><span class="zh">協議與確認</span></h2>
+              <p class="muted en-block">PI and trainee fill the matching blank template (or a personalized pack), then sign. Live Microsoft Forms will appear here when share links are published.</p>
+              <p class="muted zh-block">指導教授與成員填寫空白範本或個人化資料包並簽名。Microsoft 線上表單分享連結公布後會顯示於此。</p>
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th><span class="en">Document</span><span class="zh">文件</span></th>
+                    <th><span class="en">Purpose</span><span class="zh">用途</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-roles="undergrad">
+                    <td>
+                      <a class="en" href="members/docs/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank undergrad agreement</span><span class="zh">大學部協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="masters">
+                    <td>
+                      <a class="en" href="members/docs/templates/masters-research-agreement.md">masters-research-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/masters-research-agreement.md">masters-research-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank master’s agreement</span><span class="zh">碩士班協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="phd">
+                    <td>
+                      <a class="en" href="members/docs/templates/phd-research-agreement.md">phd-research-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/phd-research-agreement.md">phd-research-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank PhD agreement</span><span class="zh">博士班協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="postdoc">
+                    <td>
+                      <a class="en" href="members/docs/templates/postdoc-research-agreement.md">postdoc-research-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/postdoc-research-agreement.md">postdoc-research-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank postdoc agreement</span><span class="zh">博士後協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="research-engineer">
+                    <td>
+                      <a class="en" href="members/docs/templates/research-engineer-agreement.md">research-engineer-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/research-engineer-agreement.md">research-engineer-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank Research Engineer agreement</span><span class="zh">Research Engineer 協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="crc">
+                    <td>
+                      <a class="en" href="members/docs/templates/clinical-research-coordinator-agreement.md">clinical-research-coordinator-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/clinical-research-coordinator-agreement.md">clinical-research-coordinator-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank CRC agreement</span><span class="zh">CRC 協議空白範本</span></td>
+                  </tr>
+                  <tr data-roles="collaborator">
+                    <td>
+                      <a class="en" href="members/docs/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a>
+                      <a class="zh" href="members/docs/zh/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a>
+                    </td>
+                    <td><span class="en">Blank graduate/collaborator agreement</span><span class="zh">研究生／合作者協議空白範本</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="form-tbd" data-roles="undergrad">
+                <span class="tbd-badge">TBD</span>
+                <span class="en">Microsoft Form — <strong>Undergraduate Research Agreement</strong> fill/share link not published yet.</span>
+                <span class="zh">Microsoft 表單 — <strong>大學部研究協議</strong> 填寫／分享連結尚未公布。</span>
+              </div>
+              <div class="form-tbd" data-roles="shared">
+                <span class="tbd-badge">TBD</span>
+                <span class="en">Microsoft Form — <strong>Data Ethics &amp; Compute Acknowledgment</strong> fill/share link not published yet.</span>
+                <span class="zh">Microsoft 表單 — <strong>資料倫理與運算確認</strong> 填寫／分享連結尚未公布。</span>
+              </div>
+            </div>
 
-        <div class="content-block en-block">
-          <h2>Downloads (English)</h2>
-          <p class="muted">Printable PDFs and editable DOCX files for orientation and agreements.</p>
-          <div class="download-grid">
-            <a class="download-link" href="members/downloads/TriMED-Student-Onboarding-Pack.pdf" download data-roles="admin">
-              <span>
-                <span class="dl-title">TriMED Student Onboarding Pack</span>
-                <span class="dl-meta">Full combined English pack</span>
-              </span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-undergrad.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">Lab Expectations — Undergraduate</span><span class="dl-meta">Undergrad track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-masters.pdf" download data-roles="masters">
-              <span><span class="dl-title">Lab Expectations — Master’s</span><span class="dl-meta">Master’s track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-phd.pdf" download data-roles="phd">
-              <span><span class="dl-title">Lab Expectations — PhD</span><span class="dl-meta">PhD track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-postdoc.pdf" download data-roles="postdoc">
-              <span><span class="dl-title">Lab Expectations — Postdoc</span><span class="dl-meta">Postdoctoral fellow track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-research-engineer.pdf" download data-roles="research-engineer">
-              <span><span class="dl-title">Lab Expectations — Research Engineer</span><span class="dl-meta">Research Engineer track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-clinical-research-coordinator.pdf" download data-roles="crc">
-              <span><span class="dl-title">Lab Expectations — CRC</span><span class="dl-meta">Clinical Research Coordinator track</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/lab-expectations-graduate.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">Lab Expectations — Graduate / Collaborator</span><span class="dl-meta">General graduate / visiting collaborator</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/onboarding-checklist.pdf" download data-roles="shared">
-              <span><span class="dl-title">Onboarding Checklist</span><span class="dl-meta">Day-1 / Week-1 / Month-1</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/data-ethics-and-compute.pdf" download data-roles="shared">
-              <span><span class="dl-title">Data Ethics &amp; Compute</span><span class="dl-meta">IRB, de-identification, and tool rules</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/pmp-aligned-lab-practices.pdf" download data-roles="shared">
-              <span><span class="dl-title">PMP-Aligned Lab Practices</span><span class="dl-meta">People / Process / Business Environment habits</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Personalized undergraduate pack</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.docx" download data-roles="undergrad">
-              <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Personalized graduate/collaborator pack</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.docx" download data-roles="collaborator">
-              <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">Undergraduate Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.docx" download data-roles="undergrad">
-              <span><span class="dl-title">Undergraduate Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/masters-research-agreement.pdf" download data-roles="masters">
-              <span><span class="dl-title">Master’s Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/masters-research-agreement.docx" download data-roles="masters">
-              <span><span class="dl-title">Master’s Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/phd-research-agreement.pdf" download data-roles="phd">
-              <span><span class="dl-title">PhD Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/phd-research-agreement.docx" download data-roles="phd">
-              <span><span class="dl-title">PhD Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/postdoc-research-agreement.pdf" download data-roles="postdoc">
-              <span><span class="dl-title">Postdoc Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/postdoc-research-agreement.docx" download data-roles="postdoc">
-              <span><span class="dl-title">Postdoc Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/research-engineer-agreement.pdf" download data-roles="research-engineer">
-              <span><span class="dl-title">Research Engineer Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/research-engineer-agreement.docx" download data-roles="research-engineer">
-              <span><span class="dl-title">Research Engineer Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/clinical-research-coordinator-agreement.pdf" download data-roles="crc">
-              <span><span class="dl-title">CRC Agreement</span><span class="dl-meta">Blank Clinical Research Coordinator template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/clinical-research-coordinator-agreement.docx" download data-roles="crc">
-              <span><span class="dl-title">CRC Agreement</span><span class="dl-meta">Blank Clinical Research Coordinator template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">Graduate Collaborator Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.docx" download data-roles="collaborator">
-              <span><span class="dl-title">Graduate Collaborator Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
+            <div id="downloads" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">5</span><span class="en">Downloads</span><span class="zh">下載</span></p>
+              <h2>
+                <span class="en">Downloads</span>
+                <span class="zh">下載</span>
+              </h2>
+              <p class="muted en-block">Printable PDFs and editable DOCX files for orientation and agreements. Language toggle switches EN ↔ ZH packs.</p>
+              <p class="muted zh-block">可列印 PDF 與可編輯 DOCX。語言切換可在英文／繁中資料包之間轉換。</p>
+
+              <div class="en-block">
+                <h3>English files</h3>
+                <div class="download-grid" id="download-grid-en">
+                  <a class="download-link" href="members/downloads/TriMED-Student-Onboarding-Pack.pdf" download data-roles="admin">
+                    <span>
+                      <span class="dl-title">TriMED Student Onboarding Pack</span>
+                      <span class="dl-meta">Full combined English pack</span>
+                    </span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-undergrad.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">Lab Expectations — Undergraduate</span><span class="dl-meta">Undergrad track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-masters.pdf" download data-roles="masters">
+                    <span><span class="dl-title">Lab Expectations — Master’s</span><span class="dl-meta">Master’s track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-phd.pdf" download data-roles="phd">
+                    <span><span class="dl-title">Lab Expectations — PhD</span><span class="dl-meta">PhD track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-postdoc.pdf" download data-roles="postdoc">
+                    <span><span class="dl-title">Lab Expectations — Postdoc</span><span class="dl-meta">Postdoctoral fellow track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-research-engineer.pdf" download data-roles="research-engineer">
+                    <span><span class="dl-title">Lab Expectations — Research Engineer</span><span class="dl-meta">Research Engineer track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-clinical-research-coordinator.pdf" download data-roles="crc">
+                    <span><span class="dl-title">Lab Expectations — CRC</span><span class="dl-meta">Clinical Research Coordinator track</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/lab-expectations-graduate.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">Lab Expectations — Graduate / Collaborator</span><span class="dl-meta">General graduate / visiting collaborator</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/onboarding-checklist.pdf" download data-roles="shared">
+                    <span><span class="dl-title">Onboarding Checklist</span><span class="dl-meta">Day-1 / Week-1 / Month-1</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/data-ethics-and-compute.pdf" download data-roles="shared">
+                    <span><span class="dl-title">Data Ethics &amp; Compute</span><span class="dl-meta">IRB, de-identification, and tool rules</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/pmp-aligned-lab-practices.pdf" download data-roles="shared">
+                    <span><span class="dl-title">PMP-Aligned Lab Practices</span><span class="dl-meta">People / Process / Business Environment habits</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Personalized undergraduate pack</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.docx" download data-roles="undergrad">
+                    <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Personalized graduate/collaborator pack</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.docx" download data-roles="collaborator">
+                    <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">Undergraduate Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.docx" download data-roles="undergrad">
+                    <span><span class="dl-title">Undergraduate Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/masters-research-agreement.pdf" download data-roles="masters">
+                    <span><span class="dl-title">Master’s Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/masters-research-agreement.docx" download data-roles="masters">
+                    <span><span class="dl-title">Master’s Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/phd-research-agreement.pdf" download data-roles="phd">
+                    <span><span class="dl-title">PhD Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/phd-research-agreement.docx" download data-roles="phd">
+                    <span><span class="dl-title">PhD Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/postdoc-research-agreement.pdf" download data-roles="postdoc">
+                    <span><span class="dl-title">Postdoc Research Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/postdoc-research-agreement.docx" download data-roles="postdoc">
+                    <span><span class="dl-title">Postdoc Research Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/research-engineer-agreement.pdf" download data-roles="research-engineer">
+                    <span><span class="dl-title">Research Engineer Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/research-engineer-agreement.docx" download data-roles="research-engineer">
+                    <span><span class="dl-title">Research Engineer Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/clinical-research-coordinator-agreement.pdf" download data-roles="crc">
+                    <span><span class="dl-title">CRC Agreement</span><span class="dl-meta">Blank Clinical Research Coordinator template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/clinical-research-coordinator-agreement.docx" download data-roles="crc">
+                    <span><span class="dl-title">CRC Agreement</span><span class="dl-meta">Blank Clinical Research Coordinator template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">Graduate Collaborator Agreement</span><span class="dl-meta">Blank template (PDF)</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.docx" download data-roles="collaborator">
+                    <span><span class="dl-title">Graduate Collaborator Agreement</span><span class="dl-meta">Blank template (DOCX)</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="zh-block">
+                <h3>繁體中文檔案</h3>
+                <div class="download-grid" id="download-grid-zh">
+                  <a class="download-link" href="members/downloads/zh/TriMED-Student-Onboarding-Pack-zh.pdf" download data-roles="admin">
+                    <span><span class="dl-title">TriMED 學生到職／導向資料包</span><span class="dl-meta">繁中完整合訂包</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-undergrad-zh.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">實驗室期待 — 大學部</span><span class="dl-meta">大學部軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-masters-zh.pdf" download data-roles="masters">
+                    <span><span class="dl-title">實驗室期待 — 碩士班</span><span class="dl-meta">碩士班軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-phd-zh.pdf" download data-roles="phd">
+                    <span><span class="dl-title">實驗室期待 — 博士班</span><span class="dl-meta">博士班軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-postdoc-zh.pdf" download data-roles="postdoc">
+                    <span><span class="dl-title">實驗室期待 — 博士後</span><span class="dl-meta">博士後軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-research-engineer-zh.pdf" download data-roles="research-engineer">
+                    <span><span class="dl-title">實驗室期待 — Research Engineer</span><span class="dl-meta">Research Engineer 軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-clinical-research-coordinator-zh.pdf" download data-roles="crc">
+                    <span><span class="dl-title">實驗室期待 — CRC</span><span class="dl-meta">臨床研究協調員軌道</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/lab-expectations-graduate-zh.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">實驗室期待 — 研究生／合作者</span><span class="dl-meta">通用研究生／訪問合作者</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/onboarding-checklist-zh.pdf" download data-roles="shared">
+                    <span><span class="dl-title">到職檢核表</span><span class="dl-meta">Day-1／Week-1／Month-1</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/data-ethics-and-compute-zh.pdf" download data-roles="shared">
+                    <span><span class="dl-title">資料倫理與運算</span><span class="dl-meta">IRB、去識別與工具規範</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/pmp-aligned-lab-practices-zh.pdf" download data-roles="shared">
+                    <span><span class="dl-title">PMP 對齊實驗室習慣</span><span class="dl-meta">People／Process／Business Environment</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">大學部個人化資料包</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.docx" download data-roles="undergrad">
+                    <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">研究生／合作者個人化資料包</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.docx" download data-roles="collaborator">
+                    <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/undergraduate-research-agreement-zh.pdf" download data-roles="undergrad">
+                    <span><span class="dl-title">大學部研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/undergraduate-research-agreement-zh.docx" download data-roles="undergrad">
+                    <span><span class="dl-title">大學部研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/masters-research-agreement-zh.pdf" download data-roles="masters">
+                    <span><span class="dl-title">碩士班研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/masters-research-agreement-zh.docx" download data-roles="masters">
+                    <span><span class="dl-title">碩士班研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/phd-research-agreement-zh.pdf" download data-roles="phd">
+                    <span><span class="dl-title">博士班研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/phd-research-agreement-zh.docx" download data-roles="phd">
+                    <span><span class="dl-title">博士班研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/postdoc-research-agreement-zh.pdf" download data-roles="postdoc">
+                    <span><span class="dl-title">博士後研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/postdoc-research-agreement-zh.docx" download data-roles="postdoc">
+                    <span><span class="dl-title">博士後研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/research-engineer-agreement-zh.pdf" download data-roles="research-engineer">
+                    <span><span class="dl-title">Research Engineer 協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/research-engineer-agreement-zh.docx" download data-roles="research-engineer">
+                    <span><span class="dl-title">Research Engineer 協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/clinical-research-coordinator-agreement-zh.pdf" download data-roles="crc">
+                    <span><span class="dl-title">CRC 協議</span><span class="dl-meta">臨床研究協調員空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/clinical-research-coordinator-agreement-zh.docx" download data-roles="crc">
+                    <span><span class="dl-title">CRC 協議</span><span class="dl-meta">臨床研究協調員空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/graduate-collaborator-agreement-zh.pdf" download data-roles="collaborator">
+                    <span><span class="dl-title">研究生／合作者協議</span><span class="dl-meta">空白範本（PDF）</span></span>
+                    <span class="dl-badge">PDF</span>
+                  </a>
+                  <a class="download-link" href="members/downloads/zh/templates/graduate-collaborator-agreement-zh.docx" download data-roles="collaborator">
+                    <span><span class="dl-title">研究生／合作者協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
+                    <span class="dl-badge">DOCX</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="gate-note">
+              <span class="en">This members area is a lightweight browser gate for GitHub Pages. It is not strong server-side authentication; asset URLs remain reachable on a static host.</span>
+              <span class="zh">此會員區為 GitHub Pages 的輕量瀏覽器門禁，並非伺服器端強認證；靜態託管上的檔案網址仍可能被直接存取。</span>
+            </p>
           </div>
         </div>
-
-        <div class="content-block zh-block">
-          <h2>下載（繁體中文）</h2>
-          <p class="muted">可列印 PDF 與可編輯 DOCX。</p>
-          <div class="download-grid">
-            <a class="download-link" href="members/downloads/zh/TriMED-Student-Onboarding-Pack-zh.pdf" download data-roles="admin">
-              <span><span class="dl-title">TriMED 學生到職／導向資料包</span><span class="dl-meta">繁中完整合訂包</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-undergrad-zh.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">實驗室期待 — 大學部</span><span class="dl-meta">大學部軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-masters-zh.pdf" download data-roles="masters">
-              <span><span class="dl-title">實驗室期待 — 碩士班</span><span class="dl-meta">碩士班軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-phd-zh.pdf" download data-roles="phd">
-              <span><span class="dl-title">實驗室期待 — 博士班</span><span class="dl-meta">博士班軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-postdoc-zh.pdf" download data-roles="postdoc">
-              <span><span class="dl-title">實驗室期待 — 博士後</span><span class="dl-meta">博士後軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-research-engineer-zh.pdf" download data-roles="research-engineer">
-              <span><span class="dl-title">實驗室期待 — Research Engineer</span><span class="dl-meta">Research Engineer 軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-clinical-research-coordinator-zh.pdf" download data-roles="crc">
-              <span><span class="dl-title">實驗室期待 — CRC</span><span class="dl-meta">臨床研究協調員軌道</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/lab-expectations-graduate-zh.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">實驗室期待 — 研究生／合作者</span><span class="dl-meta">通用研究生／訪問合作者</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/onboarding-checklist-zh.pdf" download data-roles="shared">
-              <span><span class="dl-title">到職檢核表</span><span class="dl-meta">Day-1／Week-1／Month-1</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/data-ethics-and-compute-zh.pdf" download data-roles="shared">
-              <span><span class="dl-title">資料倫理與運算</span><span class="dl-meta">IRB、去識別與工具規範</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/pmp-aligned-lab-practices-zh.pdf" download data-roles="shared">
-              <span><span class="dl-title">PMP 對齊實驗室習慣</span><span class="dl-meta">People／Process／Business Environment</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">大學部個人化資料包</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.docx" download data-roles="undergrad">
-              <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">研究生／合作者個人化資料包</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.docx" download data-roles="collaborator">
-              <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/undergraduate-research-agreement-zh.pdf" download data-roles="undergrad">
-              <span><span class="dl-title">大學部研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/undergraduate-research-agreement-zh.docx" download data-roles="undergrad">
-              <span><span class="dl-title">大學部研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/masters-research-agreement-zh.pdf" download data-roles="masters">
-              <span><span class="dl-title">碩士班研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/masters-research-agreement-zh.docx" download data-roles="masters">
-              <span><span class="dl-title">碩士班研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/phd-research-agreement-zh.pdf" download data-roles="phd">
-              <span><span class="dl-title">博士班研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/phd-research-agreement-zh.docx" download data-roles="phd">
-              <span><span class="dl-title">博士班研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/postdoc-research-agreement-zh.pdf" download data-roles="postdoc">
-              <span><span class="dl-title">博士後研究協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/postdoc-research-agreement-zh.docx" download data-roles="postdoc">
-              <span><span class="dl-title">博士後研究協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/research-engineer-agreement-zh.pdf" download data-roles="research-engineer">
-              <span><span class="dl-title">Research Engineer 協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/research-engineer-agreement-zh.docx" download data-roles="research-engineer">
-              <span><span class="dl-title">Research Engineer 協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/clinical-research-coordinator-agreement-zh.pdf" download data-roles="crc">
-              <span><span class="dl-title">CRC 協議</span><span class="dl-meta">臨床研究協調員空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/clinical-research-coordinator-agreement-zh.docx" download data-roles="crc">
-              <span><span class="dl-title">CRC 協議</span><span class="dl-meta">臨床研究協調員空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/graduate-collaborator-agreement-zh.pdf" download data-roles="collaborator">
-              <span><span class="dl-title">研究生／合作者協議</span><span class="dl-meta">空白範本（PDF）</span></span>
-              <span class="dl-badge">PDF</span>
-            </a>
-            <a class="download-link" href="members/downloads/zh/templates/graduate-collaborator-agreement-zh.docx" download data-roles="collaborator">
-              <span><span class="dl-title">研究生／合作者協議</span><span class="dl-meta">空白範本（DOCX）</span></span>
-              <span class="dl-badge">DOCX</span>
-            </a>
-          </div>
-        </div>
-
-        <p class="gate-note">
-          <span class="en">This members area is a lightweight browser gate for GitHub Pages. It is not strong server-side authentication; asset URLs remain reachable on a static host.</span>
-          <span class="zh">此會員區為 GitHub Pages 的輕量瀏覽器門禁，並非伺服器端強認證；靜態託管上的檔案網址仍可能被直接存取。</span>
-        </p>
       </section>
     </div>
   </main>

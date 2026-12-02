@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Members | TriMED Lab | National Defense Medical University</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #0a0a0a;
+      --accent: #3b82f6;
+      --text: #1a1a1a;
+      --text-light: #6b7280;
+      --bg: #ffffff;
+      --bg-alt: #f9fafb;
+      --border: #e5e7eb;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(59, 130, 246, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(15, 23, 42, 0.06), transparent 50%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 40%, #f1f5f9 100%);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    a, button, .lang-toggle button, .hamburger, .nav-links a,
+    .mobile-overlay-nav a, .members-btn, .download-link {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    img { max-width: 100%; height: auto; }
+    a, button, input { touch-action: manipulation; }
+
+    .lang-zh .en { display: none; }
+    .lang-zh .zh { display: inline; }
+    .lang-zh .en-block { display: none; }
+    .lang-zh .zh-block { display: block; }
+    .en { display: inline; }
+    .zh { display: none; }
+    .en-block { display: block; }
+    .zh-block { display: none; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000;
+      padding: 1rem 3rem; display: flex; justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.98);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+    .nav-logo {
+      display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 46px; width: 42px; max-width: 42px; max-height: 46px;
+      object-fit: contain; object-position: center; display: block;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light); font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.05em; transition: color 0.3s; position: relative;
+      display: inline-flex; align-items: center;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: currentColor; transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active-link { color: var(--accent); }
+    .nav-links a.active-link::after { width: 100%; background: var(--accent); }
+
+    .lang-toggle {
+      display: flex; gap: 0; background: rgba(0,0,0,0.06); border-radius: 6px;
+      overflow: hidden; border: none; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .lang-toggle button {
+      background: transparent; color: var(--text-light); border: none;
+      padding: 0.4rem 0.75rem; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+      font-family: inherit; letter-spacing: 0.05em; transition: all 0.3s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .lang-toggle button.active { background: var(--accent); color: white; }
+    .lang-toggle button:hover:not(.active) { color: var(--text); }
+
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; align-items: center;
+      width: 44px; height: 44px; background: none; border: none; cursor: pointer;
+      padding: 0; z-index: 1002; position: relative;
+    }
+    .hamburger-line {
+      position: absolute; width: 22px; height: 2px; background: var(--primary);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger-line:nth-child(1) { transform: translateY(-7px); }
+    .hamburger-line:nth-child(2) { transform: translateY(0); }
+    .hamburger-line:nth-child(3) { transform: translateY(7px); }
+    .hamburger.active .hamburger-line:nth-child(1) { transform: rotate(45deg); }
+    .hamburger.active .hamburger-line:nth-child(2) { opacity: 0; }
+    .hamburger.active .hamburger-line:nth-child(3) { transform: rotate(-45deg); }
+
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1001;
+      background: rgba(15, 23, 42, 0.97); align-items: center; justify-content: center;
+      flex-direction: column; opacity: 0; transition: opacity 0.3s;
+    }
+    .mobile-overlay.active { display: flex; opacity: 1; }
+    .mobile-overlay-nav { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 1.5rem; }
+    .mobile-overlay-nav a {
+      text-decoration: none; color: rgba(255,255,255,0.85); font-size: 1.15rem;
+      font-weight: 500; letter-spacing: 0.05em;
+    }
+    .mobile-overlay-nav a:hover { color: var(--accent); }
+    .mobile-overlay .lang-toggle { margin-top: 2.5rem; background: rgba(255,255,255,0.1); border-radius: 8px; }
+    .mobile-overlay .lang-toggle button { font-size: 1rem; padding: 0.6rem 1.5rem; color: rgba(255,255,255,0.6); }
+    .mobile-overlay .lang-toggle button.active { background: var(--accent); color: white; }
+
+    main {
+      flex: 1;
+      padding: 7.5rem 1.5rem 4rem;
+      width: 100%;
+    }
+
+    .members-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .members-hero {
+      margin-bottom: 2.5rem;
+    }
+    .section-label {
+      display: block;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .members-hero h1 {
+      font-family: 'Playfair Display', 'Noto Sans TC', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .members-hero p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      max-width: 36rem;
+    }
+
+    .login-panel,
+    .members-panel {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .login-panel h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .login-panel .login-lead {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .login-error {
+      display: none;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .login-error.visible { display: block; }
+
+    .members-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+    .members-btn:hover { background: #2563eb; }
+    .members-btn:active { transform: translateY(1px); }
+    .members-btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: auto;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+    }
+    .members-btn.secondary:hover { background: var(--bg-alt); }
+
+    .members-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .members-toolbar .welcome {
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+    .members-toolbar .welcome strong { color: var(--text); font-weight: 600; }
+
+    .content-block { margin-bottom: 2.5rem; }
+    .content-block h2 {
+      font-family: 'Playfair Display', 'Noto Sans TC', serif;
+      font-size: 1.65rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+    .content-block h3 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--primary);
+    }
+    .content-block p {
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      font-size: 0.98rem;
+    }
+    .content-block .muted { color: var(--text-light); }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    .doc-table th,
+    .doc-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .doc-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .doc-table a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .doc-table a:hover { text-decoration: underline; }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .download-link {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      min-height: 0;
+    }
+    .download-link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+    .download-link .dl-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .download-link .dl-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    .download-link .dl-badge {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      align-self: center;
+    }
+
+    .how-to-list {
+      padding-left: 1.25rem;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+    .how-to-list li { margin-bottom: 0.55rem; }
+
+    .gate-note {
+      margin-top: 2rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    footer {
+      background: var(--primary); color: white; padding: 4rem 3rem;
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); text-align: center;
+    }
+    footer p { font-size: 0.9rem; opacity: 0.5; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 1024px) {
+      .nav-links { gap: 1.25rem; }
+    }
+
+    @media (max-width: 900px) {
+      .hamburger { display: flex; }
+      nav { padding: 0.65rem 1rem; }
+      .nav-logo img { height: 40px; width: 36px; max-width: 36px; max-height: 40px; }
+      .nav-links { display: none; }
+      .lang-toggle { margin-right: 0.25rem; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 6.5rem 1rem 3rem; }
+      .login-panel,
+      .members-panel { padding: 1.35rem; border-radius: 14px; }
+      .doc-table thead { display: none; }
+      .doc-table tr { display: block; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+      .doc-table td { display: block; padding: 0.35rem 0; border: none; }
+      .doc-table td:first-child { font-weight: 600; }
+    }
+
+    @media print {
+      nav, .hamburger, .mobile-overlay, footer, .members-toolbar, .login-panel { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo"><img src="images/trimed-mark.png?v=mark" alt="TriMED" width="578" height="640"></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home"><span class="en">Home</span><span class="zh">首頁</span></a></li>
+      <li><a href="index.html#about"><span class="en">About</span><span class="zh">關於</span></a></li>
+      <li><a href="index.html#research"><span class="en">Research</span><span class="zh">研究</span></a></li>
+      <li><a href="index.html#publications"><span class="en">Publications</span><span class="zh">論文</span></a></li>
+      <li><a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+      <li><a href="team.html#teaching"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
+      <li><a href="members.html" class="active-link"><span class="en">Members</span><span class="zh">會員</span></a></li>
+      <li><a href="index.html#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="index.html#donate"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-zh" onclick="setLang('zh')">中</button>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <div class="mobile-overlay" id="mobile-overlay">
+    <ul class="mobile-overlay-nav">
+      <li><a href="index.html#home" class="mobile-nav-link"><span class="en">Home</span><span class="zh">首頁</span></a></li>
+      <li><a href="index.html#about" class="mobile-nav-link"><span class="en">About</span><span class="zh">關於</span></a></li>
+      <li><a href="index.html#research" class="mobile-nav-link"><span class="en">Research</span><span class="zh">研究</span></a></li>
+      <li><a href="index.html#publications" class="mobile-nav-link"><span class="en">Publications</span><span class="zh">論文</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+      <li><a href="team.html#teaching" class="mobile-nav-link"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
+      <li><a href="members.html" class="mobile-nav-link"><span class="en">Members</span><span class="zh">會員</span></a></li>
+      <li><a href="index.html#contact" class="mobile-nav-link"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="index.html#donate" class="mobile-nav-link"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button id="btn-en-mobile" onclick="setLang('en')">EN</button>
+      <button id="btn-zh-mobile" onclick="setLang('zh')">中</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="members-shell">
+      <header class="members-hero">
+        <span class="section-label"><span class="en">Members</span><span class="zh">會員</span></span>
+        <h1><span class="en">Lab Materials</span><span class="zh">實驗室教材</span></h1>
+        <p id="hero-lead-logged-out">
+          <span class="en">Sign in to access onboarding materials and orientation downloads for TriMED Lab members.</span>
+          <span class="zh">登入後可存取 TriMED 實驗室會員專用的新進人員導覽與訓練教材下載。</span>
+        </p>
+        <p id="hero-lead-logged-in" hidden>
+          <span class="en">Onboarding README and orientation package downloads for TriMED Lab members.</span>
+          <span class="zh">TriMED 實驗室會員專用新進導覽說明與訓練教材下載。</span>
+        </p>
+      </header>
+
+      <section id="login-view" class="login-panel" aria-labelledby="login-heading">
+        <h2 id="login-heading"><span class="en">Member login</span><span class="zh">會員登入</span></h2>
+        <p class="login-lead">
+          <span class="en">Enter your lab account and password.</span>
+          <span class="zh">請輸入實驗室帳號與密碼。</span>
+        </p>
+        <div id="login-error" class="login-error" role="alert">
+          <span class="en">Incorrect account or password. Please try again.</span>
+          <span class="zh">帳號或密碼錯誤，請再試一次。</span>
+        </div>
+        <form id="login-form" autocomplete="on">
+          <div class="form-group">
+            <label for="account"><span class="en">Account</span><span class="zh">帳號</span></label>
+            <input id="account" name="account" type="text" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="password"><span class="en">Password</span><span class="zh">密碼</span></label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="members-btn">
+            <span class="en">Sign in</span><span class="zh">登入</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="members-view" class="members-panel" hidden aria-labelledby="members-heading">
+        <div class="members-toolbar">
+          <p class="welcome">
+            <span class="en">Signed in as <strong id="signed-in-user">member</strong></span>
+            <span class="zh">已登入：<strong id="signed-in-user-zh">member</strong></span>
+          </p>
+          <button type="button" class="members-btn secondary" id="logout-btn">
+            <span class="en">Log out</span><span class="zh">登出</span>
+          </button>
+        </div>
+
+        <div class="content-block en-block">
+          <h2 id="members-heading">Student Onboarding Pack</h2>
+          <p>English onboarding materials for incoming undergraduate and graduate / visiting graduate researchers at TriMED Lab (NDMU / TSGH), supervised by Dr. Yen-Sheng (Johnny) Lin.</p>
+          <p class="muted">Grounded in current student statements of work and the TSGH Echo Work Plan. Reuse the lab-wide docs for every new student; fill a blank template (or adapt a student-specific pack) for personalized agreements.</p>
+          <p class="muted">Traditional Chinese (Taiwan) README is available via the 中 language toggle. ZH PDF/DOCX packages will follow in a later update.</p>
+
+          <h3>Index</h3>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="members/docs/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a></td>
+                <td>Reusable laboratory expectations for undergraduate researchers.</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/lab-expectations-graduate.md">lab-expectations-graduate.md</a></td>
+                <td>Reusable laboratory expectations for graduate / visiting graduate researchers.</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/onboarding-checklist.md">onboarding-checklist.md</a></td>
+                <td>Shared Day-1 / Week-1 / Month-1 checklist.</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/data-ethics-and-compute.md">data-ethics-and-compute.md</a></td>
+                <td>IRB, de-identification, data residency, and approved-tool rules.</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a></td>
+                <td>Personalized undergraduate onboarding pack (Edeline).</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a></td>
+                <td>Personalized graduate/collaborator onboarding pack (Alexander).</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a></td>
+                <td>Blank undergraduate research agreement template.</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a></td>
+                <td>Blank graduate/collaborator agreement template.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>How to use</h3>
+          <ol class="how-to-list">
+            <li>New students complete the onboarding checklist and read the track-appropriate expectations doc plus data ethics &amp; compute.</li>
+            <li>PI and student fill either a blank template or a personalized pack, then sign the acknowledgment blocks.</li>
+            <li>Keep signed copies in the lab’s secure records; do not store patient identifiers in these documents.</li>
+          </ol>
+        </div>
+
+        <div class="content-block zh-block">
+          <h2>學生到職／導向資料包（繁體中文）</h2>
+          <p>國防醫學大學（NDMU）／三軍總醫院（TSGH）<strong>TriMED Lab</strong> 大學部與研究生／訪問研究生之繁體中文（台灣）到職資料。指導教授：<strong>林彥聖博士（Dr. Yen-Sheng / Johnny Lin）</strong>。</p>
+          <p class="muted">內容依現行學生工作說明書（Edeline Priscilla Yusuf；Alexander Ye）及 TSGH 超音波工作計畫整理。一般實驗室文件可重複使用；個人化協議請填寫空白範本或改編學生專屬資料包。</p>
+          <p class="muted">完整繁中說明見 <a href="members/docs/zh/README.md">members/docs/zh/README.md</a>。繁中 PDF／DOCX 下載包將於後續更新上架；目前請先使用下方英文下載區。</p>
+
+          <h3>目錄</h3>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>文件</th>
+                <th>用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="members/docs/zh/lab-expectations-undergrad.md">lab-expectations-undergrad.md</a></td>
+                <td>大學部研究員通用實驗室期待（工時、指導、倫理、資料、會議、作者身分、離職交接）</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/lab-expectations-graduate.md">lab-expectations-graduate.md</a></td>
+                <td>研究生／訪問研究生通用實驗室期待（合作規範、運算、交接、稿件角色）</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/onboarding-checklist.md">onboarding-checklist.md</a></td>
+                <td>共用 Day-1／Week-1／Month-1 檢核表（帳號、導向、安全倫理、工具、面談）</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/data-ethics-and-compute.md">data-ethics-and-compute.md</a></td>
+                <td>IRB、去識別、資料駐留、氣隙／內網與核准工具規則摘要</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a></td>
+                <td>依 Edeline 12 個月 SOW 撰寫之大學部個人化到職與期待協議</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a></td>
+                <td>依 Alex 之 NDMU SOW 與 TSGH Echo 工作計畫撰寫之研究生／合作者個人化資料包</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/templates/undergraduate-research-agreement.md">undergraduate-research-agreement.md</a></td>
+                <td>大學部研究協議空白範本</td>
+              </tr>
+              <tr>
+                <td><a href="members/docs/zh/templates/graduate-collaborator-agreement.md">graduate-collaborator-agreement.md</a></td>
+                <td>研究生／合作者協議空白範本</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>使用方式</h3>
+          <ol class="how-to-list">
+            <li>新進學生完成到職檢核表，並閱讀對應軌道之期待文件與資料倫理／運算規範。</li>
+            <li>指導教授與學生填寫空白範本或個人化資料包，並於簽名欄簽署。</li>
+            <li>簽名副本存於實驗室安全紀錄；請勿在這些文件中存放病患識別資料。</li>
+          </ol>
+        </div>
+
+        <div class="content-block">
+          <h2><span class="en">Downloads (English pack)</span><span class="zh">下載（英文包；繁中包即將上架）</span></h2>
+          <p class="muted">
+            <span class="en">Printable PDFs and editable DOCX files for orientation and agreements. Traditional Chinese PDF/DOCX packages will be added when ready.</span>
+            <span class="zh">目前提供英文可列印 PDF 與可編輯 DOCX。繁體中文 PDF／DOCX 資料包完成後將另行加入。</span>
+          </p>
+          <div class="download-grid">
+            <a class="download-link" href="members/downloads/TriMED-Student-Onboarding-Pack.pdf" download>
+              <span>
+                <span class="dl-title">TriMED Student Onboarding Pack</span>
+                <span class="dl-meta en-block">Full combined pack (lab-wide docs + personalized packs + blank templates)</span>
+                <span class="dl-meta zh-block">完整合訂包（實驗室共通文件＋個人化包＋空白範本）</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.pdf" download>
+              <span>
+                <span class="dl-title">Edeline Yusuf — Onboarding Pack</span>
+                <span class="dl-meta en-block">Personalized undergraduate pack</span>
+                <span class="dl-meta zh-block">大學部個人化導覽包</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.docx" download>
+              <span>
+                <span class="dl-title">Edeline Yusuf — Onboarding Pack</span>
+                <span class="dl-meta en-block">Editable / signable DOCX</span>
+                <span class="dl-meta zh-block">可編輯／簽署 DOCX</span>
+              </span>
+              <span class="dl-badge">DOCX</span>
+            </a>
+            <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.pdf" download>
+              <span>
+                <span class="dl-title">Alexander Ye — Onboarding Pack</span>
+                <span class="dl-meta en-block">Personalized graduate/collaborator pack</span>
+                <span class="dl-meta zh-block">研究生／合作者個人化導覽包</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.docx" download>
+              <span>
+                <span class="dl-title">Alexander Ye — Onboarding Pack</span>
+                <span class="dl-meta en-block">Editable / signable DOCX</span>
+                <span class="dl-meta zh-block">可編輯／簽署 DOCX</span>
+              </span>
+              <span class="dl-badge">DOCX</span>
+            </a>
+            <a class="download-link" href="members/downloads/lab-expectations-undergrad.pdf" download>
+              <span>
+                <span class="dl-title">Lab Expectations — Undergraduate</span>
+                <span class="dl-meta en-block">Reusable undergrad expectations</span>
+                <span class="dl-meta zh-block">大學部通用期望</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/lab-expectations-graduate.pdf" download>
+              <span>
+                <span class="dl-title">Lab Expectations — Graduate</span>
+                <span class="dl-meta en-block">Reusable graduate expectations</span>
+                <span class="dl-meta zh-block">研究生通用期望</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/onboarding-checklist.pdf" download>
+              <span>
+                <span class="dl-title">Onboarding Checklist</span>
+                <span class="dl-meta en-block">Day-1 / Week-1 / Month-1 checklist</span>
+                <span class="dl-meta zh-block">第 1 日／週／月檢查清單</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/data-ethics-and-compute.pdf" download>
+              <span>
+                <span class="dl-title">Data Ethics &amp; Compute</span>
+                <span class="dl-meta en-block">IRB, de-identification, and tool rules</span>
+                <span class="dl-meta zh-block">IRB、去識別化與工具規範</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.pdf" download>
+              <span>
+                <span class="dl-title">Undergraduate Research Agreement</span>
+                <span class="dl-meta en-block">Blank template (PDF)</span>
+                <span class="dl-meta zh-block">空白範本（PDF）</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/templates/undergraduate-research-agreement.docx" download>
+              <span>
+                <span class="dl-title">Undergraduate Research Agreement</span>
+                <span class="dl-meta en-block">Blank template (DOCX)</span>
+                <span class="dl-meta zh-block">空白範本（DOCX）</span>
+              </span>
+              <span class="dl-badge">DOCX</span>
+            </a>
+            <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.pdf" download>
+              <span>
+                <span class="dl-title">Graduate Collaborator Agreement</span>
+                <span class="dl-meta en-block">Blank template (PDF)</span>
+                <span class="dl-meta zh-block">空白範本（PDF）</span>
+              </span>
+              <span class="dl-badge">PDF</span>
+            </a>
+            <a class="download-link" href="members/downloads/templates/graduate-collaborator-agreement.docx" download>
+              <span>
+                <span class="dl-title">Graduate Collaborator Agreement</span>
+                <span class="dl-meta en-block">Blank template (DOCX)</span>
+                <span class="dl-meta zh-block">空白範本（DOCX）</span>
+              </span>
+              <span class="dl-badge">DOCX</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="gate-note">
+          <span class="en">This members area is a lightweight browser gate for GitHub Pages. It is not strong server-side authentication; asset URLs remain reachable on a static host.</span>
+          <span class="zh">此會員區為 GitHub Pages 的輕量瀏覽器門禁，並非伺服器端強認證；靜態託管上的檔案網址仍可能被直接存取。</span>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html#about"><span class="en">About</span><span class="zh">關於</span></a>
+      <a href="index.html#research"><span class="en">Research</span><span class="zh">研究</span></a>
+      <a href="index.html#publications"><span class="en">Publications</span><span class="zh">論文</span></a>
+      <a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a>
+      <a href="members.html"><span class="en">Members</span><span class="zh">會員</span></a>
+      <a href="team.html#teaching"><span class="en">Courses & Instruction</span><span class="zh">課程與教學</span></a>
+      <a href="index.html#donate"><span class="en">Donate</span><span class="zh">捐款</span></a>
+      <a href="index.html#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+    </div>
+    <p><span class="en">&copy; 2026 TriMED Lab, National Defense Medical University. All rights reserved.</span><span class="zh">&copy; 2026 診療一體研究與智慧醫療實驗室，國防醫學大學。版權所有。</span></p>
+  </footer>
+
+  <script>
+    /* Credential check stores only SHA-256(username + password). No plaintext password in source. */
+    var AUTH_HASH = '7cfc5e831a02ec1ae823c5496efc37ce4f20930ab1aed6425f70eb784bd13006';
+    var AUTH_STORAGE_KEY = 'trimed_members_auth';
+
+    function setLang(lang) {
+      if (lang === 'zh') {
+        document.body.classList.add('lang-zh');
+        document.getElementById('btn-zh').classList.add('active');
+        document.getElementById('btn-en').classList.remove('active');
+        var mobileZh = document.getElementById('btn-zh-mobile');
+        var mobileEn = document.getElementById('btn-en-mobile');
+        if (mobileZh) mobileZh.classList.add('active');
+        if (mobileEn) mobileEn.classList.remove('active');
+      } else {
+        document.body.classList.remove('lang-zh');
+        document.getElementById('btn-en').classList.add('active');
+        document.getElementById('btn-zh').classList.remove('active');
+        var mobileZh = document.getElementById('btn-zh-mobile');
+        var mobileEn = document.getElementById('btn-en-mobile');
+        if (mobileEn) mobileEn.classList.add('active');
+        if (mobileZh) mobileZh.classList.remove('active');
+      }
+    }
+
+    var hamburgerBtn = document.getElementById('hamburger-btn');
+    var mobileOverlay = document.getElementById('mobile-overlay');
+    var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function closeMobileMenu() {
+      hamburgerBtn.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function toggleMobileMenu() {
+      hamburgerBtn.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : '';
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMobileMenu);
+    hamburgerBtn.addEventListener('touchstart', function(e) { e.preventDefault(); toggleMobileMenu(); }, { passive: false });
+
+    mobileNavLinks.forEach(function(link) {
+      link.addEventListener('click', closeMobileMenu);
+      link.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        closeMobileMenu();
+        window.location.href = this.href;
+      }, { passive: false });
+    });
+
+    function hexFromBuffer(buffer) {
+      return Array.from(new Uint8Array(buffer))
+        .map(function(b) { return b.toString(16).padStart(2, '0'); })
+        .join('');
+    }
+
+    async function sha256Hex(text) {
+      var data = new TextEncoder().encode(text);
+      var digest = await crypto.subtle.digest('SHA-256', data);
+      return hexFromBuffer(digest);
+    }
+
+    function showLoggedIn(username) {
+      document.getElementById('login-view').hidden = true;
+      document.getElementById('members-view').hidden = false;
+      document.getElementById('login-error').classList.remove('visible');
+      document.getElementById('signed-in-user').textContent = username;
+      document.getElementById('signed-in-user-zh').textContent = username;
+      document.getElementById('hero-lead-logged-out').hidden = true;
+      document.getElementById('hero-lead-logged-in').hidden = false;
+    }
+
+    function showLoggedOut() {
+      document.getElementById('login-view').hidden = false;
+      document.getElementById('members-view').hidden = true;
+      document.getElementById('password').value = '';
+      document.getElementById('hero-lead-logged-out').hidden = false;
+      document.getElementById('hero-lead-logged-in').hidden = true;
+    }
+
+    function persistSession(username) {
+      var payload = JSON.stringify({ user: username, ts: Date.now() });
+      try {
+        sessionStorage.setItem(AUTH_STORAGE_KEY, payload);
+        localStorage.setItem(AUTH_STORAGE_KEY, payload);
+      } catch (e) { /* storage may be unavailable */ }
+    }
+
+    function clearSession() {
+      try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) { /* ignore */ }
+    }
+
+    function readSession() {
+      try {
+        var raw = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) return null;
+        var data = JSON.parse(raw);
+        if (!data || !data.user) return null;
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var account = document.getElementById('account').value.trim();
+      var password = document.getElementById('password').value;
+      var errorEl = document.getElementById('login-error');
+      errorEl.classList.remove('visible');
+
+      try {
+        var hash = await sha256Hex(account + password);
+        if (hash === AUTH_HASH) {
+          persistSession(account);
+          showLoggedIn(account);
+        } else {
+          errorEl.classList.add('visible');
+        }
+      } catch (err) {
+        errorEl.classList.add('visible');
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', function() {
+      clearSession();
+      showLoggedOut();
+    });
+
+    (function initAuth() {
+      var session = readSession();
+      if (session) {
+        showLoggedIn(session.user);
+      } else {
+        showLoggedOut();
+      }
+    })();
+  </script>
+</body>
+</html>

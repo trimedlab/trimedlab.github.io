@@ -1,9 +1,9 @@
 # TriMED Lab — 大學部研究協議（範本）
 
-**實驗室／指導教授：** TriMED Lab，NDMU／TSGH — 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**實驗室／指導教授：** TriMED Lab，NDMU／TSGH — 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 **文件類型：** 空白填寫協議（結構依 Edeline Yusuf 12 個月大學部 SOW）
 
-**相關實驗室文件：** [../lab-expectations-undergrad.md](../lab-expectations-undergrad.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
+**相關實驗室文件：** [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) · [../lab-expectations-undergrad.md](../lab-expectations-undergrad.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
 
 ---
 
@@ -98,7 +98,7 @@ _________________________________________________________________
 - ☐ 年終摘要或海報草稿  
 - ☐ 其他：_________________________________________________
 
-**作者身分：** 達成里程碑後可能對摘要或稿件有貢獻，但**非自動**。假定貢獻前請先與林醫師討論。
+**作者身分：** 達成里程碑後可能對摘要或稿件有貢獻，但**非自動**。假定貢獻前請先與林教授討論。
 
 ---
 
@@ -115,6 +115,14 @@ _________________________________________________________________
 
 ## 9. 簽名
 
+---
+
+## 對齊 PMP 之實驗室實務
+
+TriMED 期待成員遵循精簡專案習慣，**高階對齊**現行 PMI PMP® Exam Content Outline 領域（*People 人*、*Process 流程*、*Business Environment 商業／機構環境*）及專業倫理——見 [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md)（實驗室指引，非應考教材；不重製 PMI 考綱原文）。
+
+第 1 個月最低習慣：利害關係人／聯絡人表 · 含負責人之里程碑清單 · 持續風險／議題日誌 · 約定溝通節奏 · 範圍變更須指導教授確認 · 接觸臨床資料前完成倫理／IRB。
+
 ### 學生
 
 | 欄位 | |
@@ -128,7 +136,7 @@ _________________________________________________________________
 
 | 欄位 | |
 |---|---|
-| **姓名** | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| **姓名** | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | **角色** | TriMED Lab（NDMU／TSGH）計畫主持人 |
 | **日期** | |
 | **簽名** | |

@@ -1,12 +1,12 @@
 # TriMED Lab — 共用到職檢核表
 
 **實驗室：** TriMED Lab，NDMU／TSGH  
-**計畫主持人：** 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**計畫主持人：** 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 
 大學部與研究生／訪問軌道皆使用本表。完成一項即勾選。專案特定任務請寫入學生協議。
 
 **學生姓名：** _______________________________  
-**軌道：** ☐ 大學部 ☐ 研究生／訪問 ☐ 其他：__________  
+**軌道：** ☐ 大學部 ☐ 碩士班 ☐ 博士班 ☐ 博士後 ☐ 臨床研究協調員（CRC） ☐ Research Engineer ☐ 研究生／訪問合作者 ☐ 其他：__________  
 **開始日期：** ______________  
 **指導者：** _______________________________
 
@@ -16,12 +16,13 @@
 
 | 完成 | 項目 | 負責人 | 備註 |
 |---|---|---|---|
-| ☐ | 與林醫師初次面談（角色、範圍、時程、溝通節奏） | 指導教授＋學生 | |
+| ☐ | 與林教授初次面談（角色、範圍、時程、溝通節奏） | 指導教授＋學生 | |
 | ☐ | 認識指定指導者／工程聯絡人 | 指導者／工程 | 大學部：研究生指導；研究生：視需要含工程 |
 | ☐ | 取得訪客／實驗室進出說明（識別證、陪同規定） | 指導教授／行政 `[待填]` | |
 | ☐ | 確認緊急聯絡人與現場集合點 | 學生 | |
-| ☐ | 閱讀軌道期待文件（`lab-expectations-undergrad.md` 或 `lab-expectations-graduate.md`） | 學生 | |
+| ☐ | 閱讀軌道期待文件（`lab-expectations-undergrad.md`、`lab-expectations-masters.md`、`lab-expectations-phd.md`、`lab-expectations-postdoc.md`、`lab-expectations-clinical-research-coordinator.md`、`lab-expectations-research-engineer.md` 或 `lab-expectations-graduate.md`） | 學生 | |
 | ☐ | 閱讀 `data-ethics-and-compute.md` | 學生 | |
+| ☐ | 閱讀 `pmp-aligned-lab-practices.md`（People／Process／Business Environment 實驗室習慣） | 學生 | |
 | ☐ | 簽署研究／合作協議（或排定簽署時間） | 學生＋指導教授 | |
 | ☐ | 確認私人裝置上無病患資料 | 學生 | |
 
@@ -47,6 +48,7 @@
 
 | 完成 | 項目 | 負責人 | 備註 |
 |---|---|---|---|
+| ☐ | 填妥利害關係人／聯絡人表；建立里程碑清單與風險／議題日誌（對齊 PMP 之 Month-1 產物） | 學生 | |
 | ☐ | 依協議進行首批里程碑任務（Q1／Phase 1） | 學生 | |
 | ☐ | 繳交倫理確認（證書或指導教授證明） | 學生 | |
 | ☐ | 完成或排定首次實驗室會議更新 | 學生 | |
@@ -62,7 +64,7 @@
 
 | 角色 | 姓名 | 聯絡方式 |
 |---|---|---|
-| 計畫主持人 | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） | `[待填]` |
+| 計畫主持人 | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） | `[待填]` |
 | 主要指導者 | | `[待填]` |
 | 工程（若適用） | 例如：Peter、Ting（超音波專案） | `[待填]` |
 | IRB／行政窗口 | | `[待填]` |

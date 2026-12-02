@@ -1,7 +1,7 @@
 # TriMED Lab — Laboratory Expectations for Graduate / Visiting Graduate Researchers
 
 **Lab:** TriMED Lab, National Defense Medical University (NDMU) / Tri-Service General Hospital (TSGH)  
-**PI / Supervisor:** Dr. Yen-Sheng (Johnny) Lin  
+**PI / Supervisor:** Prof. Yen-Sheng (Johnny) Lin  
 **Audience:** Graduate students, visiting graduate researchers, and external research collaborators hosted at TriMED / NDMU / TSGH
 
 This document sets reusable lab norms for advanced trainees and collaborators. Project-specific scope, authorship, compute, and timelines belong in the collaborator agreement.
@@ -118,7 +118,15 @@ I have read and understand these graduate / visiting researcher laboratory expec
 
 | | Researcher | PI / Supervisor |
 |---|---|---|
-| **Name** | | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | Graduate / visiting researcher | Principal Investigator, TriMED Lab |
 | **Date** | | |
 | **Signature** | | |
+
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.

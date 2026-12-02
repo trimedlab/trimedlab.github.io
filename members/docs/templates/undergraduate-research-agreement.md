@@ -1,9 +1,9 @@
 # TriMED Lab — Undergraduate Research Agreement (Template)
 
-**Lab / Supervisor:** TriMED Lab, NDMU / TSGH — Dr. Yen-Sheng (Johnny) Lin  
+**Lab / Supervisor:** TriMED Lab, NDMU / TSGH — Prof. Yen-Sheng (Johnny) Lin  
 **Document type:** Blank fill-in agreement (modeled on the Edeline Yusuf 12-month undergraduate SOW structure)
 
-**Related lab docs:** [../lab-expectations-undergrad.md](../lab-expectations-undergrad.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
+**Related lab docs:** [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) · [../lab-expectations-undergrad.md](../lab-expectations-undergrad.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
 
 ---
 
@@ -98,7 +98,7 @@ Student acknowledges [../data-ethics-and-compute.md](../data-ethics-and-compute.
 - ☐ Year-end summary or poster draft  
 - ☐ Other: _________________________________________________
 
-**Authorship:** Contributions toward abstracts or manuscripts are possible as milestones are met and are **not automatic**. Discuss with Dr. Lin before assuming credit.
+**Authorship:** Contributions toward abstracts or manuscripts are possible as milestones are met and are **not automatic**. Discuss with Prof. Lin before assuming credit.
 
 ---
 
@@ -115,6 +115,14 @@ Before the end date (or early exit), the student will:
 
 ## 9. Signatures
 
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.
+
 ### Student
 
 | Field | |
@@ -128,7 +136,7 @@ Before the end date (or early exit), the student will:
 
 | Field | |
 |---|---|
-| **Name** | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | PI, TriMED Lab (NDMU / TSGH) |
 | **Date** | |
 | **Signature** | |

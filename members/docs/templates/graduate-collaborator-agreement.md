@@ -1,9 +1,9 @@
 # TriMED Lab — Graduate / Collaborator Research Agreement (Template)
 
-**Lab / NDMU PI:** TriMED Lab, NDMU / TSGH — Dr. Yen-Sheng (Johnny) Lin  
+**Lab / NDMU PI:** TriMED Lab, NDMU / TSGH — Prof. Yen-Sheng (Johnny) Lin  
 **Document type:** Blank fill-in agreement (modeled on the Alexander Ye NDMU SOW + TSGH engineering work-plan structure)
 
-**Related lab docs:** [../lab-expectations-graduate.md](../lab-expectations-graduate.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
+**Related lab docs:** [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) · [../lab-expectations-graduate.md](../lab-expectations-graduate.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
 
 ---
 
@@ -48,7 +48,7 @@ _________________________________________________________________
 | Role | Name | Authorship / responsibility |
 |---|---|---|
 | Analysis / code lead | | ☐ First author ☐ Other: ______ |
-| NDMU / TriMED PI | Dr. Yen-Sheng (Johnny) Lin | ☐ Corresponding ☐ Other: ______ |
+| NDMU / TriMED PI | Prof. Yen-Sheng (Johnny) Lin | ☐ Corresponding ☐ Other: ______ |
 | Partner PI | | ☐ Co-senior ☐ Other: ______ |
 | Labeling clinicians | `[TBD]` | Estimated hours: ______ |
 | Engineering contacts | | |
@@ -167,6 +167,14 @@ Before graduation or access revocation, the collaborator will:
 
 ## 11. Signatures
 
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.
+
 ### Graduate / collaborator
 
 | Field | |
@@ -180,7 +188,7 @@ Before graduation or access revocation, the collaborator will:
 
 | Field | |
 |---|---|
-| **Name** | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | PI, TriMED Lab (NDMU / TSGH) |
 | **Date** | |
 | **Signature** | |

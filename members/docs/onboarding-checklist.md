@@ -1,12 +1,12 @@
 # TriMED Lab — Shared Onboarding Checklist
 
 **Lab:** TriMED Lab, NDMU / TSGH  
-**PI:** Dr. Yen-Sheng (Johnny) Lin  
+**PI:** Prof. Yen-Sheng (Johnny) Lin  
 
 Use this checklist for both undergraduate and graduate / visiting tracks. Mark each item when complete. Project-specific tasks belong in the student’s agreement.
 
 **Student name:** _______________________________  
-**Track:** ☐ Undergraduate ☐ Graduate / visiting ☐ Other: __________  
+**Track:** ☐ Undergraduate ☐ Master’s ☐ PhD ☐ Postdoctoral fellow ☐ Clinical Research Coordinator ☐ Research Engineer ☐ Graduate / visiting collaborator ☐ Other: __________  
 **Start date:** ______________  
 **Mentor(s):** _______________________________
 
@@ -16,12 +16,13 @@ Use this checklist for both undergraduate and graduate / visiting tracks. Mark e
 
 | Done | Item | Owner | Notes |
 |---|---|---|---|
-| ☐ | Intro meeting with Dr. Lin (role, scope, schedule, communication cadence) | PI + student | |
+| ☐ | Intro meeting with Prof. Lin (role, scope, schedule, communication cadence) | PI + student | |
 | ☐ | Meet assigned mentor(s) / engineering contact(s) | Mentor / eng | Undergrad: grad mentor; Grad: engineering as applicable |
 | ☐ | Receive visitor / lab access instructions (badge, escort rules) | PI / admin `[TBD]` | |
 | ☐ | Confirm emergency contacts and onsite meeting point | Student | |
-| ☐ | Read track expectations doc (`lab-expectations-undergrad.md` or `lab-expectations-graduate.md`) | Student | |
+| ☐ | Read track expectations doc (`lab-expectations-undergrad.md`, `lab-expectations-masters.md`, `lab-expectations-phd.md`, `lab-expectations-postdoc.md`, `lab-expectations-clinical-research-coordinator.md`, `lab-expectations-research-engineer.md`, or `lab-expectations-graduate.md`) | Student | |
 | ☐ | Read `data-ethics-and-compute.md` | Student | |
+| ☐ | Read `pmp-aligned-lab-practices.md` (People / Process / Business Environment lab habits) | Student | |
 | ☐ | Sign research / collaborator agreement (or schedule signing) | Student + PI | |
 | ☐ | Confirm no patient data on personal devices | Student | |
 
@@ -47,6 +48,7 @@ Use this checklist for both undergraduate and graduate / visiting tracks. Mark e
 
 | Done | Item | Owner | Notes |
 |---|---|---|---|
+| ☐ | Stakeholder / contacts table filled; milestone list + risk/issue log started (PMP-aligned Month-1 artifacts) | Student | |
 | ☐ | First milestone tasks underway per agreement (Q1 / Phase 1) | Student | |
 | ☐ | Ethics confirmation filed (certificate or PI attestation) | Student | |
 | ☐ | First lab-meeting update delivered or scheduled | Student | |
@@ -62,7 +64,7 @@ Use this checklist for both undergraduate and graduate / visiting tracks. Mark e
 
 | Role | Name | How to reach |
 |---|---|---|
-| PI | Dr. Yen-Sheng (Johnny) Lin | `[TBD]` |
+| PI | Prof. Yen-Sheng (Johnny) Lin | `[TBD]` |
 | Primary mentor | | `[TBD]` |
 | Engineering (if applicable) | e.g., Peter, Ting (echo projects) | `[TBD]` |
 | IRB / admin liaison | | `[TBD]` |

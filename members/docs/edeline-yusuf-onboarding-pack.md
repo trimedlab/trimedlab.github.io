@@ -2,11 +2,11 @@
 
 **Student:** Edeline Priscilla Yusuf  
 **Affiliation:** B.S. in Biotechnology and Food Nutrition, National Taiwan University (NTU)  
-**Lab / Supervisor:** TriMED Lab, NDMU / TSGH — Dr. Yen-Sheng (Johnny) Lin  
+**Lab / Supervisor:** TriMED Lab, NDMU / TSGH — Prof. Yen-Sheng (Johnny) Lin  
 **Period of performance:** January 2027 – December 2027  
 **Document type:** Personalized onboarding pack + expectation agreement (derived from the 12-month undergraduate Statement of Work)
 
-**Related lab docs:** [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
+**Related lab docs:** [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) · [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
 
 ---
 
@@ -15,7 +15,7 @@
 | Role | Name |
 |---|---|
 | Undergraduate researcher | Edeline Priscilla Yusuf |
-| Principal Investigator | Dr. Yen-Sheng (Johnny) Lin |
+| Principal Investigator | Prof. Yen-Sheng (Johnny) Lin |
 | Graduate mentor(s) | `[TBD]` |
 | Incoming NTU peer (Q2 coordination) | `[TBD]` |
 
@@ -62,7 +62,7 @@ Milestone dates may shift with IRB timing or data readiness; material changes re
 
 | Channel | Expectation |
 |---|---|
-| Progress updates | Weekly or bi-weekly check-ins with graduate mentors or Dr. Lin |
+| Progress updates | Weekly or bi-weekly check-ins with graduate mentors or Prof. Lin |
 | Shared drive | Regular updates to notebooks, notes, and figures |
 | Onsite | Monthly onsite lab visits |
 | Mentorship | Structured onboarding onto existing lab scripts and protocols; guidance on clinical imaging workflows; regular feedback on analyses and drafts |
@@ -80,7 +80,7 @@ Milestone dates may shift with IRB timing or data readiness; material changes re
 
 ## 7. Authorship and long-term goals
 
-As milestones are met, Edeline may have the opportunity to contribute analytical figures, methodology sections, and data summaries toward future conference abstracts or manuscripts. Authorship is discussed with Dr. Lin and is not automatic.
+As milestones are met, Edeline may have the opportunity to contribute analytical figures, methodology sections, and data summaries toward future conference abstracts or manuscripts. Authorship is discussed with Prof. Lin and is not automatic.
 
 ---
 
@@ -90,7 +90,7 @@ Complete the shared [onboarding-checklist.md](./onboarding-checklist.md), with e
 
 | When | Priority items for this student |
 |---|---|
-| Day 1 | Intro with Dr. Lin; meet graduate mentor; read undergrad expectations + data ethics |
+| Day 1 | Intro with Prof. Lin; meet graduate mentor; read undergrad expectations + data ethics |
 | Week 1 | Colab + shared-drive access; ethics orientation scheduled; starter paper list (5–8 MSK US / nutrition / sarcopenia) |
 | Month 1 / Q1 | Ethics confirmation; literature table + 1-page synthesis; annotated sample-data Colab |
 
@@ -109,6 +109,14 @@ Complete the shared [onboarding-checklist.md](./onboarding-checklist.md), with e
 
 By signing, the student agrees to the scope, hours, milestones, communications, and lab policies referenced above. The PI agrees to provide mentorship and lab resources consistent with this plan, subject to IRB and institutional constraints.
 
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.
+
 ### Student
 
 | Field | |
@@ -122,7 +130,7 @@ By signing, the student agrees to the scope, hours, milestones, communications, 
 
 | Field | |
 |---|---|
-| **Name** | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | PI, TriMED Lab (NDMU / TSGH) |
 | **Date** | |
 | **Signature** | |

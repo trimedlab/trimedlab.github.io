@@ -2,11 +2,11 @@
 
 **研究員：** Alexander Ye  
 **文件依據日期：** NDMU 合作工作說明書（2026 年 11 月 25 日）與 TSGH 超音波工作計畫（Peter Wu 準備，2026 年 11 月 30 日）  
-**NDMU／TriMED 計畫主持人：** 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**NDMU／TriMED 計畫主持人：** 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 **Cedars-Sinai／夥伴計畫主持人：** David Ouyang 醫師（Ouyang Lab — Cedars-Sinai 與 Kaiser Permanente）  
 **工程協調（TSGH 計畫）：** Peter、Ting  
 
-**相關實驗室文件：** [lab-expectations-graduate.md](./lab-expectations-graduate.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
+**相關實驗室文件：** [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) · [lab-expectations-graduate.md](./lab-expectations-graduate.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
 
 ---
 
@@ -160,7 +160,7 @@ Ouyang Lab 希望與三軍總醫院（TSGH）及國防醫學院（NDMU）合作�
 
 | 時點 | 優先項目 |
 |---|---|
-| Day 1 | 與林醫師面談；認識 Peter／Ting；確認 VPN／Posit 路徑；閱讀研究生期待＋資料倫理 |
+| Day 1 | 與林教授面談；認識 Peter／Ting；確認 VPN／Posit 路徑；閱讀研究生期待＋資料倫理 |
 | Week 1 | 伺服器帳號；氣隙工具計畫（Docker／權重）；IRB 狀態確認；申請樣本子集 |
 | Month 1／Phase 1 | 模型可於院內伺服器運行；選定去識別路徑；與 ≥1 位工程師排定 Phase 2 啟動會 |
 
@@ -170,7 +170,7 @@ Ouyang Lab 希望與三軍總醫院（TSGH）及國防醫學院（NDMU）合作�
 
 1. 為工程師（Peter／Ting）與接替分析主導文件化環境、流程、指標與未決問題。  
 2. 於核准之 NDMU 系統存放程式、設定與驗證產物。  
-3. 與林醫師及 Ouyang 醫師確認稿件草稿狀態。  
+3. 與林教授及 Ouyang 醫師確認稿件草稿狀態。  
 4. 交出帳號；確認核准系統外無病患層級資料。  
 5. 若 Phase 3 進行中，即使臨床 API 所有權仍屬工程，仍須完成知識交接。
 
@@ -179,6 +179,14 @@ Ouyang Lab 希望與三軍總醫院（TSGH）及國防醫學院（NDMU）合作�
 ## 12. 確認與簽名
 
 簽署即表示 Alexander Ye 同意上述研究範圍、資料駐留規則、時間投入、交付物與所引用之實驗室政策，並確認第 3 節中 Phase 3 與研究 SOW 之區別。NDMU 計畫主持人同意提供場域督導、IRB 領導與臨床標註支援協調。夥伴 PI 於本地資料包之簽名為選填；多中心 DUA／IRB 仍為獨立機構文件。
+
+---
+
+## 對齊 PMP 之實驗室實務
+
+TriMED 期待成員遵循精簡專案習慣，**高階對齊**現行 PMI PMP® Exam Content Outline 領域（*People 人*、*Process 流程*、*Business Environment 商業／機構環境*）及專業倫理——見 [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md)（實驗室指引，非應考教材；不重製 PMI 考綱原文）。
+
+第 1 個月最低習慣：利害關係人／聯絡人表 · 含負責人之里程碑清單 · 持續風險／議題日誌 · 約定溝通節奏 · 範圍變更須指導教授確認 · 接觸臨床資料前完成倫理／IRB。
 
 ### 研究生／合作者
 
@@ -193,7 +201,7 @@ Ouyang Lab 希望與三軍總醫院（TSGH）及國防醫學院（NDMU）合作�
 
 | 欄位 | |
 |---|---|
-| **姓名** | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| **姓名** | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | **角色** | TriMED Lab（NDMU／TSGH）計畫主持人；通訊作者 |
 | **日期** | |
 | **簽名** | |

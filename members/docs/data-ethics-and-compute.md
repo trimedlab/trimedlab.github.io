@@ -1,7 +1,7 @@
 # TriMED Lab — Data Ethics and Compute Rules
 
 **Lab:** TriMED Lab, NDMU / TSGH  
-**PI:** Dr. Yen-Sheng (Johnny) Lin  
+**PI:** Prof. Yen-Sheng (Johnny) Lin  
 
 Concise rules for all trainees and collaborators. Project agreements may add detail; they must not weaken these constraints.
 
@@ -12,7 +12,7 @@ Concise rules for all trainees and collaborators. Project agreements may add det
 | Rule | Detail |
 |---|---|
 | Coverage first | Do not access clinical imaging, reports, or EHR-linked identifiers until the PI confirms IRB coverage for that use. |
-| PI-led IRB | IRB submissions and amendments are arranged by **Dr. Yen-Sheng Lin** (or designee). Trainees assist with materials when asked; they do not self-authorize new data uses. |
+| PI-led IRB | IRB submissions and amendments are arranged by **Prof. Yen-Sheng Lin** (or designee). Trainees assist with materials when asked; they do not self-authorize new data uses. |
 | Consent / waiver | Retrospective chart / imaging studies may proceed under a waiver of consent when IRB-approved; do not assume waiver without documentation. |
 | Orientation | Complete IRB / data-ethics orientation during onboarding (undergraduate Q1 expectation; required for all tracks before clinical data). |
 | Protocol fidelity | Stay within the approved aims, cohort windows, and data elements. Ask the PI before expanding targets or sharing beyond the study team. |
@@ -79,7 +79,7 @@ Unlisted SaaS tools that process clinical data require **explicit PI approval**.
 
 | Question | Ask |
 |---|---|
-| IRB status, new data use, clinician labeling, authorship | **Dr. Yen-Sheng (Johnny) Lin** (PI) |
+| IRB status, new data use, clinician labeling, authorship | **Prof. Yen-Sheng (Johnny) Lin** (PI) |
 | Server access, VPN / network segment, GPU, de-id tooling, API deploy | **Engineering** (for echo work plans: **Peter**, **Ting**) |
 | Partner model specs, preprocessing code sharing, derivative-model governance | **Partner PI** named in the agreement (e.g., **Dr. David Ouyang** for Cedars collaborations) |
 | Day-to-day analysis methods (undergrad) | Assigned **graduate mentor** |
@@ -94,7 +94,15 @@ I will follow these data ethics and compute rules and will ask the PI or enginee
 
 | | Trainee / collaborator | PI |
 |---|---|---|
-| **Name** | | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | | Principal Investigator |
 | **Date** | | |
 | **Signature** | | |
+
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.

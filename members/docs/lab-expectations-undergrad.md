@@ -1,7 +1,7 @@
 # TriMED Lab — Laboratory Expectations for Undergraduate Researchers
 
 **Lab:** TriMED Lab, National Defense Medical University (NDMU) / Tri-Service General Hospital (TSGH)  
-**PI / Supervisor:** Dr. Yen-Sheng (Johnny) Lin  
+**PI / Supervisor:** Prof. Yen-Sheng (Johnny) Lin  
 **Audience:** Undergraduate researchers and similar early-career trainees
 
 This document sets reusable lab norms. Project-specific scope, hours, and milestones belong in the student’s research agreement.
@@ -38,7 +38,7 @@ Undergraduates are **not** expected to lead IRB submissions, clinical care decis
 
 | Cadence | Expectation |
 |---|---|
-| Weekly or bi-weekly | Check-in with graduate mentors and/or Dr. Lin |
+| Weekly or bi-weekly | Check-in with graduate mentors and/or Prof. Lin |
 | Monthly | Onsite lab visit (when feasible) |
 | Ongoing | Shared-drive updates on notebooks, literature notes, and figures |
 
@@ -86,7 +86,7 @@ Long-term opportunities may include contributing analytical figures, methodology
 | Pilot notebooks, cleaned datasets, lab-meeting decks | Named contributor on internal reports; authorship discussed if reused externally |
 | Sustained analysis, figures, or methods for a submission | Co-authorship considered under PI criteria |
 
-- Authorship is **not automatic**. Discuss expectations with Dr. Lin before assuming credit on any abstract or paper.
+- Authorship is **not automatic**. Discuss expectations with Prof. Lin before assuming credit on any abstract or paper.
 - Do not submit work that uses TriMED data or branding without PI approval.
 
 ---
@@ -120,7 +120,15 @@ I have read and understand these undergraduate laboratory expectations.
 
 | | Student | PI / Supervisor |
 |---|---|---|
-| **Name** | | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | Undergraduate researcher | Principal Investigator, TriMED Lab |
 | **Date** | | |
 | **Signature** | | |
+
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.

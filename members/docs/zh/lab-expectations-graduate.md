@@ -1,7 +1,7 @@
 # TriMED Lab — 研究生／訪問研究生實驗室期待
 
 **實驗室：** TriMED Lab，國防醫學院（NDMU）／三軍總醫院（TSGH）  
-**計畫主持人／指導教授：** 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**計畫主持人／指導教授：** 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 **適用對象：** 研究生、訪問研究生，以及於 TriMED／NDMU／TSGH 接待之外部研究合作者
 
 本文件訂定進階訓練者與合作者之可重複使用規範。專案特定之範圍、作者身分、運算與時程應寫入合作協議。
@@ -118,7 +118,15 @@
 
 | | 研究員 | 指導教授／主持人 |
 |---|---|---|
-| **姓名** | | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| **姓名** | | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | **角色** | 研究生／訪問研究員 | TriMED Lab 計畫主持人 |
 | **日期** | | |
 | **簽名** | | |
+
+---
+
+## 對齊 PMP 之實驗室實務
+
+TriMED 期待成員遵循精簡專案習慣，**高階對齊**現行 PMI PMP® Exam Content Outline 領域（*People 人*、*Process 流程*、*Business Environment 商業／機構環境*）及專業倫理——見 [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md)（實驗室指引，非應考教材；不重製 PMI 考綱原文）。
+
+第 1 個月最低習慣：利害關係人／聯絡人表 · 含負責人之里程碑清單 · 持續風險／議題日誌 · 約定溝通節奏 · 範圍變更須指導教授確認 · 接觸臨床資料前完成倫理／IRB。

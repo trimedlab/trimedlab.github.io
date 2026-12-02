@@ -1,12 +1,12 @@
 # TriMED Lab — 大學部到職與期待協議
 
 **學生：** Edeline Priscilla Yusuf  
-**所屬：** 國立臺灣大學生物產業傳播暨發展學系／生物科技與食品營養相關學程（Biotechnology and Food Nutrition, NTU）  
-**實驗室／指導教授：** TriMED Lab，NDMU／TSGH — 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**所屬：** 國立臺灣大學生物科技與食品營養學士（B.S. in Biotechnology and Food Nutrition, NTU）  
+**實驗室／指導教授：** TriMED Lab，NDMU／TSGH — 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 **執行期間：** 2027 年 1 月 – 2027 年 12 月  
 **文件類型：** 個人化到職資料包＋期待協議（依 12 個月大學部工作說明書整理）
 
-**相關實驗室文件：** [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
+**相關實驗室文件：** [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) · [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
 
 ---
 
@@ -15,7 +15,7 @@
 | 角色 | 姓名 |
 |---|---|
 | 大學部研究員 | Edeline Priscilla Yusuf |
-| 計畫主持人 | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| 計畫主持人 | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | 研究生指導者 | `[待填]` |
 | 即將加入之臺大同儕（Q2 協調） | `[待填]` |
 
@@ -62,7 +62,7 @@
 
 | 管道 | 期待 |
 |---|---|
-| 進度更新 | 與研究生指導者或林醫師每週或隔週面談 |
+| 進度更新 | 與研究生指導者或林教授每週或隔週面談 |
 | 共用雲端 | 定期更新筆記本、筆記與圖表 |
 | 現場 | 每月現場實驗室到訪 |
 | 指導 | 既有實驗室腳本與流程之結構化導入；臨床影像工作流程指導；對分析與草稿之定期回饋 |
@@ -80,7 +80,7 @@
 
 ## 7. 作者身分與長期目標
 
-達成里程碑後，Edeline 可能有機會為未來研討會摘要或稿件貢獻分析圖、方法章節與資料摘要。作者身分須與林醫師討論，並非自動賦予。
+達成里程碑後，Edeline 可能有機會為未來研討會摘要或稿件貢獻分析圖、方法章節與資料摘要。作者身分須與林教授討論，並非自動賦予。
 
 ---
 
@@ -90,7 +90,7 @@
 
 | 時點 | 本生優先項目 |
 |---|---|
-| Day 1 | 與林醫師面談；認識研究生指導者；閱讀大學部期待＋資料倫理 |
+| Day 1 | 與林教授面談；認識研究生指導者；閱讀大學部期待＋資料倫理 |
 | Week 1 | Colab＋共用雲端存取；排定倫理導向；入門論文清單（5–8 篇肌骨超音波／營養／肌少症） |
 | Month 1／Q1 | 倫理確認；文獻表＋一頁綜述；已註解之樣本資料 Colab |
 
@@ -109,6 +109,14 @@
 
 簽署即表示學生同意上述範圍、工時、里程碑、溝通與所引用之實驗室政策。指導教授同意依本計畫提供指導與實驗室資源，惟受 IRB 與機構限制約束。
 
+---
+
+## 對齊 PMP 之實驗室實務
+
+TriMED 期待成員遵循精簡專案習慣，**高階對齊**現行 PMI PMP® Exam Content Outline 領域（*People 人*、*Process 流程*、*Business Environment 商業／機構環境*）及專業倫理——見 [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md)（實驗室指引，非應考教材；不重製 PMI 考綱原文）。
+
+第 1 個月最低習慣：利害關係人／聯絡人表 · 含負責人之里程碑清單 · 持續風險／議題日誌 · 約定溝通節奏 · 範圍變更須指導教授確認 · 接觸臨床資料前完成倫理／IRB。
+
 ### 學生
 
 | 欄位 | |
@@ -122,7 +130,7 @@
 
 | 欄位 | |
 |---|---|
-| **姓名** | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| **姓名** | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | **角色** | TriMED Lab（NDMU／TSGH）計畫主持人 |
 | **日期** | |
 | **簽名** | |

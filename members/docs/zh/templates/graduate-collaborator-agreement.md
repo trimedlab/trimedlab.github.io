@@ -1,9 +1,9 @@
 # TriMED Lab — 研究生／合作者研究協議（範本）
 
-**實驗室／NDMU 計畫主持人：** TriMED Lab，NDMU／TSGH — 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin）  
+**實驗室／NDMU 計畫主持人：** TriMED Lab，NDMU／TSGH — 林彥聖教授（Prof. Yen-Sheng / Johnny Lin）  
 **文件類型：** 空白填寫協議（結構依 Alexander Ye NDMU SOW＋TSGH 工程工作計畫）
 
-**相關實驗室文件：** [../lab-expectations-graduate.md](../lab-expectations-graduate.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
+**相關實驗室文件：** [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md) · [../lab-expectations-graduate.md](../lab-expectations-graduate.md) · [../onboarding-checklist.md](../onboarding-checklist.md) · [../data-ethics-and-compute.md](../data-ethics-and-compute.md)
 
 ---
 
@@ -48,7 +48,7 @@ _________________________________________________________________
 | 角色 | 姓名 | 作者／責任 |
 |---|---|---|
 | 分析／程式主導 | | ☐ 第一作者 ☐ 其他：______ |
-| NDMU／TriMED 計畫主持人 | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） | ☐ 通訊作者 ☐ 其他：______ |
+| NDMU／TriMED 計畫主持人 | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） | ☐ 通訊作者 ☐ 其他：______ |
 | 夥伴計畫主持人 | | ☐ 共同資深 ☐ 其他：______ |
 | 標註臨床醫師 | `[待填]` | 估計工時：______ |
 | 工程聯絡人 | | |
@@ -167,6 +167,14 @@ _________________________________________________________________
 
 ## 11. 簽名
 
+---
+
+## 對齊 PMP 之實驗室實務
+
+TriMED 期待成員遵循精簡專案習慣，**高階對齊**現行 PMI PMP® Exam Content Outline 領域（*People 人*、*Process 流程*、*Business Environment 商業／機構環境*）及專業倫理——見 [pmp-aligned-lab-practices.md](../pmp-aligned-lab-practices.md)（實驗室指引，非應考教材；不重製 PMI 考綱原文）。
+
+第 1 個月最低習慣：利害關係人／聯絡人表 · 含負責人之里程碑清單 · 持續風險／議題日誌 · 約定溝通節奏 · 範圍變更須指導教授確認 · 接觸臨床資料前完成倫理／IRB。
+
 ### 研究生／合作者
 
 | 欄位 | |
@@ -180,7 +188,7 @@ _________________________________________________________________
 
 | 欄位 | |
 |---|---|
-| **姓名** | 林彥聖醫師（Dr. Yen-Sheng / Johnny Lin） |
+| **姓名** | 林彥聖教授（Prof. Yen-Sheng / Johnny Lin） |
 | **角色** | TriMED Lab（NDMU／TSGH）計畫主持人 |
 | **日期** | |
 | **簽名** | |

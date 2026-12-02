@@ -2,11 +2,11 @@
 
 **Researcher:** Alexander Ye  
 **Document date basis:** NDMU Collaboration Statement of Work (25 Nov 2026) and TSGH Echo Work Plan (prepared by Peter Wu, 30 Nov 2026)  
-**NDMU / TriMED PI:** Dr. Yen-Sheng (Johnny) Lin  
+**NDMU / TriMED PI:** Prof. Yen-Sheng (Johnny) Lin  
 **Cedars-Sinai / partner PI:** Dr. David Ouyang (Ouyang Lab — Cedars-Sinai and Kaiser Permanente)  
 **Engineering coordination (TSGH plan):** Peter, Ting  
 
-**Related lab docs:** [lab-expectations-graduate.md](./lab-expectations-graduate.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
+**Related lab docs:** [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) · [lab-expectations-graduate.md](./lab-expectations-graduate.md) · [onboarding-checklist.md](./onboarding-checklist.md) · [data-ethics-and-compute.md](./data-ethics-and-compute.md)
 
 ---
 
@@ -160,7 +160,7 @@ Complete [onboarding-checklist.md](./onboarding-checklist.md), with emphasis on:
 
 | When | Priority items |
 |---|---|
-| Day 1 | Intro with Dr. Lin; meet Peter/Ting; confirm VPN / Posit path; read graduate expectations + data ethics |
+| Day 1 | Intro with Prof. Lin; meet Peter/Ting; confirm VPN / Posit path; read graduate expectations + data ethics |
 | Week 1 | Server account; air-gap tooling plan (Docker/weights); IRB status check; sample subset request |
 | Month 1 / Phase 1 | Models runnable on in-house server; de-id path chosen; Phase 2 kickoff scheduled with ≥1 engineer |
 
@@ -180,6 +180,14 @@ Complete [onboarding-checklist.md](./onboarding-checklist.md), with emphasis on:
 
 By signing, Alexander Ye agrees to the research scope, data residency rules, time commitment, deliverables, and lab policies referenced above, and acknowledges the Phase 3 vs. research-SOW distinction in §3. The NDMU PI agrees to site supervision, IRB leadership, and coordination of clinical labeling support. Partner-PI signature is optional on this local pack; multi-site DUAs / IRBs remain separate institutional documents.
 
+---
+
+## PMP-aligned lab practices
+
+TriMED expects members to follow concise project habits aligned **at a high level** with the current PMI PMP® Exam Content Outline domains (*People*, *Process*, *Business Environment*), plus ethical conduct—see [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) (lab guide, not a study guide; no PMI exam text reproduced).
+
+Minimum Month-1 habits: stakeholder/contacts table · milestone list with owners · living risk/issue log · agreed communication cadence · scope changes only with PI acknowledgment · ethics/IRB before clinical data.
+
 ### Graduate / collaborator
 
 | Field | |
@@ -193,7 +201,7 @@ By signing, Alexander Ye agrees to the research scope, data residency rules, tim
 
 | Field | |
 |---|---|
-| **Name** | Dr. Yen-Sheng (Johnny) Lin |
+| **Name** | Prof. Yen-Sheng (Johnny) Lin |
 | **Role** | PI, TriMED Lab (NDMU / TSGH); corresponding author |
 | **Date** | |
 | **Signature** | |

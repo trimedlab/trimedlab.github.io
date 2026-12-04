@@ -172,7 +172,18 @@
       font-size: 1.15rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto;
     }
 
-    .team { background: var(--bg); color: var(--text); padding: 8rem 3rem; overflow: hidden; }
+    /* overflow must stay visible so absolute .member-dropdown panels can extend past
+       the Lab Members section; otherwise Alumni (next sibling) covers/clips them. */
+    .team {
+      background: var(--bg); color: var(--text); padding: 8rem 3rem;
+      overflow: visible; position: relative; z-index: 3;
+    }
+    .alumni {
+      position: relative; z-index: 2;
+    }
+    .teaching {
+      position: relative; z-index: 1;
+    }
     .team-header { text-align: center; margin-bottom: 6rem; }
     .team-header h2 {
       font-family: 'Playfair Display', 'Noto Sans TC', serif; font-size: 4rem; color: var(--primary);
@@ -265,9 +276,9 @@
       border-top-color: transparent; border-bottom-color: currentColor;
       vertical-align: 0.35em;
     }
-    .team-member:has(.member-dropdown.open) { z-index: 6; }
+    .team-member:has(.member-dropdown.open) { z-index: 20; }
     .member-dropdown {
-      display: none; position: absolute; z-index: 7; top: calc(100% + 0.45rem); right: 0;
+      display: none; position: absolute; z-index: 21; top: calc(100% + 0.45rem); right: 0;
       width: min(22rem, calc(100vw - 2rem)); padding: 0.95rem 1rem; text-align: left;
       background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16); color: var(--text);

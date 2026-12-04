@@ -278,13 +278,15 @@
     }
     .team-member:has(.member-dropdown.open) { z-index: 20; }
     .member-dropdown {
-      display: none; position: absolute; z-index: 21; top: calc(100% + 0.45rem); right: 0;
-      width: min(22rem, calc(100vw - 2rem)); padding: 0.95rem 1rem; text-align: left;
+      /* Fixed when open (via JS) so panels escape .team / transform stacking and
+         paint above Alumni instead of being clipped at the section boundary. */
+      display: none; position: fixed; z-index: 900; top: 0; left: 0;
+      width: min(22rem, calc(100vw - 2rem)); max-height: min(70vh, 28rem);
+      overflow-y: auto; padding: 0.95rem 1rem; text-align: left;
       background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16); color: var(--text);
     }
     .member-dropdown.open { display: block; }
-    .member-dropdown.align-start { left: 0; right: auto; }
     .member-dropdown p,
     .alumni .member-dropdown p { margin: 0; color: var(--text); opacity: 1; font-size: 0.9rem; line-height: 1.65; }
     .member-dropdown p + p { margin-top: 0.75rem; }
@@ -1045,23 +1047,66 @@
     document.getElementById('kpiModal').addEventListener('click', function(e) {
       if (e.target === this) closeKPI();
     });
+    function clearMemberDropdownPosition(panel) {
+      if (!panel) return;
+      panel.style.top = '';
+      panel.style.left = '';
+      panel.style.right = '';
+      panel.style.bottom = '';
+      panel.style.maxWidth = '';
+    }
+    function positionMemberDropdown(btn, panel) {
+      if (!btn || !panel) return;
+      var gap = 8;
+      var margin = 12;
+      var rect = btn.getBoundingClientRect();
+      var width = Math.min(panel.offsetWidth || 352, window.innerWidth - margin * 2);
+      var preferRight = rect.right;
+      var left = Math.min(Math.max(margin, preferRight - width), window.innerWidth - width - margin);
+      if (panel.classList.contains('align-start')) {
+        left = Math.min(Math.max(margin, rect.left), window.innerWidth - width - margin);
+      }
+      panel.style.width = width + 'px';
+      panel.style.left = left + 'px';
+      panel.style.right = 'auto';
+      panel.style.bottom = 'auto';
+      // Prefer below the name; flip above if not enough space.
+      var below = rect.bottom + gap;
+      panel.style.top = below + 'px';
+      var panelHeight = panel.getBoundingClientRect().height;
+      if (below + panelHeight > window.innerHeight - margin && rect.top - gap - panelHeight >= margin) {
+        panel.style.top = Math.max(margin, rect.top - gap - panelHeight) + 'px';
+      }
+    }
     function closeMemberMenus() {
       document.querySelectorAll('.member-toggle').forEach(function(btn) {
         btn.setAttribute('aria-expanded', 'false');
         var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        if (panel) panel.classList.remove('open');
+        if (panel) {
+          panel.classList.remove('open');
+          clearMemberDropdownPosition(panel);
+        }
+      });
+    }
+    function openMemberMenu(btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.setAttribute('aria-expanded', 'true');
+      panel.classList.add('open');
+      positionMemberDropdown(btn, panel);
+    }
+    function repositionOpenMemberMenus() {
+      document.querySelectorAll('.member-toggle[aria-expanded="true"]').forEach(function(btn) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel && panel.classList.contains('open')) positionMemberDropdown(btn, panel);
       });
     }
     document.querySelectorAll('.member-toggle').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         e.stopPropagation();
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
         var willOpen = btn.getAttribute('aria-expanded') !== 'true';
         closeMemberMenus();
-        if (willOpen) {
-          btn.setAttribute('aria-expanded', 'true');
-          panel.classList.add('open');
-        }
+        if (willOpen) openMemberMenu(btn);
       });
     });
     document.addEventListener('click', function(e) {
@@ -1073,6 +1118,8 @@
         closeMemberMenus();
       }
     });
+    window.addEventListener('resize', repositionOpenMemberMenus);
+    window.addEventListener('scroll', repositionOpenMemberMenus, true);
   </script>
 </body>
 </html>

@@ -227,7 +227,9 @@
       position: relative;
       text-align: center; opacity: 0; transform: translateY(40px) scale(0.9); transition: all 0.8s;
     }
-    .team-member.visible { opacity: 1; transform: translateY(0) scale(1); }
+    /* Use transform:none when settled — any non-none transform makes position:fixed
+       children (member bios) resolve against the card instead of the viewport. */
+    .team-member.visible { opacity: 1; transform: none; }
     .team-member:nth-child(1) { transition-delay: 0s; }
     .team-member:nth-child(2) { transition-delay: 0.15s; }
     .team-member:nth-child(3) { transition-delay: 0.3s; }
@@ -249,6 +251,11 @@
     .team-member:hover {
       transform: translateY(-8px) scale(1.02);
       box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    /* Keep hover lift off while a bio is open so fixed positioning stays viewport-true. */
+    .team-member:has(.member-dropdown.open),
+    .team-member:has(.member-dropdown.open):hover {
+      transform: none;
     }
     .teaching { overflow-wrap: break-word; scroll-margin-top: 5rem; }
     .teaching p { color: rgba(255,255,255,0.86); }
@@ -1054,6 +1061,21 @@
       panel.style.right = '';
       panel.style.bottom = '';
       panel.style.maxWidth = '';
+      panel.style.width = '';
+    }
+    function rememberMemberDropdownHome(panel) {
+      if (!panel || panel._memberHome) return;
+      panel._memberHome = { parent: panel.parentNode, next: panel.nextSibling };
+    }
+    function restoreMemberDropdownHome(panel) {
+      if (!panel || !panel._memberHome || !panel._memberHome.parent) return;
+      if (panel.parentNode === panel._memberHome.parent) return;
+      var home = panel._memberHome;
+      if (home.next && home.next.parentNode === home.parent) {
+        home.parent.insertBefore(panel, home.next);
+      } else {
+        home.parent.appendChild(panel);
+      }
     }
     function positionMemberDropdown(btn, panel) {
       if (!btn || !panel) return;
@@ -1085,12 +1107,16 @@
         if (panel) {
           panel.classList.remove('open');
           clearMemberDropdownPosition(panel);
+          restoreMemberDropdownHome(panel);
         }
       });
     }
     function openMemberMenu(btn) {
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
       if (!panel) return;
+      rememberMemberDropdownHome(panel);
+      // Portal to body so viewport-fixed coords are not skewed by card transforms.
+      document.body.appendChild(panel);
       btn.setAttribute('aria-expanded', 'true');
       panel.classList.add('open');
       positionMemberDropdown(btn, panel);

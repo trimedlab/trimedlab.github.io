@@ -30,6 +30,11 @@ Until `databaseURL` is set, the calendar UI still appears after login but shows 
 - The calendar client only creates/deletes entries for the signed-in username.
 - RTDB rules for a password-only lab login cannot cryptographically bind Firebase writes to that username without Firebase Auth; treat the database URL as lab-internal and rotate/rebuild if abused.
 
+## Role identity (medical students)
+- Roles `med-junior` (years 1–3, pre-clinical / early) and `med-senior` (last 3 years, later clinical) are separate from undergrad/masters.
+- New marks store optional `role` on the entry. Chips/legend/.ics use short labels **Med Jr** / **Med Sr** with distinct colors (`#0284c7` / `#c2410c`).
+- Do not add `AUTH_ACCOUNTS` for medical students until name, username, password, and junior vs senior are provided.
+
 ## PI Google Calendar mirror
 When a member marks an hour, the client also POSTs to the same Apps Script URL as 1:1 Meet booking (`TRIMED_MEETING_BOOKING_CONFIG.bookingEndpoint`) with `action: "member_hour_upsert"` so **johnnylin99@gmail.com** gets a one-hour Asia/Taipei event (`TriMED hours — {username}`). Unmark sends `member_hour_delete`.
 
@@ -54,6 +59,13 @@ Entries keyed by `user|date|hour`:
       "hour": 14,
       "updatedAt": "2026-12-08T08:00:00.000Z",
       "googleEventId": "optional-id-from-pi-calendar-when-endpoint-live"
+    },
+    "FutureMedUser|2026-12-08|15": {
+      "user": "FutureMedUser",
+      "role": "med-junior",
+      "date": "2026-12-08",
+      "hour": 15,
+      "updatedAt": "2026-12-08T08:00:00.000Z"
     }
   }
 }

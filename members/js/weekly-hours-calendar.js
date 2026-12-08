@@ -13,8 +13,20 @@
     Minori135: '#e11d48'
   };
 
+  /* Role identity colors — med tracks use these so hours show as Med Jr / Med Sr. */
+  var ROLE_COLORS = {
+    'med-junior': '#0284c7', /* sky — years 1–3 pre-clinical / early */
+    'med-senior': '#c2410c'  /* orange — last 3 years later clinical */
+  };
+
+  var ROLE_SHORT = {
+    'med-junior': { en: 'Med Jr', zh: '醫低', fullEn: 'Med Jr (years 1–3)', fullZh: '醫低（前 3 年）' },
+    'med-senior': { en: 'Med Sr', zh: '醫高', fullEn: 'Med Sr (last 3 years)', fullZh: '醫高（後 3 年）' }
+  };
+
   var state = {
     user: null,
+    roles: [],
     weekAnchor: startOfWeek(new Date()), /* Monday */
     entries: {}, /* id -> entry */
     status: 'idle',
@@ -22,6 +34,40 @@
     pollTimer: null,
     chromeBound: false
   };
+
+  function primaryRole(roles) {
+    var list = roles || [];
+    if (list.indexOf('med-junior') !== -1) return 'med-junior';
+    if (list.indexOf('med-senior') !== -1) return 'med-senior';
+    return list[0] || null;
+  }
+
+  function roleOfEntry(entry) {
+    if (entry && entry.role) return entry.role;
+    if (entry && entry.user === state.user) return primaryRole(state.roles);
+    return null;
+  }
+
+  function colorFor(user, role) {
+    if (role && ROLE_COLORS[role]) return ROLE_COLORS[role];
+    if (MEMBER_COLORS[user]) return MEMBER_COLORS[user];
+    var h = 0;
+    var key = String(user || '');
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return 'hsl(' + (h % 360) + ' 62% 42%)';
+  }
+
+  function displayLabel(user, role) {
+    var short = role && ROLE_SHORT[role];
+    if (short) return short.en + ' · ' + user;
+    return user;
+  }
+
+  function legendLabel(user, role) {
+    var short = role && ROLE_SHORT[role];
+    if (short) return short.fullEn + ' · ' + user;
+    return user;
+  }
 
   function cfg() {
     return window.TRIMED_CALENDAR_CONFIG || {};
@@ -94,13 +140,6 @@
       console.warn('TriMED PI Calendar hour sync failed', err);
       return entry;
     }
-  }
-
-  function colorFor(user) {
-    if (MEMBER_COLORS[user]) return MEMBER_COLORS[user];
-    var h = 0;
-    for (var i = 0; i < user.length; i++) h = (h * 31 + user.charCodeAt(i)) >>> 0;
-    return 'hsl(' + (h % 360) + ' 62% 42%)';
   }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -182,20 +221,25 @@
   function renderLegend() {
     var host = document.getElementById('hours-legend');
     if (!host) return;
-    var users = {};
+    var byUser = {};
     Object.keys(state.entries).forEach(function (id) {
       var e = state.entries[id];
-      if (e && e.user) users[e.user] = true;
+      if (e && e.user) {
+        byUser[e.user] = roleOfEntry(e) || byUser[e.user] || null;
+      }
     });
-    if (state.user) users[state.user] = true;
-    var names = Object.keys(users).sort();
+    if (state.user) {
+      byUser[state.user] = primaryRole(state.roles) || byUser[state.user] || null;
+    }
+    var names = Object.keys(byUser).sort();
     host.innerHTML = '';
     names.forEach(function (u) {
+      var role = byUser[u];
       var item = document.createElement('span');
       item.className = 'hours-legend-item';
-      item.innerHTML = '<i style="background:' + colorFor(u) + '"></i>' +
+      item.innerHTML = '<i style="background:' + colorFor(u, role) + '"></i>' +
         '<span class="hours-legend-name"></span>';
-      item.querySelector('.hours-legend-name').textContent = u + (u === state.user ? '' : '');
+      item.querySelector('.hours-legend-name').textContent = legendLabel(u, role);
       if (u === state.user) item.classList.add('is-me');
       host.appendChild(item);
     });
@@ -257,12 +301,13 @@
         if (mine) td.classList.add('is-mine');
 
         marks.forEach(function (m) {
+          var role = roleOfEntry(m);
           var chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'hours-chip' + (m.user === state.user ? ' is-mine' : '');
-          chip.style.background = colorFor(m.user);
-          chip.title = m.user + ' · ' + date + ' ' + pad2(m.hour) + ':00';
-          chip.textContent = m.user;
+          chip.style.background = colorFor(m.user, role);
+          chip.title = displayLabel(m.user, role) + ' · ' + date + ' ' + pad2(m.hour) + ':00';
+          chip.textContent = role && ROLE_SHORT[role] ? ROLE_SHORT[role].en : m.user;
           chip.disabled = m.user !== state.user;
           if (m.user === state.user) {
             chip.addEventListener('click', function (ev) {
@@ -324,10 +369,12 @@
       } else {
         var entry = {
           user: state.user,
+          role: primaryRole(state.roles) || undefined,
           date: date,
           hour: hour,
           updatedAt: new Date().toISOString()
         };
+        if (!entry.role) delete entry.role;
         entry = await syncHourToPiCalendar(entry, 'upsert');
         await putEntry(id, entry);
         state.entries[id] = entry;
@@ -457,8 +504,10 @@
     entries.forEach(function (e) {
       var hour = Number(e.hour);
       var uid = entryId(e.user, e.date, hour) + '@trimedlab.github.io';
-      var summary = 'TriMED — ' + e.user;
-      var desc = 'TriMED lab hours (' + e.user + ')';
+      var role = roleOfEntry(e);
+      var who = displayLabel(e.user, role);
+      var summary = 'TriMED — ' + who;
+      var desc = 'TriMED lab hours (' + who + ')';
       lines.push('BEGIN:VEVENT');
       lines.push('UID:' + uid);
       lines.push('DTSTAMP:' + stamp);
@@ -537,8 +586,9 @@
   }
 
   window.TriMEDWeeklyHours = {
-    start: function (username) {
+    start: function (username, roles) {
       state.user = username;
+      state.roles = roles || [];
       state.weekAnchor = startOfWeek(new Date());
       bindChrome();
       renderGrid();
@@ -547,6 +597,7 @@
     stop: function () {
       stopSync();
       state.user = null;
+      state.roles = [];
       state.entries = {};
     }
   };

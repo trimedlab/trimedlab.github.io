@@ -11,6 +11,8 @@
 | 文件 | 用途 |
 |---|---|
 | [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) | 大學部研究員 |
+| [lab-expectations-med-junior.md](./lab-expectations-med-junior.md) | 醫學生 — 前 3 年（預臨床／早期） |
+| [lab-expectations-med-senior.md](./lab-expectations-med-senior.md) | 醫學生 — 後 3 年（較後期臨床） |
 | [lab-expectations-masters.md](./lab-expectations-masters.md) | 碩士班研究生 |
 | [lab-expectations-phd.md](./lab-expectations-phd.md) | 博士班研究生 |
 | [lab-expectations-postdoc.md](./lab-expectations-postdoc.md) | 博士後研究員 |
@@ -24,6 +26,8 @@
 | [minori-yamashita-onboarding-pack.md](./minori-yamashita-onboarding-pack.md) | Minori 大學部／研究志工實習個人化資料包 |
 | [alexander-ye-onboarding-pack.md](./alexander-ye-onboarding-pack.md) | Alexander 研究生／合作者個人化資料包 |
 | [templates/undergraduate-research-agreement.md](./templates/undergraduate-research-agreement.md) | 大學部協議空白範本 |
+| [templates/medical-student-junior-agreement.md](./templates/medical-student-junior-agreement.md) | 低年級醫學生協議空白範本（前 3 年） |
+| [templates/medical-student-senior-agreement.md](./templates/medical-student-senior-agreement.md) | 高年級醫學生協議空白範本（後 3 年） |
 | [templates/masters-research-agreement.md](./templates/masters-research-agreement.md) | 碩士班協議空白範本 |
 | [templates/phd-research-agreement.md](./templates/phd-research-agreement.md) | 博士班協議空白範本 |
 | [templates/postdoc-research-agreement.md](./templates/postdoc-research-agreement.md) | 博士後協議空白範本 |
@@ -40,6 +44,8 @@
 
 ### 個別 PDF（實驗室期待）
 - [lab-expectations-undergrad-zh.pdf](../downloads/zh/lab-expectations-undergrad-zh.pdf)
+- [lab-expectations-med-junior-zh.pdf](../downloads/zh/lab-expectations-med-junior-zh.pdf)
+- [lab-expectations-med-senior-zh.pdf](../downloads/zh/lab-expectations-med-senior-zh.pdf)
 - [lab-expectations-masters-zh.pdf](../downloads/zh/lab-expectations-masters-zh.pdf)
 - [lab-expectations-phd-zh.pdf](../downloads/zh/lab-expectations-phd-zh.pdf)
 - [lab-expectations-postdoc-zh.pdf](../downloads/zh/lab-expectations-postdoc-zh.pdf)
@@ -55,6 +61,8 @@
 
 ### 範本 PDF
 - [templates/undergraduate-research-agreement-zh.pdf](../downloads/zh/templates/undergraduate-research-agreement-zh.pdf)
+- [templates/medical-student-junior-agreement-zh.pdf](../downloads/zh/templates/medical-student-junior-agreement-zh.pdf)
+- [templates/medical-student-senior-agreement-zh.pdf](../downloads/zh/templates/medical-student-senior-agreement-zh.pdf)
 - [templates/masters-research-agreement-zh.pdf](../downloads/zh/templates/masters-research-agreement-zh.pdf)
 - [templates/phd-research-agreement-zh.pdf](../downloads/zh/templates/phd-research-agreement-zh.pdf)
 - [templates/postdoc-research-agreement-zh.pdf](../downloads/zh/templates/postdoc-research-agreement-zh.pdf)
@@ -67,6 +75,8 @@
 - [minori-yamashita-onboarding-pack-zh.docx](../downloads/zh/minori-yamashita-onboarding-pack-zh.docx)
 - [alexander-ye-onboarding-pack-zh.docx](../downloads/zh/alexander-ye-onboarding-pack-zh.docx)
 - [templates/undergraduate-research-agreement-zh.docx](../downloads/zh/templates/undergraduate-research-agreement-zh.docx)
+- [templates/medical-student-junior-agreement-zh.docx](../downloads/zh/templates/medical-student-junior-agreement-zh.docx)
+- [templates/medical-student-senior-agreement-zh.docx](../downloads/zh/templates/medical-student-senior-agreement-zh.docx)
 - [templates/masters-research-agreement-zh.docx](../downloads/zh/templates/masters-research-agreement-zh.docx)
 - [templates/phd-research-agreement-zh.docx](../downloads/zh/templates/phd-research-agreement-zh.docx)
 - [templates/postdoc-research-agreement-zh.docx](../downloads/zh/templates/postdoc-research-agreement-zh.docx)

@@ -2,7 +2,7 @@
 
 English onboarding materials for trainees and research staff at TriMED Lab (NDMU / TSGH), supervised by **Prof. Yen-Sheng (Johnny) Lin**.
 
-Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Research Coordinator (CRC), Research Engineer, and graduate / visiting collaborator. Grounded in current student statements of work (Edeline Priscilla Yusuf; Alexander Ye) and the TSGH Echo Work Plan. Reuse lab-wide docs; fill a blank template (or adapt a personalized pack) for agreements.
+Tracks covered: undergraduate, medical student junior (years 1–3), medical student senior (last 3 years), master’s, PhD, postdoctoral fellow, Clinical Research Coordinator (CRC), Research Engineer, and graduate / visiting collaborator. Grounded in current student statements of work (Edeline Priscilla Yusuf; Alexander Ye; Minori Yamashita) and the TSGH Echo Work Plan, plus public team context for medical students (e.g. UT Southwestern). Reuse lab-wide docs; fill a blank template (or adapt a personalized pack) for agreements.
 
 **Traditional Chinese (Taiwan):** [zh/README.md](./zh/README.md) · combined PDF [`downloads/zh/TriMED-Student-Onboarding-Pack-zh.pdf`](./downloads/zh/TriMED-Student-Onboarding-Pack-zh.pdf)
 
@@ -11,6 +11,8 @@ Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Re
 | Document | Purpose |
 |---|---|
 | [lab-expectations-undergrad.md](./lab-expectations-undergrad.md) | Undergraduate researchers |
+| [lab-expectations-med-junior.md](./lab-expectations-med-junior.md) | Medical students — years 1–3 (pre-clinical / early) |
+| [lab-expectations-med-senior.md](./lab-expectations-med-senior.md) | Medical students — last 3 years (later clinical) |
 | [lab-expectations-masters.md](./lab-expectations-masters.md) | Master’s students (碩士班) |
 | [lab-expectations-phd.md](./lab-expectations-phd.md) | PhD students (博士班) |
 | [lab-expectations-postdoc.md](./lab-expectations-postdoc.md) | Postdoctoral fellows (博士後) |
@@ -24,6 +26,8 @@ Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Re
 | [minori-yamashita-onboarding-pack.md](./minori-yamashita-onboarding-pack.md) | Personalized undergrad / volunteer-intern pack (Minori) |
 | [alexander-ye-onboarding-pack.md](./alexander-ye-onboarding-pack.md) | Personalized graduate/collaborator pack (Alexander) |
 | [templates/undergraduate-research-agreement.md](./templates/undergraduate-research-agreement.md) | Blank undergrad agreement |
+| [templates/medical-student-junior-agreement.md](./templates/medical-student-junior-agreement.md) | Blank junior medical-student agreement (years 1–3) |
+| [templates/medical-student-senior-agreement.md](./templates/medical-student-senior-agreement.md) | Blank senior medical-student agreement (last 3 years) |
 | [templates/masters-research-agreement.md](./templates/masters-research-agreement.md) | Blank master’s agreement |
 | [templates/phd-research-agreement.md](./templates/phd-research-agreement.md) | Blank PhD agreement |
 | [templates/postdoc-research-agreement.md](./templates/postdoc-research-agreement.md) | Blank postdoc agreement |

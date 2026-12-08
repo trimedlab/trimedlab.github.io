@@ -16,7 +16,7 @@
  */
 window.TRIMED_MEETING_BOOKING_CONFIG = {
   /* Deployed Apps Script Web App URL (must end with /exec — never /dev). */
-  bookingEndpoint: 'https://script.google.com/macros/s/AKfycbxe4PdVIJtYsvRq-ydIP0fTprgGxvCLE69jI05i_9ZZV0c-t9dYy5VYanEcqimj1OlV6A/exec',
+  bookingEndpoint: 'https://script.google.com/macros/s/AKfycbxTfoLbn7uwWHhqERjFdU4q0cc66BfY9vDXsBeysZ7MaomcmS6TydxBS9x6buZx--ka/exec',
   piEmail: 'johnnylin99@gmail.com',
   timezone: 'Asia/Taipei',
   durationsMin: [30, 45, 60],

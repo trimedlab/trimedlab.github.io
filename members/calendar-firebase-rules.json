@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "trimedWeeklyHours": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren(['schemaVersion']) || newData.hasChildren(['weeks']) || newData.hasChildren(['entries'])",
+      "schemaVersion": {
+        ".validate": "newData.isNumber()"
+      },
+      "entries": {
+        "$entryId": {
+          ".validate": "newData.hasChildren(['user', 'date', 'hour', 'updatedAt'])",
+          "user": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length < 64" },
+          "date": { ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)" },
+          "hour": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 23" },
+          "updatedAt": { ".validate": "newData.isString()" }
+        }
+      }
+    }
+  }
+}

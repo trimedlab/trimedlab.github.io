@@ -50,7 +50,7 @@
     * { -webkit-tap-highlight-color: transparent; }
 
     a, button, .lang-toggle button, .hamburger, .nav-links a,
-    .mobile-overlay-nav a, .members-btn, .download-link {
+    .mobile-overlay-nav a, .members-btn, .download-link, .hours-nav button {
       min-height: 44px;
       min-width: 44px;
     }
@@ -325,6 +325,79 @@
     }
     .doc-table a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .doc-table a:hover { text-decoration: underline; }
+
+    /* Weekly TriMED hours */
+    .hours-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
+      justify-content: space-between; margin: 0.85rem 0 0.75rem;
+    }
+    .hours-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .hours-nav button {
+      border: 1px solid var(--border); background: #fff; border-radius: 8px;
+      padding: 0.4rem 0.75rem; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      color: var(--text);
+    }
+    .hours-nav button:hover { border-color: var(--accent); color: var(--accent); }
+    .hours-week-label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .hours-status {
+      font-size: 0.82rem; color: var(--text-light); margin: 0 0 0.75rem; min-height: 1.2em;
+    }
+    .hours-status[data-kind="error"] { color: #b91c1c; }
+    .hours-status[data-kind="warn"] { color: #b45309; }
+    .hours-status[data-kind="ok"] { color: #047857; }
+    .hours-status[data-kind="busy"] { color: var(--accent); }
+    .hours-legend {
+      display: flex; flex-wrap: wrap; gap: 0.55rem 0.9rem; margin: 0 0 0.85rem;
+      font-size: 0.8rem; color: var(--text-light);
+    }
+    .hours-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .hours-legend-item i {
+      width: 0.7rem; height: 0.7rem; border-radius: 999px; display: inline-block;
+    }
+    .hours-legend-item.is-me { font-weight: 700; color: var(--text); }
+    .hours-scroll {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: 12px;
+      background: #fff; -webkit-overflow-scrolling: touch;
+    }
+    .hours-grid {
+      width: 100%; border-collapse: collapse; min-width: 720px;
+      table-layout: fixed; font-size: 0.78rem;
+    }
+    .hours-grid th, .hours-grid td {
+      border: 1px solid var(--border); padding: 0.25rem; vertical-align: top;
+    }
+    .hours-grid thead th {
+      background: #f8fafc; text-align: center; font-weight: 700; padding: 0.55rem 0.3rem;
+    }
+    .hours-grid thead th small {
+      display: block; font-weight: 500; color: var(--text-light); margin-top: 0.15rem;
+    }
+    .hours-grid .hours-corner { width: 4.2rem; }
+    .hours-grid tbody th {
+      background: #f8fafc; text-align: right; padding-right: 0.45rem;
+      font-variant-numeric: tabular-nums; color: var(--text-light); font-weight: 600;
+    }
+    .hours-cell { height: 3.1rem; cursor: pointer; background: #fff; }
+    .hours-cell:hover { background: rgba(59, 130, 246, 0.06); }
+    .hours-cell.is-mine { box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35); }
+    .hours-stack {
+      display: flex; flex-wrap: wrap; gap: 0.2rem; align-items: flex-start;
+      min-height: 2.4rem;
+    }
+    .hours-chip {
+      border: 0; border-radius: 999px; color: #fff; font-size: 0.65rem; font-weight: 700;
+      padding: 0.18rem 0.42rem; line-height: 1.2; cursor: default; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-height: 0; min-width: 0;
+    }
+    .hours-chip.is-mine { cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,0.7); }
+    .hours-add {
+      border: 1px dashed #cbd5e1; background: transparent; color: #94a3b8;
+      border-radius: 6px; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.35rem;
+      cursor: pointer; min-height: 0; min-width: 0; line-height: 1.2;
+    }
+    .hours-add:hover { border-color: var(--accent); color: var(--accent); }
+    .hours-help { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-light); }
 
     .download-grid {
       display: grid;
@@ -773,6 +846,7 @@
               <li><a href="#checklist"><span class="toc-num">3</span><span class="en">Checklist</span><span class="zh">檢核表</span></a></li>
               <li><a href="#agreements"><span class="toc-num">4</span><span class="en">Agreements</span><span class="zh">協議</span></a></li>
               <li><a href="#downloads"><span class="toc-num">5</span><span class="en">Downloads</span><span class="zh">下載</span></a></li>
+              <li><a href="#weekly-hours"><span class="toc-num">6</span><span class="en">Weekly hours</span><span class="zh">每週時數</span></a></li>
             </ol>
           </nav>
 
@@ -1287,6 +1361,41 @@
               </div>
             </div>
 
+            <div id="weekly-hours" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">6</span><span class="en">Lab hours</span><span class="zh">實驗室時數</span></p>
+              <h2>
+                <span class="en">Weekly TriMED hours</span>
+                <span class="zh">每週 TriMED 時數</span>
+              </h2>
+              <p class="muted en-block">Mark the hours you are working on TriMED this week. Everyone signed in sees the same shared calendar (Firebase Realtime Database — not browser-only storage). You can only add or remove your own marks.</p>
+              <p class="muted zh-block">標示本週您投入 TriMED 的時段。所有已登入成員看到同一份共用行事曆（Firebase Realtime Database，非僅本機瀏覽器）。您只能新增或移除自己的標記。</p>
+
+              <div class="hours-toolbar">
+                <div class="hours-nav">
+                  <button type="button" id="hours-prev"><span class="en">Prev week</span><span class="zh">上一週</span></button>
+                  <button type="button" id="hours-today"><span class="en">This week</span><span class="zh">本週</span></button>
+                  <button type="button" id="hours-next"><span class="en">Next week</span><span class="zh">下一週</span></button>
+                </div>
+                <div class="hours-week-label" id="hours-week-label">
+                  <span class="en">Week</span><span class="zh">週次</span>
+                </div>
+              </div>
+              <p class="hours-status" id="hours-status" role="status">
+                <span class="en"></span><span class="zh"></span>
+              </p>
+              <div class="hours-legend" id="hours-legend" aria-label="Member colors"></div>
+              <div class="hours-scroll">
+                <table class="hours-grid" aria-label="Weekly TriMED hours">
+                  <thead>
+                    <tr id="hours-head"></tr>
+                  </thead>
+                  <tbody id="hours-body"></tbody>
+                </table>
+              </div>
+              <p class="hours-help en-block">Click a cell (or +) to toggle your hour. Colored chips show each member’s identity. Setup notes: <a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>.</p>
+              <p class="hours-help zh-block">點選格子（或 ＋）以切換您的時段。色塊顯示成員身分。設定說明：<a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>。</p>
+            </div>
+
             <p class="gate-note">
               <span class="en">This members area is a lightweight browser gate for GitHub Pages. It is not strong server-side authentication; asset URLs remain reachable on a static host.</span>
               <span class="zh">此會員區為 GitHub Pages 的輕量瀏覽器門禁，並非伺服器端強認證；靜態託管上的檔案網址仍可能被直接存取。</span>
@@ -1311,6 +1420,8 @@
     <p><span class="en">&copy; 2026 TriMED Lab, National Defense Medical University. All rights reserved.</span><span class="zh">&copy; 2026 診療一體研究與智慧醫療實驗室，國防醫學大學。版權所有。</span></p>
   </footer>
 
+  <script src="members/js/calendar-config.js"></script>
+  <script src="members/js/weekly-hours-calendar.js"></script>
   <script>
     /* Credential check stores only SHA-256(username + password). No plaintext password in source. */
     /* roles: admin sees all; others see shared + their role-tagged docs only. */
@@ -1467,6 +1578,7 @@
       document.getElementById('hero-lead-logged-out').hidden = true;
       document.getElementById('hero-lead-logged-in').hidden = false;
       applyRoleVisibility(roles);
+      if (window.TriMEDWeeklyHours) window.TriMEDWeeklyHours.start(username);
     }
 
     function showLoggedOut() {
@@ -1475,6 +1587,7 @@
       document.getElementById('password').value = '';
       document.getElementById('hero-lead-logged-out').hidden = false;
       document.getElementById('hero-lead-logged-in').hidden = true;
+      if (window.TriMEDWeeklyHours) window.TriMEDWeeklyHours.stop();
     }
 
     function persistSession(username, roles) {

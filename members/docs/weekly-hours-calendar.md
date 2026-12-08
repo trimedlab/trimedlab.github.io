@@ -1,0 +1,48 @@
+# TriMED weekly hours calendar — shared store
+
+## Where it lives
+- UI: logged-in section of [`members.html`](../../members.html) (`#weekly-hours`)
+- Config: [`members/js/calendar-config.js`](../js/calendar-config.js)
+- Logic: [`members/js/weekly-hours-calendar.js`](../js/weekly-hours-calendar.js)
+- Firebase rules template: [`members/calendar-firebase-rules.json`](../calendar-firebase-rules.json)
+
+## Why this store (not repo JSON / not localStorage)
+GitHub Pages is static: members cannot write files in the repo from the browser.  
+`localStorage` is per-browser only, so other members would not see your marks.
+
+**Choice: [Firebase Realtime Database](https://firebase.google.com/docs/database) (Spark / free).**
+- Browser clients read and write over HTTPS (REST or official JS SDK).
+- All signed-in lab members share the same path (`trimedWeeklyHours`).
+- No custom server for TriMED to host or operate.
+- Firebase web config / database URL is designed to ship in client pages; access control for a small trusted lab is the Members login gate plus RTDB rules on that path.
+
+## One-time setup (PI / admin)
+1. Create a Firebase project (Spark plan is enough).
+2. Enable **Realtime Database** (start in locked mode, then paste rules from `calendar-firebase-rules.json`).
+3. Copy the database URL into `members/js/calendar-config.js` → `databaseURL`.
+4. Optional: fill `firebaseConfig` if you want the JS SDK realtime listener (CDN already loaded when config is present).
+5. Commit/push the config (URL and public web apiKey are expected to be public).
+
+Until `databaseURL` is set, the calendar UI still appears after login but shows a bilingual “store not configured” notice and refuses writes.
+
+## Trust model
+- Only accounts in `AUTH_ACCOUNTS` can open the Members page UI.
+- The calendar client only creates/deletes entries for the signed-in username.
+- RTDB rules for a password-only lab login cannot cryptographically bind Firebase writes to that username without Firebase Auth; treat the database URL as lab-internal and rotate/rebuild if abused.
+
+## Data shape
+Entries keyed by `user|date|hour`:
+
+```json
+{
+  "schemaVersion": 1,
+  "entries": {
+    "Minori135|2026-12-08|14": {
+      "user": "Minori135",
+      "date": "2026-12-08",
+      "hour": 14,
+      "updatedAt": "2026-12-08T08:00:00.000Z"
+    }
+  }
+}
+```

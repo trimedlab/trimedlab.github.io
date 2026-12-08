@@ -43,7 +43,10 @@ Do this on the PI Google account that owns the calendar (`johnnylin99@gmail.com`
 6. **Deploy** → **New deployment** → Type **Web app**:
    - Execute as: **Me** (PI)
    - Who has access: **Anyone** (GitHub Pages cannot use Google user OAuth for members; the Members login is the lab gate)
-7. Authorize the script when prompted (Calendar create / Meet / Mail).
+7. Authorize the script when prompted (Calendar create / Meet / Mail).  
+   Required scopes (see `appsscript.json` / Project Settings → OAuth):  
+   `https://www.googleapis.com/auth/calendar` and `https://www.googleapis.com/auth/script.send_mail`.  
+   Only the PI can click Allow in the Apps Script editor — agents cannot grant this.
 8. Copy the Web App URL that ends in **`/exec`**.  
    **Do not** paste a **`/dev`** test URL into the site — `/dev` only works while you are signed into Google as the script owner.
 9. Set that `/exec` URL in [`../js/meeting-booking-config.js`](../js/meeting-booking-config.js) → `bookingEndpoint`, commit, and push.

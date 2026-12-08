@@ -154,9 +154,12 @@
       }
       return { entry: entry, warning: false };
     } catch (err) {
-      /* Firebase mark already saved + painted. Never surface Apps Script / Calendar
-         failures in the hours status (incl. "Calendar is not defined" + redeploy copy). */
-      console.warn('TriMED PI Calendar hour sync failed (silent)', err);
+      /* Firebase mark already saved + painted. Never dump Apps Script permission URLs
+         or raw bridge errors into the members UI. */
+      console.warn('TriMED PI Calendar hour sync failed', err);
+      setStatus('warn',
+        'Hour saved on the shared calendar. Meet email will work after the PI authorizes Calendar access in Apps Script.',
+        '時段已儲存於共用行事曆。主持人於 Apps Script 授權 Calendar 後，Meet 寄信才會生效。');
       return { entry: entry, warning: true };
     }
   }
@@ -424,7 +427,7 @@
         if (updated && state.entries[id] && updated.user === state.user) {
           state.entries[id] = updated;
         }
-        if (result && result.warning) return; /* keep soft-warn; do not overwrite with ok */
+        if (result && result.warning) return; /* keep short PI-auth note; do not overwrite */
         if (!piCalendarReady()) return;
         if (updated && updated.meetLink) {
           setStatus('ok',
@@ -432,8 +435,8 @@
             '已儲存。已寄 Google Meet 給 johnnylin99@gmail.com：' + updated.meetLink);
         } else {
           setStatus('ok',
-            'Marked on the shared calendar. Meet/host email sync finished or was skipped.',
-            '已標記於共用行事曆。Meet／主持人寄信同步已完成或略過。');
+            'Marked on the shared calendar.',
+            '已標記於共用行事曆。');
         }
       });
     } catch (err) {

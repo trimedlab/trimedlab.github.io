@@ -17,11 +17,30 @@
  * - Never call `Calendar.Events.*` unless `typeof Calendar !== 'undefined'`.
  *   Calling it without enabling the service throws: "Calendar is not defined."
  *
+ * OAuth scopes (appsscript.json → oauthScopes) — PI must authorize in the editor;
+ * GitHub Pages / Cursor cannot grant these:
+ *   https://www.googleapis.com/auth/calendar
+ *   https://www.googleapis.com/auth/script.send_mail
+ * Optional read-only (usually not needed if calendar write is granted):
+ *   https://www.googleapis.com/auth/calendar.readonly
+ *
+ * Example appsscript.json fragment:
+ * {
+ *   "timeZone": "Asia/Taipei",
+ *   "exceptionLogging": "STACKDRIVER",
+ *   "runtimeVersion": "V8",
+ *   "oauthScopes": [
+ *     "https://www.googleapis.com/auth/calendar",
+ *     "https://www.googleapis.com/auth/script.send_mail"
+ *   ]
+ * }
+ *
  * Deploy (required for GitHub Pages):
  *   Deploy → New deployment → Web app
  *   Execute as: Me
  *   Who has access: Anyone
  *   Copy the /exec URL (not /dev) into members/js/meeting-booking-config.js
+ *   Run any function once (or Deploy) and click Allow when Google prompts for Calendar + Mail.
  *
  * Setup: members/docs/pi-meeting-booking.md
  */

@@ -1326,10 +1326,14 @@
       alexye7: {
         hash: 'f9564ca4bff14cd22f70cd39fe14fce155c7b0300b654484eb755a5365b6c2b1',
         roles: ['masters']
+      },
+      Minori135: {
+        hash: 'ba471f4d0ea07b418d7d0a057a8ca035562b776813699d7edef330fd04c99820',
+        roles: ['shared']
       }
       /* Add more hashed usernames later, e.g.:
       SomeUser: { hash: '<sha256>', roles: ['phd'] }
-      roles may be: admin | undergrad | masters | phd | postdoc | crc | research-engineer | collaborator
+      roles may be: admin | undergrad | masters | phd | postdoc | crc | research-engineer | collaborator | shared
       */
     };
     var AUTH_STORAGE_KEY = 'trimed_members_auth';
@@ -1341,7 +1345,8 @@
       postdoc: { en: 'Postdoc', zh: '博士後' },
       crc: { en: 'CRC', zh: '臨床研究協調員' },
       'research-engineer': { en: 'Research Engineer', zh: 'Research Engineer' },
-      collaborator: { en: 'Graduate / Collaborator', zh: '研究生／合作者' }
+      collaborator: { en: 'Graduate / Collaborator', zh: '研究生／合作者' },
+      shared: { en: 'Shared access', zh: '共用權限' }
     };
 
     function setLang(lang) {

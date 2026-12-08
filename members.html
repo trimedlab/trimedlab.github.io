@@ -731,6 +731,7 @@
     }
 
     #members-view [data-roles][hidden],
+    #members-view [data-users][hidden],
     #members-view [data-admin-copy][hidden],
     #members-view [data-role-copy][hidden] {
       display: none !important;
@@ -989,14 +990,14 @@
                     </td>
                     <td><span class="en">PMP® ECO–aligned lab habits</span><span class="zh">對齊 PMP® ECO 之實驗室習慣</span></td>
                   </tr>
-                  <tr data-roles="undergrad">
+                  <tr data-roles="undergrad" data-users="EdelineY">
                     <td>
                       <a class="en" href="members/docs/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a>
                       <a class="zh" href="members/docs/zh/edeline-yusuf-onboarding-pack.md">edeline-yusuf-onboarding-pack.md</a>
                     </td>
                     <td><span class="en">Personalized undergrad pack (Edeline)</span><span class="zh">Edeline 大學部個人化資料包</span></td>
                   </tr>
-                  <tr data-roles="masters">
+                  <tr data-roles="masters" data-users="alexye7">
                     <td>
                       <a class="en" href="members/docs/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a>
                       <a class="zh" href="members/docs/zh/alexander-ye-onboarding-pack.md">alexander-ye-onboarding-pack.md</a>
@@ -1171,19 +1172,19 @@
                     <span><span class="dl-title">PMP-Aligned Lab Practices</span><span class="dl-meta">People / Process / Business Environment habits</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.pdf" download data-roles="undergrad">
+                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.pdf" download data-roles="undergrad" data-users="EdelineY">
                     <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Personalized undergraduate pack</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.docx" download data-roles="undergrad">
+                  <a class="download-link" href="members/downloads/edeline-yusuf-onboarding-pack.docx" download data-roles="undergrad" data-users="EdelineY">
                     <span><span class="dl-title">Edeline Yusuf — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
                     <span class="dl-badge">DOCX</span>
                   </a>
-                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.pdf" download data-roles="masters">
+                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.pdf" download data-roles="masters" data-users="alexye7">
                     <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Personalized master’s pack</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.docx" download data-roles="masters">
+                  <a class="download-link" href="members/downloads/alexander-ye-onboarding-pack.docx" download data-roles="masters" data-users="alexye7">
                     <span><span class="dl-title">Alexander Ye — Onboarding Pack</span><span class="dl-meta">Editable / signable DOCX</span></span>
                     <span class="dl-badge">DOCX</span>
                   </a>
@@ -1293,19 +1294,19 @@
                     <span><span class="dl-title">PMP 對齊實驗室習慣</span><span class="dl-meta">People／Process／Business Environment</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.pdf" download data-roles="undergrad">
+                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.pdf" download data-roles="undergrad" data-users="EdelineY">
                     <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">大學部個人化資料包</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.docx" download data-roles="undergrad">
+                  <a class="download-link" href="members/downloads/zh/edeline-yusuf-onboarding-pack-zh.docx" download data-roles="undergrad" data-users="EdelineY">
                     <span><span class="dl-title">Edeline Yusuf — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
                     <span class="dl-badge">DOCX</span>
                   </a>
-                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.pdf" download data-roles="masters">
+                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.pdf" download data-roles="masters" data-users="alexye7">
                     <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">碩士班個人化資料包</span></span>
                     <span class="dl-badge">PDF</span>
                   </a>
-                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.docx" download data-roles="masters">
+                  <a class="download-link" href="members/downloads/zh/alexander-ye-onboarding-pack-zh.docx" download data-roles="masters" data-users="alexye7">
                     <span><span class="dl-title">Alexander Ye — 到職資料包</span><span class="dl-meta">可編輯／簽署 DOCX</span></span>
                     <span class="dl-badge">DOCX</span>
                   </a>
@@ -1545,10 +1546,15 @@
       return (roles || []).indexOf('admin') !== -1;
     }
 
-    function itemVisibleForRoles(el, roles) {
+    function itemVisibleForAccount(el, username, roles) {
       if (isAdmin(roles)) return true;
+      var usersRaw = (el.getAttribute('data-users') || '').trim();
+      if (usersRaw) {
+        var users = usersRaw.split(/\s+/);
+        if (users.indexOf(username) === -1) return false;
+      }
       var raw = (el.getAttribute('data-roles') || '').trim();
-      if (!raw) return false;
+      if (!raw) return !!usersRaw;
       var allowed = raw.split(/\s+/);
       if (allowed.indexOf('shared') !== -1) return true;
       for (var i = 0; i < roles.length; i++) {
@@ -1557,10 +1563,10 @@
       return false;
     }
 
-    function applyRoleVisibility(roles) {
-      var scoped = document.querySelectorAll('#members-view [data-roles]');
+    function applyRoleVisibility(username, roles) {
+      var scoped = document.querySelectorAll('#members-view [data-roles], #members-view [data-users]');
       scoped.forEach(function(el) {
-        el.hidden = !itemVisibleForRoles(el, roles);
+        el.hidden = !itemVisibleForAccount(el, username, roles);
       });
 
       var isAdm = isAdmin(roles);
@@ -1588,7 +1594,7 @@
       document.getElementById('signed-in-user-zh').textContent = username + (labelZh ? '（' + labelZh + '）' : '');
       document.getElementById('hero-lead-logged-out').hidden = true;
       document.getElementById('hero-lead-logged-in').hidden = false;
-      applyRoleVisibility(roles);
+      applyRoleVisibility(username, roles);
       if (window.TriMEDWeeklyHours) window.TriMEDWeeklyHours.start(username);
     }
 

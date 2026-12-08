@@ -3,7 +3,8 @@
  *
  * Handles POST actions from the Members page (same Web App URL = bookingEndpoint):
  * - action: "book_meeting"     → 1:1 Meet + invites + 15-min PI email reminder
- * - action: "member_hour_upsert" → add member TriMED hour block on PI calendar
+ * - action: "member_hour_upsert" → Firebase weekly-hour mark → PI calendar hour
+ *     WITH Google Meet + email Meet link to host johnnylin99@gmail.com
  * - action: "member_hour_delete" → remove that hour event (by googleEventId)
  *
  * THIS FILE IS AN EXAMPLE. It is not executed by GitHub Pages.
@@ -108,9 +109,11 @@ function bookMeeting_(body) {
 }
 
 /**
- * Member marked a TriMED hour on the shared weekly calendar → mirror onto PI Google Calendar.
+ * Member marked a TriMED hour on Firebase weekly calendar → PI Google Calendar + Meet.
  * Body: { action, username, date: "YYYY-MM-DD", hour: 0-23, timezone?, googleEventId? }
- * If googleEventId is present, updates that event; otherwise inserts a new one-hour block.
+ *
+ * Creates (or refreshes) a one-hour event with a Google Meet link and emails the Meet
+ * link to the host PI_EMAIL (johnnylin99@gmail.com).
  */
 function upsertMemberHour_(body) {
   var username = String(body.username || 'member');
@@ -118,6 +121,7 @@ function upsertMemberHour_(body) {
   var hour = Number(body.hour);
   var tz = String(body.timezone || TIMEZONE);
   var existingId = String(body.googleEventId || '').trim();
+  var hostEmail = String(body.piEmail || PI_EMAIL).trim() || PI_EMAIL;
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return jsonOut_({ ok: false, error: 'date must be YYYY-MM-DD' });
@@ -134,40 +138,107 @@ function upsertMemberHour_(body) {
     endDate = nextDate_(date);
   }
   var endLocal = endDate + 'T' + pad2_(endHour) + ':00:00';
+  var slotLabel = date + ' ' + pad2_(hour) + ':00–' +
+    pad2_(endHour === 0 && endDate !== date ? 24 : endHour) + ':00 (' + tz + ')';
 
   var event = {
     summary: 'TriMED hours — ' + username,
     description:
-      'Member TriMED hour marked on the lab Members weekly calendar.\n' +
+      'Member TriMED hour marked on the lab Members weekly calendar (Firebase).\n' +
       'Username: ' + username + '\n' +
-      'Slot: ' + date + ' ' + pad2_(hour) + ':00–' + pad2_(endHour === 0 && endDate !== date ? 24 : endHour) + ':00 (' + tz + ')\n' +
-      'PI calendar: ' + PI_EMAIL,
+      'Slot: ' + slotLabel + '\n' +
+      'Host: ' + hostEmail + '\n' +
+      'A Google Meet link is attached for this hour.',
     start: { dateTime: startLocal, timeZone: tz },
     end: { dateTime: endLocal, timeZone: tz },
-    attendees: [{ email: PI_EMAIL }],
+    attendees: [{ email: hostEmail }],
+    guestsCanModify: false,
     reminders: {
       useDefault: false,
-      overrides: [{ method: 'popup', minutes: 10 }]
+      overrides: [
+        { method: 'email', minutes: 15 },
+        { method: 'popup', minutes: 10 }
+      ]
+    },
+    conferenceData: {
+      createRequest: {
+        requestId: 'trimed-hour-' + username + '-' + date + '-' + hour + '-' + Date.now(),
+        conferenceSolutionKey: { type: 'hangoutsMeet' }
+      }
     }
   };
 
   var saved;
+  var isNew = !existingId;
   if (existingId) {
     try {
-      saved = Calendar.Events.patch(event, 'primary', existingId, { sendUpdates: 'none' });
+      /* Patch without forcing a new Meet if one already exists; still ensure host is invited */
+      var patchBody = {
+        summary: event.summary,
+        description: event.description,
+        start: event.start,
+        end: event.end,
+        attendees: event.attendees,
+        reminders: event.reminders
+      };
+      saved = Calendar.Events.patch(patchBody, 'primary', existingId, {
+        conferenceDataVersion: 1,
+        sendUpdates: 'all'
+      });
+      if (!meetLink_(saved)) {
+        /* Older hour events may lack Meet — recreate with conferenceData */
+        try { Calendar.Events.remove('primary', existingId, { sendUpdates: 'all' }); } catch (e0) {}
+        existingId = '';
+        isNew = true;
+      }
     } catch (err) {
       existingId = '';
+      isNew = true;
     }
   }
   if (!existingId) {
-    saved = Calendar.Events.insert(event, 'primary', { sendUpdates: 'none' });
+    saved = Calendar.Events.insert(event, 'primary', {
+      conferenceDataVersion: 1,
+      sendUpdates: 'all'
+    });
   }
+
+  var meet = meetLink_(saved);
+  emailHostMeetLink_({
+    hostEmail: hostEmail,
+    username: username,
+    slotLabel: slotLabel,
+    meetLink: meet,
+    htmlLink: saved.htmlLink || '',
+    isNew: isNew
+  });
 
   return jsonOut_({
     ok: true,
     action: 'member_hour_upsert',
     eventId: saved.id,
-    htmlLink: saved.htmlLink || ''
+    meetLink: meet,
+    htmlLink: saved.htmlLink || '',
+    hostEmailed: !!meet
+  });
+}
+
+/** Email Meet link to the host (Calendar invite alone may not notify the calendar owner). */
+function emailHostMeetLink_(opts) {
+  var meet = opts.meetLink || '';
+  if (!meet || !opts.hostEmail) return;
+  var subject = '[TriMED] Meet for hours — ' + opts.username + ' · ' + opts.slotLabel;
+  var body =
+    'A TriMED member marked lab hours on the Members weekly calendar.\n\n' +
+    'Member: ' + opts.username + '\n' +
+    'Slot: ' + opts.slotLabel + '\n' +
+    'Google Meet: ' + meet + '\n' +
+    (opts.htmlLink ? 'Calendar event: ' + opts.htmlLink + '\n' : '') +
+    '\n— TriMED Members (Firebase trimedWeeklyHours → Apps Script)\n';
+  MailApp.sendEmail({
+    to: opts.hostEmail,
+    subject: subject,
+    body: body
   });
 }
 
@@ -177,7 +248,7 @@ function deleteMemberHour_(body) {
     return jsonOut_({ ok: true, action: 'member_hour_delete', skipped: true });
   }
   try {
-    Calendar.Events.remove('primary', eventId, { sendUpdates: 'none' });
+    Calendar.Events.remove('primary', eventId, { sendUpdates: 'all' });
   } catch (err) {
     /* already gone */
   }

@@ -2,7 +2,8 @@
  *
  * Same Apps Script Web App powers:
  * - 1:1 Meet booking (#meeting-booking)
- * - Mirroring member weekly-hour marks onto johnnylin99@gmail.com’s Google Calendar
+ * - Firebase weekly-hour marks → PI Google Calendar event + Google Meet
+ *   + email Meet link to johnnylin99@gmail.com
  *
  * GitHub Pages is static; paste the deployed Web App URL below when ready.
  *
@@ -11,7 +12,7 @@
  *
  * Until bookingEndpoint is set:
  * - Meet booking UI shows “not live”
- * - Hour marks still save to Firebase, but do NOT write the PI Google Calendar
+ * - Hour marks still save to Firebase, but do NOT create Meet / email the host
  */
 window.TRIMED_MEETING_BOOKING_CONFIG = {
   /* Deployed Apps Script Web App URL (ends with /exec). Leave empty until ready. */

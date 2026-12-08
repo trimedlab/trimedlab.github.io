@@ -12,9 +12,9 @@ Both flows use the **same** Apps Script Web App URL (`bookingEndpoint`).
 | Piece | Status |
 |---|---|
 | Members booking UI (duration, Taipei date/time, member email, topic) | Shipped in `members.html` |
-| Weekly-hour → PI Calendar client wiring | Shipped in `weekly-hours-calendar.js` |
-| Automatic Google Meet + Calendar invite + email | **Not live** until the PI deploys a Google backend and pastes its URL |
-| Member-hour events on PI Google Calendar | **Not live** until the same `bookingEndpoint` is set |
+| Weekly-hour → PI Calendar + Meet + host email client wiring | Shipped in `weekly-hours-calendar.js` |
+| Automatic Google Meet for 1:1 booking + email | **Not live** until the PI deploys a Google backend and pastes its URL |
+| Firebase hour mark → Meet + email to `johnnylin99@gmail.com` | **Not live** until the same `bookingEndpoint` is set |
 | OAuth client ID / client secret in this repo | **Not invented / not present** (by design) |
 
 GitHub Pages is static. Creating Meet links, emailing invites, and writing the PI calendar requires Google APIs running as the PI (or a backend the PI controls). Cursor app secrets for this workspace are currently empty.
@@ -49,9 +49,23 @@ Do this on the PI Google account that owns the calendar (`johnnylin99@gmail.com`
     - Event on PI Google Calendar with Meet link  
     - Email to member + `johnnylin99@gmail.com`  
     - 15-minute email reminder for the PI  
-11. Smoke-test hours: mark one cell on Weekly TriMED hours; confirm a **TriMED hours — {username}** one-hour event on the PI calendar (Asia/Taipei). Unmark should remove it.
+11. Smoke-test hours: mark one cell on Weekly TriMED hours; confirm:
+    - **TriMED hours — {username}** one-hour event on the PI calendar (Asia/Taipei)  
+    - Event has a **Google Meet** link  
+    - Email to **johnnylin99@gmail.com** with that Meet link  
+    - Unmark removes / cancels the event  
 
-Until step 9 is done, **do not** tell members that Meet booking or PI Calendar hour-mirroring is live. Firebase hour marks still work without the endpoint.
+Until step 9 is done, **do not** tell members that Meet booking or hour→Meet/host-email is live. Firebase hour marks still work without the endpoint.
+
+### What the PI must deploy (exact)
+
+1. Open [script.google.com](https://script.google.com/) signed in as **johnnylin99@gmail.com**.
+2. New project → paste **all** of [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example) into `Code.gs` (replace any older copy).
+3. **Services** → add **Google Calendar API**.
+4. Deploy → **New deployment** → Web app → Execute as **Me** → Who has access **Anyone** → Authorize (Calendar + Gmail/MailApp when prompted).
+5. Copy the Web App URL ending in `/exec`.
+6. Set `members/js/meeting-booking-config.js` → `bookingEndpoint` to that URL → commit → push `main`.
+7. Mark a test hour while signed in as any member; check Gmail for the Meet link.
 
 ### CORS note
 

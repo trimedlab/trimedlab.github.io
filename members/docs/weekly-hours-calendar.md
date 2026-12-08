@@ -35,12 +35,18 @@ Until `databaseURL` is set, the calendar UI still appears after login but shows 
 - New marks store optional `role` on the entry. Chips/legend/.ics use short labels **Med Jr** / **Med Sr** with distinct colors (`#0284c7` / `#c2410c`).
 - Do not add `AUTH_ACCOUNTS` for medical students until name, username, password, and junior vs senior are provided.
 
-## PI Google Calendar mirror
-When a member marks an hour, the client also POSTs to the same Apps Script URL as 1:1 Meet booking (`TRIMED_MEETING_BOOKING_CONFIG.bookingEndpoint`) with `action: "member_hour_upsert"` so **johnnylin99@gmail.com** gets a one-hour Asia/Taipei event (`TriMED hours — {username}`). Unmark sends `member_hour_delete`.
+## PI Google Calendar + Meet (from Firebase hour marks)
+When a member marks an hour on Firebase `trimedWeeklyHours`, the client POSTs to the same Apps Script URL as 1:1 Meet booking (`TRIMED_MEETING_BOOKING_CONFIG.bookingEndpoint`) with `action: "member_hour_upsert"`. The script:
+
+1. Creates a one-hour Asia/Taipei event on the host calendar (`TriMED hours — {username}`)
+2. Attaches a **Google Meet** link
+3. **Emails the Meet link** to host **johnnylin99@gmail.com**
+
+Unmark sends `member_hour_delete` (cancels the calendar/Meet event).
 
 - **Not live** until the PI deploys [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example) and sets `bookingEndpoint` (no OAuth client in this repo).
-- Firebase save still works without the endpoint; PI Calendar sync is skipped until configured.
-- Returned `eventId` is stored on the Firebase entry as `googleEventId` for later delete.
+- Firebase save still works without the endpoint; Meet/host email is skipped until configured.
+- Returned `eventId` / `meetLink` are stored on the Firebase entry as `googleEventId` / `meetLink`.
 - Setup: [`pi-meeting-booking.md`](./pi-meeting-booking.md)
 
 ## Apple Calendar (.ics)

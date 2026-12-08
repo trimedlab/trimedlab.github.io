@@ -134,6 +134,9 @@
       if (data && data.eventId) {
         entry.googleEventId = data.eventId;
       }
+      if (data && data.meetLink) {
+        entry.meetLink = data.meetLink;
+      }
       return entry;
     } catch (err) {
       /* Firebase mark still saved; PI Calendar sync is best-effort until script is live */
@@ -381,11 +384,15 @@
         renderGrid();
         setStatus('ok',
           piCalendarReady()
-            ? 'Saved to shared calendar and mirrored to johnnylin99@gmail.com (Asia/Taipei hour block).'
-            : 'Saved to shared lab calendar. PI Google Calendar mirror is not live until bookingEndpoint is set.',
+            ? (entry.meetLink
+              ? 'Saved. Google Meet created and emailed to johnnylin99@gmail.com: ' + entry.meetLink
+              : 'Saved to shared calendar; Meet/host email runs when the Apps Script bridge succeeds.')
+            : 'Saved to shared lab calendar. Meet + host email is not live until the PI sets bookingEndpoint (see pi-meeting-booking.md).',
           piCalendarReady()
-            ? '已寫入共用行事曆，並同步至 johnnylin99@gmail.com（台北時間時段）。'
-            : '已寫入共用實驗室行事曆。設定 bookingEndpoint 前，主持人事曆鏡像尚未上線。');
+            ? (entry.meetLink
+              ? '已儲存。已建立 Google Meet 並寄給 johnnylin99@gmail.com：' + entry.meetLink
+              : '已寫入共用行事曆；Apps Script 成功後會建立 Meet 並寄給主持人。')
+            : '已寫入共用實驗室行事曆。主持人設定 bookingEndpoint 前，Meet／寄信尚未上線（見 pi-meeting-booking.md）。');
       }
     } catch (err) {
       setStatus('error',

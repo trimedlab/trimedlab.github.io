@@ -19,9 +19,28 @@
     return /\/macros\/s\/.+\/exec\/?$/i.test(url) || /\/exec\/?$/i.test(url);
   }
 
+  var CAL_AUTH_EN =
+    'Booking could not create the Meet because Calendar is not authorized yet.';
+  var CAL_AUTH_ZH =
+    '無法建立 Meet：主持人尚未在 Apps Script 授權 Calendar。';
+  var BRIDGE_EN =
+    'Meeting bridge is temporarily unavailable. Please try again later.';
+  var BRIDGE_ZH =
+    '會議橋接暫時無法使用，請稍後再試。';
+
+  function looksLikeAppsScriptPermissionDump(text) {
+    var s = String(text || '');
+    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|does not have permission|Calendar is not defined|redeploy Apps Script|Execute as Me/i.test(s);
+  }
+
   function setStatus(kind, en, zh) {
     var el = document.getElementById('meeting-book-status');
     if (!el) return;
+    if (looksLikeAppsScriptPermissionDump(en) || looksLikeAppsScriptPermissionDump(zh)) {
+      kind = kind === 'ok' ? 'error' : (kind || 'error');
+      en = CAL_AUTH_EN;
+      zh = CAL_AUTH_ZH;
+    }
     el.dataset.kind = kind || '';
     var enEl = el.querySelector('.en');
     var zhEl = el.querySelector('.zh');
@@ -128,17 +147,14 @@
       }
       setStatus('ok', enOk, zhOk);
     } catch (e) {
-      /* Never show raw Apps Script errors (e.g. "Calendar is not defined") or redeploy copy. */
+      /* Never show raw Apps Script permission URLs or redeploy instructions. */
       console.warn('TriMED meeting booking bridge failed', e);
       var raw = String((e && (e.messageEn || e.message)) || '');
-      var isCalendar = /Calendar is not defined/i.test(raw);
+      var isCalAuth = looksLikeAppsScriptPermissionDump(raw) ||
+        /Calendar is not defined/i.test(raw);
       var isBridgeAccess = e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT' || e.code === 'SCRIPT_ERROR' || e.code === 'BAD_JSON');
-      var en = (isCalendar || isBridgeAccess)
-        ? 'Meeting bridge is temporarily unavailable. Please try again later.'
-        : 'Booking failed. Please try again later.';
-      var zh = (isCalendar || isBridgeAccess)
-        ? '會議橋接暫時無法使用，請稍後再試。'
-        : '預約失敗，請稍後再試。';
+      var en = isCalAuth ? CAL_AUTH_EN : (isBridgeAccess ? BRIDGE_EN : 'Booking failed. Please try again later.');
+      var zh = isCalAuth ? CAL_AUTH_ZH : (isBridgeAccess ? BRIDGE_ZH : '預約失敗，請稍後再試。');
       setStatus('error', en, zh);
     } finally {
       updateConfigBanner();

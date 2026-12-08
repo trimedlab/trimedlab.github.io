@@ -11,12 +11,15 @@
 (function () {
   'use strict';
 
+  /* Short member-facing copy only — never dump redeploy instructions into the UI. */
   var REDEPLOY_EN =
-    'Apps Script Web App requires login (browser got a Google sign-in page). ' +
-    'Redeploy as: Execute as Me · Who has access Anyone, then use the new /exec URL in bookingEndpoint.';
+    'Could not reach the meeting bridge. Check your connection.';
   var REDEPLOY_ZH =
-    'Apps Script 網頁應用需要登入（瀏覽器收到 Google 登入頁）。' +
-    '請重新部署：以「我」身分執行 · 存取權限「任何人」，再把新的 /exec 網址填入 bookingEndpoint。';
+    '無法連線會議橋接，請檢查網路。';
+  var BAD_JSON_EN =
+    'Meeting bridge returned an unexpected response.';
+  var BAD_JSON_ZH =
+    '會議橋接回傳了無法解析的回應。';
 
   function looksLikeSignInHtml(text) {
     if (!text) return false;
@@ -55,8 +58,8 @@
       var load = new Error('LOAD_FAILED');
       load.code = 'LOAD_FAILED';
       load.cause = netErr;
-      load.messageEn = REDEPLOY_EN + ' (browser: ' + (netErr && netErr.message ? netErr.message : 'Load failed') + ')';
-      load.messageZh = REDEPLOY_ZH + '（瀏覽器：' + (netErr && netErr.message ? netErr.message : 'Load failed') + '）';
+      load.messageEn = REDEPLOY_EN;
+      load.messageZh = REDEPLOY_ZH;
       throw load;
     }
 
@@ -89,8 +92,8 @@
     if (!data) {
       var bad = new Error('BAD_JSON');
       bad.code = 'BAD_JSON';
-      bad.messageEn = 'Apps Script did not return JSON. Confirm the /exec deployment is the latest script and access is Anyone.';
-      bad.messageZh = 'Apps Script 未回傳 JSON。請確認 /exec 部署為最新腳本，且存取權限為「任何人」。';
+      bad.messageEn = BAD_JSON_EN;
+      bad.messageZh = BAD_JSON_ZH;
       throw bad;
     }
     return data;

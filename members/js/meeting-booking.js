@@ -8,17 +8,6 @@
     bound: false
   };
 
-  function cfg() {
-    return window.TRIMED_MEETING_BOOKING_CONFIG || {};
-  }
-
-  function endpointReady() {
-    var url = cfg().bookingEndpoint && String(cfg().bookingEndpoint).trim();
-    /* /dev is a logged-in test URL — never treat it as the public Web app. */
-    if (!url || /\/dev\/?$/i.test(url)) return false;
-    return /\/macros\/s\/.+\/exec\/?$/i.test(url) || /\/exec\/?$/i.test(url);
-  }
-
   var CAL_AUTH_EN =
     'Booking could not create the Meet because Calendar is not authorized yet.';
   var CAL_AUTH_ZH =
@@ -32,22 +21,28 @@
   var BAD_RESP_ZH =
     '會議橋接回傳了無法解析的回應。';
 
-  function looksLikeAppsScriptPermissionDump(text) {
-    var s = String(text || '');
-    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|does not have permission|Authorization is required|authorization-is|Calendar is not defined|CalendarApp|oauth|scope/i.test(s);
+  function cfg() {
+    return window.TRIMED_MEETING_BOOKING_CONFIG || {};
   }
 
-  function looksLikeGenericBridgeExcuse(text) {
-    return /temporarily unavailable|try again later|會議橋接暫時無法使用|請稍後再試/i.test(String(text || ''));
+  function endpointReady() {
+    var url = cfg().bookingEndpoint && String(cfg().bookingEndpoint).trim();
+    /* /dev is a logged-in test URL — never treat it as the public Web app. */
+    if (!url || /\/dev\/?$/i.test(url)) return false;
+    return /\/macros\/s\/.+\/exec\/?$/i.test(url) || /\/exec\/?$/i.test(url);
+  }
+
+  function looksLikeCalendarAuthFailure(text) {
+    var s = String(text || '');
+    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|does not have permission|Authorization is required|authorization-is|Calendar is not defined|CalendarApp/i.test(s);
   }
 
   function setStatus(kind, en, zh) {
     var el = document.getElementById('meeting-book-status');
     if (!el) return;
-    if (looksLikeAppsScriptPermissionDump(en) || looksLikeAppsScriptPermissionDump(zh) ||
-        looksLikeGenericBridgeExcuse(en) || looksLikeGenericBridgeExcuse(zh)) {
-      /* Never leave a false “try again later” when Calendar auth is the real cause. */
-      kind = kind === 'ok' ? 'error' : (kind || 'error');
+    /* Never surface Apps Script OAuth dumps or permission URLs. */
+    if (looksLikeCalendarAuthFailure(en) || looksLikeCalendarAuthFailure(zh)) {
+      kind = 'error';
       en = CAL_AUTH_EN;
       zh = CAL_AUTH_ZH;
     }
@@ -126,6 +121,23 @@
     return null;
   }
 
+  function statusForBridgeError(e) {
+    var raw = String((e && (e.messageEn || e.message)) || '');
+    var code = e && e.code;
+    /* Reachable /exec that ran and failed → Calendar/Mail OAuth for this lab bridge. */
+    if (code === 'SCRIPT_ERROR' || looksLikeCalendarAuthFailure(raw) ||
+        /Calendar is not defined/i.test(raw)) {
+      return { en: CAL_AUTH_EN, zh: CAL_AUTH_ZH };
+    }
+    if (code === 'LOAD_FAILED' || code === 'AUTH_REDIRECT') {
+      return { en: REACH_EN, zh: REACH_ZH };
+    }
+    if (code === 'BAD_JSON') {
+      return { en: BAD_RESP_EN, zh: BAD_RESP_ZH };
+    }
+    return { en: 'Booking failed.', zh: '預約失敗。' };
+  }
+
   async function submitBooking(ev) {
     if (ev) ev.preventDefault();
     var payload = buildPayload();
@@ -157,28 +169,9 @@
       }
       setStatus('ok', enOk, zhOk);
     } catch (e) {
-      /* Live /exec returns SCRIPT_ERROR with Calendar OAuth text when PI has not
-         authorized scopes. Never map that to a false “try again later”. */
       console.warn('TriMED meeting booking bridge failed', e);
-      var raw = String((e && (e.messageEn || e.message)) || '');
-      var code = e && e.code;
-      var en;
-      var zh;
-      if (code === 'SCRIPT_ERROR' || looksLikeAppsScriptPermissionDump(raw) ||
-          /Calendar is not defined/i.test(raw)) {
-        en = CAL_AUTH_EN;
-        zh = CAL_AUTH_ZH;
-      } else if (code === 'LOAD_FAILED' || code === 'AUTH_REDIRECT') {
-        en = REACH_EN;
-        zh = REACH_ZH;
-      } else if (code === 'BAD_JSON') {
-        en = BAD_RESP_EN;
-        zh = BAD_RESP_ZH;
-      } else {
-        en = 'Booking failed.';
-        zh = '預約失敗。';
-      }
-      setStatus('error', en, zh);
+      var mapped = statusForBridgeError(e);
+      setStatus('error', mapped.en, mapped.zh);
     } finally {
       updateConfigBanner();
     }
@@ -223,8 +216,8 @@
       updateConfigBanner();
       if (!endpointReady()) {
         setStatus('warn',
-          'bookingEndpoint is empty — set the Apps Script /exec URL to enable Meet booking.',
-          'bookingEndpoint 為空 — 填入 Apps Script /exec 網址後即可啟用 Meet 預約。');
+          'bookingEndpoint is empty. Set the Apps Script /exec URL to enable Meet booking.',
+          'bookingEndpoint 為空。填入 Apps Script /exec 網址後即可啟用 Meet 預約。');
       } else {
         setStatus('ok',
           'Choose duration, time, and your email to request a 1:1 with the PI.',

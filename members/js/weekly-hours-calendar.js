@@ -306,12 +306,138 @@
     }, ms);
   }
 
+  function icsEscape(text) {
+    return String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  function icsFold(line) {
+    var out = '';
+    var s = String(line);
+    while (s.length > 75) {
+      out += s.slice(0, 75) + '\r\n ';
+      s = s.slice(75);
+    }
+    return out + s;
+  }
+
+  function toIcsLocalStamp(dateStr, hour, minute) {
+    var parts = dateStr.split('-');
+    return parts[0] + parts[1] + parts[2] + 'T' + pad2(hour) + pad2(minute) + '00';
+  }
+
+  function toIcsUtcNow() {
+    var d = new Date();
+    return d.getUTCFullYear() +
+      pad2(d.getUTCMonth() + 1) +
+      pad2(d.getUTCDate()) + 'T' +
+      pad2(d.getUTCHours()) +
+      pad2(d.getUTCMinutes()) +
+      pad2(d.getUTCSeconds()) + 'Z';
+  }
+
+  function weekEntries() {
+    var dates = {};
+    weekDates().forEach(function (d) { dates[toISODate(d)] = true; });
+    return Object.keys(state.entries).map(function (id) {
+      return state.entries[id];
+    }).filter(function (e) {
+      return e && dates[e.date] && e.user != null && e.hour != null;
+    }).sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (Number(a.hour) !== Number(b.hour)) return Number(a.hour) - Number(b.hour);
+      return String(a.user).localeCompare(String(b.user));
+    });
+  }
+
+  function buildIcs(entries) {
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//TriMED Lab//Weekly Hours//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:TriMED Weekly Hours',
+      'BEGIN:VTIMEZONE',
+      'TZID:Asia/Taipei',
+      'X-LIC-LOCATION:Asia/Taipei',
+      'BEGIN:STANDARD',
+      'TZOFFSETFROM:+0800',
+      'TZOFFSETTO:+0800',
+      'TZNAME:CST',
+      'DTSTART:19700101T000000',
+      'END:STANDARD',
+      'END:VTIMEZONE'
+    ];
+    var stamp = toIcsUtcNow();
+    entries.forEach(function (e) {
+      var hour = Number(e.hour);
+      var uid = entryId(e.user, e.date, hour) + '@trimedlab.github.io';
+      var summary = 'TriMED — ' + e.user;
+      var desc = 'TriMED lab hours (' + e.user + ')';
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + uid);
+      lines.push('DTSTAMP:' + stamp);
+      var endDate = e.date;
+      var endHour = hour + 1;
+      if (endHour >= 24) {
+        endHour = 0;
+        endDate = toISODate(addDays(new Date(e.date + 'T12:00:00'), 1));
+      }
+      lines.push('DTSTART;TZID=Asia/Taipei:' + toIcsLocalStamp(e.date, hour, 0));
+      lines.push('DTEND;TZID=Asia/Taipei:' + toIcsLocalStamp(endDate, endHour, 0));
+      lines.push('SUMMARY:' + icsEscape(summary));
+      lines.push('DESCRIPTION:' + icsEscape(desc));
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+
+  async function downloadIcs() {
+    if (!state.user) return;
+    try {
+      if (storeReady()) {
+        setStatus('busy', 'Preparing .ics…', '準備 .ics…');
+        try {
+          state.entries = await fetchEntries();
+          renderGrid();
+        } catch (err) {
+          /* use last in-memory entries */
+        }
+      }
+      var entries = weekEntries();
+      var ics = buildIcs(entries);
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var weekStart = toISODate(state.weekAnchor);
+      a.href = url;
+      a.download = 'trimed-weekly-hours-' + weekStart + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      setStatus('ok',
+        'Downloaded .ics (' + entries.length + ' hour' + (entries.length === 1 ? '' : 's') + ') for Apple Calendar.',
+        '已下載 .ics（' + entries.length + ' 小時），可匯入 Apple 行事曆。');
+    } catch (err) {
+      setStatus('error',
+        'Could not build .ics (' + (err && err.message ? err.message : 'error') + ').',
+        '無法產生 .ics（' + (err && err.message ? err.message : '錯誤') + '）。');
+    }
+  }
+
   function bindChrome() {
     if (state.chromeBound) return;
     state.chromeBound = true;
     var prev = document.getElementById('hours-prev');
     var next = document.getElementById('hours-next');
     var today = document.getElementById('hours-today');
+    var icsBtn = document.getElementById('hours-ics');
     if (prev) prev.addEventListener('click', function () {
       state.weekAnchor = addDays(state.weekAnchor, -7);
       renderGrid();
@@ -323,6 +449,9 @@
     if (today) today.addEventListener('click', function () {
       state.weekAnchor = startOfWeek(new Date());
       renderGrid();
+    });
+    if (icsBtn) icsBtn.addEventListener('click', function () {
+      downloadIcs();
     });
   }
 

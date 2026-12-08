@@ -338,6 +338,14 @@
       color: var(--text);
     }
     .hours-nav button:hover { border-color: var(--accent); color: var(--accent); }
+    .hours-nav .hours-ics-btn {
+      border-color: rgba(29, 78, 216, 0.35);
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .hours-nav .hours-ics-btn:hover {
+      background: rgba(59, 130, 246, 0.14);
+    }
     .hours-week-label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
     .hours-status {
       font-size: 0.82rem; color: var(--text-light); margin: 0 0 0.75rem; min-height: 1.2em;
@@ -1375,6 +1383,9 @@
                   <button type="button" id="hours-prev"><span class="en">Prev week</span><span class="zh">上一週</span></button>
                   <button type="button" id="hours-today"><span class="en">This week</span><span class="zh">本週</span></button>
                   <button type="button" id="hours-next"><span class="en">Next week</span><span class="zh">下一週</span></button>
+                  <button type="button" id="hours-ics" class="hours-ics-btn">
+                    <span class="en">Download .ics</span><span class="zh">下載 .ics</span>
+                  </button>
                 </div>
                 <div class="hours-week-label" id="hours-week-label">
                   <span class="en">Week</span><span class="zh">週次</span>
@@ -1392,8 +1403,8 @@
                   <tbody id="hours-body"></tbody>
                 </table>
               </div>
-              <p class="hours-help en-block">Click a cell (or +) to toggle your hour. Colored chips show each member’s identity. Setup notes: <a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>.</p>
-              <p class="hours-help zh-block">點選格子（或 ＋）以切換您的時段。色塊顯示成員身分。設定說明：<a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>。</p>
+              <p class="hours-help en-block">Click a cell (or +) to toggle your hour. Colored chips show each member’s identity. Use <strong>Download .ics</strong> to import this week’s shared hours into Apple Calendar. Setup notes: <a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>.</p>
+              <p class="hours-help zh-block">點選格子（或 ＋）以切換您的時段。色塊顯示成員身分。使用<strong>下載 .ics</strong>可將本週共用時數匯入 Apple 行事曆。設定說明：<a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>。</p>
             </div>
 
             <p class="gate-note">

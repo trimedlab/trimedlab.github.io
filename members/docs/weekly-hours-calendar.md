@@ -30,6 +30,9 @@ Until `databaseURL` is set, the calendar UI still appears after login but shows 
 - The calendar client only creates/deletes entries for the signed-in username.
 - RTDB rules for a password-only lab login cannot cryptographically bind Firebase writes to that username without Firebase Auth; treat the database URL as lab-internal and rotate/rebuild if abused.
 
+## Apple Calendar (.ics)
+Signed-in members can use **Download .ics** on the week view to export that week’s shared marks as a `.ics` file (one `VEVENT` per marked hour; `SUMMARY` includes the member username; `TZID=Asia/Taipei`). Import the file into Apple Calendar (File → Import, or open the download on iPhone/Mac).
+
 ## Data shape
 Entries keyed by `user|date|hour`:
 

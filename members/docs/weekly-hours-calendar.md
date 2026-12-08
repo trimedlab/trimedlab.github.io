@@ -30,6 +30,14 @@ Until `databaseURL` is set, the calendar UI still appears after login but shows 
 - The calendar client only creates/deletes entries for the signed-in username.
 - RTDB rules for a password-only lab login cannot cryptographically bind Firebase writes to that username without Firebase Auth; treat the database URL as lab-internal and rotate/rebuild if abused.
 
+## PI Google Calendar mirror
+When a member marks an hour, the client also POSTs to the same Apps Script URL as 1:1 Meet booking (`TRIMED_MEETING_BOOKING_CONFIG.bookingEndpoint`) with `action: "member_hour_upsert"` so **johnnylin99@gmail.com** gets a one-hour Asia/Taipei event (`TriMED hours — {username}`). Unmark sends `member_hour_delete`.
+
+- **Not live** until the PI deploys [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example) and sets `bookingEndpoint` (no OAuth client in this repo).
+- Firebase save still works without the endpoint; PI Calendar sync is skipped until configured.
+- Returned `eventId` is stored on the Firebase entry as `googleEventId` for later delete.
+- Setup: [`pi-meeting-booking.md`](./pi-meeting-booking.md)
+
 ## Apple Calendar (.ics)
 Signed-in members can use **Download .ics** on the week view to export that week’s shared marks as a `.ics` file (one `VEVENT` per marked hour; `SUMMARY` includes the member username; `TZID=Asia/Taipei`). Import the file into Apple Calendar (File → Import, or open the download on iPhone/Mac).
 
@@ -44,7 +52,8 @@ Entries keyed by `user|date|hour`:
       "user": "Minori135",
       "date": "2026-12-08",
       "hour": 14,
-      "updatedAt": "2026-12-08T08:00:00.000Z"
+      "updatedAt": "2026-12-08T08:00:00.000Z",
+      "googleEventId": "optional-id-from-pi-calendar-when-endpoint-live"
     }
   }
 }

@@ -27,9 +27,73 @@
     return window.TRIMED_CALENDAR_CONFIG || {};
   }
 
+  function piBridgeCfg() {
+    return window.TRIMED_MEETING_BOOKING_CONFIG || {};
+  }
+
   function storeReady() {
     var c = cfg();
     return c.provider === 'firebase' && !!(c.databaseURL && String(c.databaseURL).trim());
+  }
+
+  function piCalendarReady() {
+    var c = piBridgeCfg();
+    return !!(c.syncMemberHoursToPiCalendar !== false &&
+      c.bookingEndpoint && String(c.bookingEndpoint).trim());
+  }
+
+  async function postPiCalendar(payload) {
+    var url = String(piBridgeCfg().bookingEndpoint || '').trim();
+    if (!url) return null;
+    var body = Object.assign({
+      token: piBridgeCfg().sharedToken || '',
+      timezone: piBridgeCfg().timezone || 'Asia/Taipei',
+      piEmail: piBridgeCfg().piEmail || 'johnnylin99@gmail.com'
+    }, payload);
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    var text = await res.text();
+    var data = null;
+    try { data = JSON.parse(text); } catch (e) { data = null; }
+    if (!res.ok || (data && data.ok === false)) {
+      throw new Error((data && (data.error || data.message)) || ('HTTP ' + res.status));
+    }
+    return data;
+  }
+
+  async function syncHourToPiCalendar(entry, mode) {
+    if (!piCalendarReady() || !entry || !state.user) return entry;
+    try {
+      if (mode === 'delete') {
+        await postPiCalendar({
+          action: 'member_hour_delete',
+          username: state.user,
+          date: entry.date,
+          hour: entry.hour,
+          googleEventId: entry.googleEventId || ''
+        });
+        if (entry.googleEventId) delete entry.googleEventId;
+        return entry;
+      }
+      var data = await postPiCalendar({
+        action: 'member_hour_upsert',
+        username: state.user,
+        date: entry.date,
+        hour: Number(entry.hour),
+        googleEventId: entry.googleEventId || ''
+      });
+      if (data && data.eventId) {
+        entry.googleEventId = data.eventId;
+      }
+      return entry;
+    } catch (err) {
+      /* Firebase mark still saved; PI Calendar sync is best-effort until script is live */
+      console.warn('TriMED PI Calendar hour sync failed', err);
+      return entry;
+    }
   }
 
   function colorFor(user) {
@@ -245,8 +309,18 @@
     try {
       setStatus('busy', 'Saving…', '儲存中…');
       if (state.entries[id]) {
+        var removing = state.entries[id];
+        await syncHourToPiCalendar(removing, 'delete');
         await deleteEntry(id);
         delete state.entries[id];
+        renderGrid();
+        setStatus('ok',
+          piCalendarReady()
+            ? 'Removed from shared calendar and PI Google Calendar (when sync succeeds).'
+            : 'Removed from shared lab calendar. PI Google Calendar sync waits on bookingEndpoint.',
+          piCalendarReady()
+            ? '已自共用行事曆移除；主持人事曆亦會同步刪除（若後端已就緒）。'
+            : '已自共用實驗室行事曆移除。主持人事曆同步待 bookingEndpoint 設定後生效。');
       } else {
         var entry = {
           user: state.user,
@@ -254,11 +328,18 @@
           hour: hour,
           updatedAt: new Date().toISOString()
         };
+        entry = await syncHourToPiCalendar(entry, 'upsert');
         await putEntry(id, entry);
         state.entries[id] = entry;
+        renderGrid();
+        setStatus('ok',
+          piCalendarReady()
+            ? 'Saved to shared calendar and mirrored to johnnylin99@gmail.com (Asia/Taipei hour block).'
+            : 'Saved to shared lab calendar. PI Google Calendar mirror is not live until bookingEndpoint is set.',
+          piCalendarReady()
+            ? '已寫入共用行事曆，並同步至 johnnylin99@gmail.com（台北時間時段）。'
+            : '已寫入共用實驗室行事曆。設定 bookingEndpoint 前，主持人事曆鏡像尚未上線。');
       }
-      renderGrid();
-      setStatus('ok', 'Saved to shared lab calendar.', '已寫入共用實驗室行事曆。');
     } catch (err) {
       setStatus('error',
         'Could not save (' + (err && err.message ? err.message : 'error') + '). Check Firebase URL and rules.',

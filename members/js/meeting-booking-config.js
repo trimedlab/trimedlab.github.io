@@ -1,13 +1,17 @@
-/* TriMED PI 1:1 meeting booking — client config (no OAuth secrets in this repo).
+/* TriMED PI Google Calendar bridge — client config (no OAuth secrets in this repo).
  *
- * GitHub Pages is static: Meet + Calendar + email must run in a Google Apps Script
- * (or other backend) that the PI owns. Paste the deployed Web App URL below.
+ * Same Apps Script Web App powers:
+ * - 1:1 Meet booking (#meeting-booking)
+ * - Mirroring member weekly-hour marks onto johnnylin99@gmail.com’s Google Calendar
+ *
+ * GitHub Pages is static; paste the deployed Web App URL below when ready.
  *
  * Setup: members/docs/pi-meeting-booking.md
  * Script template: members/scripts/pi-meeting-booking.gs.example
  *
- * Until bookingEndpoint is set, the Members UI shows a “not configured” state and
- * does NOT claim Google Meet is live.
+ * Until bookingEndpoint is set:
+ * - Meet booking UI shows “not live”
+ * - Hour marks still save to Firebase, but do NOT write the PI Google Calendar
  */
 window.TRIMED_MEETING_BOOKING_CONFIG = {
   /* Deployed Apps Script Web App URL (ends with /exec). Leave empty until ready. */
@@ -16,6 +20,8 @@ window.TRIMED_MEETING_BOOKING_CONFIG = {
   timezone: 'Asia/Taipei',
   durationsMin: [30, 45, 60],
   reminderMinutes: 15,
+  /* When true and endpoint is set, each hour mark upserts/deletes a PI Calendar event. */
+  syncMemberHoursToPiCalendar: true,
   /* Optional shared secret checked by the Apps Script (set the same value there).
      Do not put real secrets in the public repo; leave blank or use a lab-only deploy. */
   sharedToken: ''

@@ -1,16 +1,23 @@
-# TriMED — PI one-on-one meeting booking (Google Meet)
+# TriMED — PI Google Calendar bridge (Meet booking + member hours)
 
-Signed-in members can request a **30 / 45 / 60 minute** 1:1 with the PI from the Members page (`#meeting-booking`).
+Signed-in members can:
+
+1. Request a **30 / 45 / 60 minute** 1:1 Meet with the PI (`#meeting-booking`).
+2. Mark TriMED hours on the weekly calendar — each mark is mirrored onto **johnnylin99@gmail.com**’s Google Calendar when the bridge is live.
+
+Both flows use the **same** Apps Script Web App URL (`bookingEndpoint`).
 
 ## Status on the public site
 
 | Piece | Status |
 |---|---|
 | Members booking UI (duration, Taipei date/time, member email, topic) | Shipped in `members.html` |
+| Weekly-hour → PI Calendar client wiring | Shipped in `weekly-hours-calendar.js` |
 | Automatic Google Meet + Calendar invite + email | **Not live** until the PI deploys a Google backend and pastes its URL |
+| Member-hour events on PI Google Calendar | **Not live** until the same `bookingEndpoint` is set |
 | OAuth client ID / client secret in this repo | **Not invented / not present** (by design) |
 
-GitHub Pages is static. Creating Meet links, emailing invites, and attaching calendar reminders requires Google APIs running as the PI (or a backend the PI controls). Cursor app secrets for this workspace are currently empty.
+GitHub Pages is static. Creating Meet links, emailing invites, and writing the PI calendar requires Google APIs running as the PI (or a backend the PI controls). Cursor app secrets for this workspace are currently empty.
 
 ## What the UI does today
 
@@ -38,12 +45,13 @@ Do this on the PI Google account that owns the calendar (`johnnylin99@gmail.com`
 7. Authorize the script when prompted (Calendar create / Meet).
 8. Copy the Web App URL (`…/exec`).
 9. Set that URL in [`../js/meeting-booking-config.js`](../js/meeting-booking-config.js) → `bookingEndpoint`, commit, and push.
-10. Smoke-test: signed-in member books a short slot; confirm:
+10. Smoke-test Meet: signed-in member books a short slot; confirm:
     - Event on PI Google Calendar with Meet link  
     - Email to member + `johnnylin99@gmail.com`  
     - 15-minute email reminder for the PI  
+11. Smoke-test hours: mark one cell on Weekly TriMED hours; confirm a **TriMED hours — {username}** one-hour event on the PI calendar (Asia/Taipei). Unmark should remove it.
 
-Until step 9 is done, **do not** tell members that Meet booking is live.
+Until step 9 is done, **do not** tell members that Meet booking or PI Calendar hour-mirroring is live. Firebase hour marks still work without the endpoint.
 
 ### CORS note
 
@@ -72,10 +80,13 @@ No OAuth client was added to this repository.
 | `members/scripts/pi-meeting-booking.gs.example` | Copy-paste Apps Script |
 | This doc | Setup checklist |
 
-## Payload (POST JSON)
+## Payloads (POST JSON as `text/plain`)
+
+### `book_meeting`
 
 ```json
 {
+  "action": "book_meeting",
   "username": "EdelineY",
   "roles": ["undergrad"],
   "memberEmail": "student@example.com",
@@ -88,3 +99,19 @@ No OAuth client was added to this repository.
   "token": ""
 }
 ```
+
+### `member_hour_upsert` / `member_hour_delete`
+
+```json
+{
+  "action": "member_hour_upsert",
+  "username": "EdelineY",
+  "date": "2026-12-10",
+  "hour": 14,
+  "timezone": "Asia/Taipei",
+  "googleEventId": "",
+  "token": ""
+}
+```
+
+Unmark uses `"action": "member_hour_delete"` with the stored `googleEventId`.

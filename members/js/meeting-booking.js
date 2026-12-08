@@ -57,6 +57,7 @@
     var durationMin = durationChecked();
     var startIso = localInputToIso(date, time);
     return {
+      action: 'book_meeting',
       username: state.user,
       roles: state.roles || [],
       memberEmail: String(email).trim(),

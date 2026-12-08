@@ -84,13 +84,15 @@
 
   function piCalendarReady() {
     var c = piBridgeCfg();
-    return !!(c.syncMemberHoursToPiCalendar !== false &&
-      c.bookingEndpoint && String(c.bookingEndpoint).trim());
+    var url = c.bookingEndpoint && String(c.bookingEndpoint).trim();
+    /* Never treat a /dev test URL as a live public bridge. */
+    if (!url || /\/dev\/?$/i.test(url) || url.indexOf('/macros/s/') === -1) return false;
+    return c.syncMemberHoursToPiCalendar !== false;
   }
 
   async function postPiCalendar(payload) {
     var url = String(piBridgeCfg().bookingEndpoint || '').trim();
-    if (!url) return null;
+    if (!url || /\/dev\/?$/i.test(url)) return null;
     var body = Object.assign({
       token: piBridgeCfg().sharedToken || '',
       timezone: piBridgeCfg().timezone || 'Asia/Taipei',
@@ -117,8 +119,14 @@
     return data;
   }
 
+  /**
+   * Background PI Calendar / Meet sync. Never throws.
+   * @returns {{ entry: object, warning: boolean }}
+   */
   async function syncHourToPiCalendar(entry, mode) {
-    if (!piCalendarReady() || !entry || !state.user) return entry;
+    if (!piCalendarReady() || !entry || !state.user) {
+      return { entry: entry, warning: false };
+    }
     try {
       if (mode === 'delete') {
         await postPiCalendar({
@@ -129,7 +137,7 @@
           googleEventId: entry.googleEventId || ''
         });
         if (entry.googleEventId) delete entry.googleEventId;
-        return entry;
+        return { entry: entry, warning: false };
       }
       var data = await postPiCalendar({
         action: 'member_hour_upsert',
@@ -144,16 +152,24 @@
       if (data && data.meetLink) {
         entry.meetLink = data.meetLink;
       }
-      return entry;
+      return { entry: entry, warning: false };
     } catch (err) {
-      /* Firebase mark still saved; surface Apps Script access errors in the hours status */
+      /* Firebase mark already saved + painted. Meet/host sync is background-only. */
       console.warn('TriMED PI Calendar hour sync failed', err);
-      if (err && (err.code === 'LOAD_FAILED' || err.code === 'AUTH_REDIRECT')) {
-        setStatus('warn',
-          err.messageEn || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployEn) || String(err.message || err),
-          err.messageZh || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployZh) || String(err.message || err));
+      var detail = (err && (err.messageEn || err.message)) || 'sync error';
+      var detailZh = (err && (err.messageZh || err.message)) || '同步錯誤';
+      if (err && err.code === 'SCRIPT_ERROR' && /Calendar is not defined/i.test(String(detail))) {
+        detail = 'Hour kept. PI script still uses undefined Calendar — paste the latest pi-meeting-booking.gs.example, enable Services → Google Calendar API (for Meet), deploy Web app /exec (Anyone).';
+        detailZh = '時段已保留。PI 腳本仍使用未定義的 Calendar — 請貼上最新 pi-meeting-booking.gs.example，啟用「服務 → Google Calendar API」（Meet），並部署網頁應用 /exec（任何人）。';
+      } else if (err && (err.code === 'LOAD_FAILED' || err.code === 'AUTH_REDIRECT')) {
+        detail = err.messageEn || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployEn) || detail;
+        detailZh = err.messageZh || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployZh) || detailZh;
+      } else {
+        detail = 'Hour kept on the shared calendar. Meet/host sync deferred (' + detail + ').';
+        detailZh = '時段已留在共用行事曆。Meet／主持人同步延後（' + detailZh + '）。';
       }
-      return entry;
+      setStatus('warn', detail, detailZh);
+      return { entry: entry, warning: true };
     }
   }
 
@@ -377,7 +393,8 @@
         setStatus('ok',
           'Removed from shared lab calendar.',
           '已自共用實驗室行事曆移除。');
-        syncHourToPiCalendar(removing, 'delete').then(function () {
+        syncHourToPiCalendar(removing, 'delete').then(function (result) {
+          if (result && result.warning) return; /* keep soft-warn status */
           if (piCalendarReady()) {
             setStatus('ok',
               'Removed from shared calendar (Meet/host sync finished or skipped).',
@@ -410,10 +427,12 @@
       setStatus('ok',
         'Marked on the shared calendar.',
         '已標記於共用行事曆。');
-      syncHourToPiCalendar(entry, 'upsert').then(function (updated) {
+      syncHourToPiCalendar(entry, 'upsert').then(function (result) {
+        var updated = result && result.entry;
         if (updated && state.entries[id] && updated.user === state.user) {
           state.entries[id] = updated;
         }
+        if (result && result.warning) return; /* keep soft-warn; do not overwrite with ok */
         if (!piCalendarReady()) return;
         if (updated && updated.meetLink) {
           setStatus('ok',

@@ -15,7 +15,7 @@
  * - Hour marks still save to Firebase, but do NOT create Meet / email the host
  */
 window.TRIMED_MEETING_BOOKING_CONFIG = {
-  /* Deployed Apps Script Web App URL (ends with /exec). */
+  /* Deployed Apps Script Web App URL (must end with /exec — never /dev). */
   bookingEndpoint: 'https://script.google.com/macros/s/AKfycbxe4PdVIJtYsvRq-ydIP0fTprgGxvCLE69jI05i_9ZZV0c-t9dYy5VYanEcqimj1OlV6A/exec',
   piEmail: 'johnnylin99@gmail.com',
   timezone: 'Asia/Taipei',

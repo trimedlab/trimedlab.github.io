@@ -13,8 +13,10 @@
   }
 
   function endpointReady() {
-    var url = cfg().bookingEndpoint;
-    return !!(url && String(url).trim());
+    var url = cfg().bookingEndpoint && String(cfg().bookingEndpoint).trim();
+    /* /dev is a logged-in test URL — never treat it as the public Web app. */
+    if (!url || /\/dev\/?$/i.test(url)) return false;
+    return /\/macros\/s\/.+\/exec\/?$/i.test(url) || /\/exec\/?$/i.test(url);
   }
 
   function setStatus(kind, en, zh) {
@@ -129,10 +131,13 @@
       var en = (e && e.messageEn) || ('Booking failed (' + (e && e.message ? e.message : 'error') + ').');
       var zh = (e && e.messageZh) || ('預約失敗（' + (e && e.message ? e.message : '錯誤') + '）。');
       if (e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT')) {
-        /* Keep redeploy guidance; do not append stale “Google setup” copy. */
+        /* Keep redeploy guidance from the bridge; do not append extra copy. */
+      } else if (/Calendar is not defined/i.test(String((e && e.message) || en))) {
+        en = 'Apps Script error: Calendar is not defined. In script.google.com paste members/scripts/pi-meeting-booking.gs.example, add Services → Google Calendar API (optional but needed for Meet), then Deploy → Web app → Execute as Me · Anyone, and put the new /exec URL in bookingEndpoint (never /dev).';
+        zh = 'Apps Script 錯誤：Calendar is not defined。請在 script.google.com 貼上 members/scripts/pi-meeting-booking.gs.example，新增「服務 → Google Calendar API」（Meet 需要），接著「部署 → 網頁應用 → 以我執行 · 任何人」，並把新的 /exec 網址填入 bookingEndpoint（不要用 /dev）。';
       } else if (endpointReady()) {
-        en += ' If this persists, redeploy Apps Script: Execute as Me · Anyone.';
-        zh += ' 若持續失敗，請重新部署 Apps Script：以「我」執行 ·「任何人」。';
+        en += ' If this persists, redeploy Apps Script: Execute as Me · Anyone (use /exec, not /dev).';
+        zh += ' 若持續失敗，請重新部署 Apps Script：以「我」執行 ·「任何人」（用 /exec，不要用 /dev）。';
       }
       setStatus('error', en, zh);
     } finally {

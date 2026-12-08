@@ -4,11 +4,24 @@
  * Handles POST actions from the Members page (same Web App URL = bookingEndpoint):
  * - action: "book_meeting"     → 1:1 Meet + invites + 15-min PI email reminder
  * - action: "member_hour_upsert" → Firebase weekly-hour mark → PI calendar hour
- *     WITH Google Meet + email Meet link to host johnnylin99@gmail.com
+ *     WITH Google Meet (when Advanced Calendar is enabled) + email host
  * - action: "member_hour_delete" → remove that hour event (by googleEventId)
  *
  * THIS FILE IS AN EXAMPLE. It is not executed by GitHub Pages.
  * Copy into https://script.google.com/ under johnnylin99@gmail.com, then deploy.
+ *
+ * IMPORTANT — Calendar APIs:
+ * - Built-in CalendarApp is always available (used for create/update/delete fallback).
+ * - Advanced service identifier `Calendar` (Services → Google Calendar API) is OPTIONAL
+ *   but required to attach a Google Meet link via conferenceData.
+ * - Never call `Calendar.Events.*` unless `typeof Calendar !== 'undefined'`.
+ *   Calling it without enabling the service throws: "Calendar is not defined."
+ *
+ * Deploy (required for GitHub Pages):
+ *   Deploy → New deployment → Web app
+ *   Execute as: Me
+ *   Who has access: Anyone
+ *   Copy the /exec URL (not /dev) into members/js/meeting-booking-config.js
  *
  * Setup: members/docs/pi-meeting-booking.md
  */
@@ -40,9 +53,15 @@ function doGet() {
     ok: true,
     service: 'TriMED PI Calendar bridge',
     actions: ['book_meeting', 'member_hour_upsert', 'member_hour_delete'],
-    meetLive: true,
+    meetLive: advancedCalendarReady_(),
+    calendarApp: true,
     piEmail: PI_EMAIL
   });
+}
+
+/** True only when Services → Google Calendar API (Advanced) is enabled. */
+function advancedCalendarReady_() {
+  return typeof Calendar !== 'undefined' && !!Calendar.Events;
 }
 
 function bookMeeting_(body) {
@@ -64,56 +83,38 @@ function bookMeeting_(body) {
     return jsonOut_({ ok: false, error: 'Invalid startIso' });
   }
   var end = new Date(start.getTime() + durationMin * 60 * 1000);
+  var summary = 'TriMED 1:1 — ' + username + (topic ? ' — ' + topic : '');
+  var description =
+    'Booked from TriMED Members page.\n' +
+    'Member username: ' + username + '\n' +
+    'Member email: ' + memberEmail + '\n' +
+    'Duration: ' + durationMin + ' minutes\n' +
+    'Topic: ' + topic;
 
-  var event = {
-    summary: 'TriMED 1:1 — ' + username + (topic ? ' — ' + topic : ''),
-    description:
-      'Booked from TriMED Members page.\n' +
-      'Member username: ' + username + '\n' +
-      'Member email: ' + memberEmail + '\n' +
-      'Duration: ' + durationMin + ' minutes\n' +
-      'Topic: ' + topic,
-    start: { dateTime: toRfc3339_(start), timeZone: TIMEZONE },
-    end: { dateTime: toRfc3339_(end), timeZone: TIMEZONE },
-    attendees: [
-      { email: memberEmail },
-      { email: PI_EMAIL }
-    ],
-    reminders: {
-      useDefault: false,
-      overrides: [
-        { method: 'email', minutes: reminderMinutes },
-        { method: 'popup', minutes: reminderMinutes }
-      ]
-    },
-    conferenceData: {
-      createRequest: {
-        requestId: 'trimed-meet-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
-        conferenceSolutionKey: { type: 'hangoutsMeet' }
-      }
-    }
-  };
-
-  var created = Calendar.Events.insert(event, 'primary', {
-    conferenceDataVersion: 1,
-    sendUpdates: 'all'
+  var saved = createCalendarEvent_({
+    summary: summary,
+    description: description,
+    start: start,
+    end: end,
+    timeZone: TIMEZONE,
+    guestEmails: [memberEmail, PI_EMAIL],
+    reminderMinutes: reminderMinutes,
+    wantMeet: true
   });
 
   return jsonOut_({
     ok: true,
     action: 'book_meeting',
-    eventId: created.id,
-    meetLink: meetLink_(created),
-    htmlLink: created.htmlLink || ''
+    eventId: saved.id,
+    meetLink: saved.meetLink || '',
+    htmlLink: saved.htmlLink || '',
+    meetViaAdvancedCalendar: !!saved.usedAdvanced
   });
 }
 
 /**
  * Member marked a TriMED hour on Firebase weekly calendar → PI Google Calendar + Meet.
  * Body: { action, username, date: "YYYY-MM-DD", hour: 0-23, timezone?, googleEventId? }
- *
- * Creates (or refreshes) a one-hour event with a Google Meet link and emails the Meet
- * link to the host PI_EMAIL (johnnylin99@gmail.com).
  */
 function upsertMemberHour_(body) {
   var username = String(body.username || 'member');
@@ -130,87 +131,74 @@ function upsertMemberHour_(body) {
     return jsonOut_({ ok: false, error: 'hour must be 0–23' });
   }
 
-  var startLocal = date + 'T' + pad2_(hour) + ':00:00';
+  var start = localWallTime_(date, hour, tz);
+  var end = new Date(start.getTime() + 60 * 60 * 1000);
   var endHour = hour + 1;
   var endDate = date;
   if (endHour >= 24) {
     endHour = 0;
     endDate = nextDate_(date);
   }
-  var endLocal = endDate + 'T' + pad2_(endHour) + ':00:00';
   var slotLabel = date + ' ' + pad2_(hour) + ':00–' +
     pad2_(endHour === 0 && endDate !== date ? 24 : endHour) + ':00 (' + tz + ')';
 
-  var event = {
-    summary: 'TriMED hours — ' + username,
-    description:
-      'Member TriMED hour marked on the lab Members weekly calendar (Firebase).\n' +
-      'Username: ' + username + '\n' +
-      'Slot: ' + slotLabel + '\n' +
-      'Host: ' + hostEmail + '\n' +
-      'A Google Meet link is attached for this hour.',
-    start: { dateTime: startLocal, timeZone: tz },
-    end: { dateTime: endLocal, timeZone: tz },
-    attendees: [{ email: hostEmail }],
-    guestsCanModify: false,
-    reminders: {
-      useDefault: false,
-      overrides: [
-        { method: 'email', minutes: 15 },
-        { method: 'popup', minutes: 10 }
-      ]
-    },
-    conferenceData: {
-      createRequest: {
-        requestId: 'trimed-hour-' + username + '-' + date + '-' + hour + '-' + Date.now(),
-        conferenceSolutionKey: { type: 'hangoutsMeet' }
-      }
-    }
-  };
+  var summary = 'TriMED hours — ' + username;
+  var description =
+    'Member TriMED hour marked on the lab Members weekly calendar (Firebase).\n' +
+    'Username: ' + username + '\n' +
+    'Slot: ' + slotLabel + '\n' +
+    'Host: ' + hostEmail + '\n' +
+    'A Google Meet link is attached when Advanced Calendar is enabled.';
 
-  var saved;
   var isNew = !existingId;
+  var saved = null;
+
   if (existingId) {
-    try {
-      /* Patch without forcing a new Meet if one already exists; still ensure host is invited */
-      var patchBody = {
-        summary: event.summary,
-        description: event.description,
-        start: event.start,
-        end: event.end,
-        attendees: event.attendees,
-        reminders: event.reminders
-      };
-      saved = Calendar.Events.patch(patchBody, 'primary', existingId, {
-        conferenceDataVersion: 1,
-        sendUpdates: 'all'
-      });
-      if (!meetLink_(saved)) {
-        /* Older hour events may lack Meet — recreate with conferenceData */
-        try { Calendar.Events.remove('primary', existingId, { sendUpdates: 'all' }); } catch (e0) {}
-        existingId = '';
-        isNew = true;
-      }
-    } catch (err) {
+    saved = updateCalendarEvent_({
+      eventId: existingId,
+      summary: summary,
+      description: description,
+      start: start,
+      end: end,
+      timeZone: tz,
+      guestEmails: [hostEmail],
+      reminderMinutes: 15,
+      wantMeet: true
+    });
+    if (!saved) {
       existingId = '';
       isNew = true;
+    } else if (!saved.meetLink && advancedCalendarReady_()) {
+      /* Older hour events may lack Meet — recreate with conferenceData */
+      try { deleteCalendarEvent_(existingId); } catch (e0) {}
+      existingId = '';
+      isNew = true;
+      saved = null;
     }
   }
-  if (!existingId) {
-    saved = Calendar.Events.insert(event, 'primary', {
-      conferenceDataVersion: 1,
-      sendUpdates: 'all'
+
+  if (!saved) {
+    saved = createCalendarEvent_({
+      summary: summary,
+      description: description,
+      start: start,
+      end: end,
+      timeZone: tz,
+      guestEmails: [hostEmail],
+      reminderMinutes: 15,
+      wantMeet: true
     });
   }
 
-  var meet = meetLink_(saved);
+  var meet = saved.meetLink || '';
   emailHostMeetLink_({
     hostEmail: hostEmail,
     username: username,
     slotLabel: slotLabel,
     meetLink: meet,
     htmlLink: saved.htmlLink || '',
-    isNew: isNew
+    isNew: isNew,
+    usedAdvanced: !!saved.usedAdvanced
   });
 
   return jsonOut_({
@@ -219,20 +207,21 @@ function upsertMemberHour_(body) {
     eventId: saved.id,
     meetLink: meet,
     htmlLink: saved.htmlLink || '',
-    hostEmailed: !!meet
+    hostEmailed: true,
+    meetViaAdvancedCalendar: !!saved.usedAdvanced
   });
 }
 
-/** Email Meet link to the host (Calendar invite alone may not notify the calendar owner). */
+/** Email host about the hour mark (Meet link when available; otherwise calendar note). */
 function emailHostMeetLink_(opts) {
+  if (!opts.hostEmail) return;
   var meet = opts.meetLink || '';
-  if (!meet || !opts.hostEmail) return;
-  var subject = '[TriMED] Meet for hours — ' + opts.username + ' · ' + opts.slotLabel;
+  var subject = '[TriMED] Hours — ' + opts.username + ' · ' + opts.slotLabel;
   var body =
     'A TriMED member marked lab hours on the Members weekly calendar.\n\n' +
     'Member: ' + opts.username + '\n' +
     'Slot: ' + opts.slotLabel + '\n' +
-    'Google Meet: ' + meet + '\n' +
+    (meet ? 'Google Meet: ' + meet + '\n' : 'Google Meet: (not created — enable Services → Google Calendar API in Apps Script, then redeploy)\n') +
     (opts.htmlLink ? 'Calendar event: ' + opts.htmlLink + '\n' : '') +
     '\n— TriMED Members (Firebase trimedWeeklyHours → Apps Script)\n';
   MailApp.sendEmail({
@@ -248,17 +237,183 @@ function deleteMemberHour_(body) {
     return jsonOut_({ ok: true, action: 'member_hour_delete', skipped: true });
   }
   try {
-    Calendar.Events.remove('primary', eventId, { sendUpdates: 'all' });
+    deleteCalendarEvent_(eventId);
   } catch (err) {
     /* already gone */
   }
   return jsonOut_({ ok: true, action: 'member_hour_delete', eventId: eventId });
 }
 
+/**
+ * Create event. Prefer Advanced Calendar when available (Meet + API ids).
+ * Otherwise CalendarApp (always defined) — event is created, Meet may be empty.
+ */
+function createCalendarEvent_(opts) {
+  if (opts.wantMeet && advancedCalendarReady_()) {
+    return createAdvancedEvent_(opts);
+  }
+  return createAppEvent_(opts);
+}
+
+function updateCalendarEvent_(opts) {
+  if (advancedCalendarReady_()) {
+    try {
+      return patchAdvancedEvent_(opts);
+    } catch (err) {
+      return null;
+    }
+  }
+  return updateAppEvent_(opts);
+}
+
+function deleteCalendarEvent_(eventId) {
+  if (advancedCalendarReady_()) {
+    try {
+      Calendar.Events.remove('primary', eventId, { sendUpdates: 'all' });
+      return;
+    } catch (err) {
+      /* fall through to CalendarApp */
+    }
+  }
+  var ev = CalendarApp.getEventById(normalizeAppEventId_(eventId));
+  if (ev) ev.deleteEvent();
+}
+
+function createAdvancedEvent_(opts) {
+  var event = {
+    summary: opts.summary,
+    description: opts.description,
+    start: advancedStartEnd_(opts.start, opts.timeZone),
+    end: advancedStartEnd_(opts.end, opts.timeZone),
+    attendees: (opts.guestEmails || []).map(function (email) { return { email: email }; }),
+    reminders: {
+      useDefault: false,
+      overrides: [
+        { method: 'email', minutes: opts.reminderMinutes || 15 },
+        { method: 'popup', minutes: Math.min(opts.reminderMinutes || 15, 10) }
+      ]
+    },
+    conferenceData: {
+      createRequest: {
+        requestId: 'trimed-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+        conferenceSolutionKey: { type: 'hangoutsMeet' }
+      }
+    }
+  };
+  var created = Calendar.Events.insert(event, 'primary', {
+    conferenceDataVersion: 1,
+    sendUpdates: 'all'
+  });
+  return {
+    id: created.id,
+    meetLink: meetLink_(created),
+    htmlLink: created.htmlLink || '',
+    usedAdvanced: true
+  };
+}
+
+function patchAdvancedEvent_(opts) {
+  var patchBody = {
+    summary: opts.summary,
+    description: opts.description,
+    start: advancedStartEnd_(opts.start, opts.timeZone),
+    end: advancedStartEnd_(opts.end, opts.timeZone),
+    attendees: (opts.guestEmails || []).map(function (email) { return { email: email }; }),
+    reminders: {
+      useDefault: false,
+      overrides: [
+        { method: 'email', minutes: opts.reminderMinutes || 15 },
+        { method: 'popup', minutes: 10 }
+      ]
+    }
+  };
+  var saved = Calendar.Events.patch(patchBody, 'primary', opts.eventId, {
+    conferenceDataVersion: 1,
+    sendUpdates: 'all'
+  });
+  return {
+    id: saved.id,
+    meetLink: meetLink_(saved),
+    htmlLink: saved.htmlLink || '',
+    usedAdvanced: true
+  };
+}
+
+function createAppEvent_(opts) {
+  var cal = CalendarApp.getDefaultCalendar();
+  var guestStr = (opts.guestEmails || []).filter(Boolean).join(',');
+  var event = cal.createEvent(opts.summary, opts.start, opts.end, {
+    description: opts.description,
+    guests: guestStr,
+    sendInvites: true
+  });
+  try {
+    event.removeAllReminders();
+    event.addEmailReminder(opts.reminderMinutes || 15);
+    event.addPopupReminder(Math.min(opts.reminderMinutes || 15, 10));
+  } catch (e1) { /* reminders optional */ }
+  return {
+    id: event.getId(),
+    meetLink: '',
+    htmlLink: '',
+    usedAdvanced: false
+  };
+}
+
+function updateAppEvent_(opts) {
+  try {
+    var ev = CalendarApp.getEventById(normalizeAppEventId_(opts.eventId));
+    if (!ev) return null;
+    ev.setTitle(opts.summary);
+    ev.setDescription(opts.description);
+    ev.setTime(opts.start, opts.end);
+    return {
+      id: ev.getId(),
+      meetLink: '',
+      htmlLink: '',
+      usedAdvanced: false
+    };
+  } catch (err) {
+    return null;
+  }
+}
+
+function advancedStartEnd_(dateObj, timeZone) {
+  /* Use RFC3339 instant; Calendar API applies timeZone field */
+  return {
+    dateTime: toRfc3339_(dateObj),
+    timeZone: timeZone || TIMEZONE
+  };
+}
+
+/** Asia/Taipei wall clock → Date (script timezone should be Asia/Taipei; also set in Project settings). */
+function localWallTime_(ymd, hour, tz) {
+  var parts = ymd.split('-');
+  var y = Number(parts[0]);
+  var m = Number(parts[1]) - 1;
+  var d = Number(parts[2]);
+  /* Utilities.parseDate respects the given time zone */
+  try {
+    return Utilities.parseDate(
+      ymd + ' ' + pad2_(hour) + ':00:00',
+      tz || TIMEZONE,
+      'yyyy-MM-dd HH:mm:ss'
+    );
+  } catch (err) {
+    return new Date(y, m, d, hour, 0, 0);
+  }
+}
+
+function normalizeAppEventId_(id) {
+  var s = String(id || '');
+  if (s && s.indexOf('@') === -1) return s + '@google.com';
+  return s;
+}
+
 function meetLink_(created) {
   return (
-    (created.hangoutLink) ||
-    (created.conferenceData &&
+    (created && created.hangoutLink) ||
+    (created && created.conferenceData &&
       created.conferenceData.entryPoints &&
       created.conferenceData.entryPoints[0] &&
       created.conferenceData.entryPoints[0].uri) ||

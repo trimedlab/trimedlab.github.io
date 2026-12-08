@@ -366,47 +366,68 @@
       return;
     }
     var id = entryId(state.user, date, hour);
-    try {
+    /* Meet/Apps Script must never block the chip appearing. Paint first, then Firebase, then Meet. */
+    if (state.entries[id]) {
+      var removing = state.entries[id];
+      delete state.entries[id];
+      renderGrid();
       setStatus('busy', 'Saving…', '儲存中…');
-      if (state.entries[id]) {
-        var removing = state.entries[id];
-        await syncHourToPiCalendar(removing, 'delete');
+      try {
         await deleteEntry(id);
-        delete state.entries[id];
-        renderGrid();
         setStatus('ok',
-          piCalendarReady()
-            ? 'Removed from shared calendar and PI Google Calendar (when sync succeeds).'
-            : 'Removed from shared lab calendar. PI Google Calendar sync waits on bookingEndpoint.',
-          piCalendarReady()
-            ? '已自共用行事曆移除；主持人事曆亦會同步刪除（若後端已就緒）。'
-            : '已自共用實驗室行事曆移除。主持人事曆同步待 bookingEndpoint 設定後生效。');
-      } else {
-        var entry = {
-          user: state.user,
-          role: primaryRole(state.roles) || undefined,
-          date: date,
-          hour: hour,
-          updatedAt: new Date().toISOString()
-        };
-        if (!entry.role) delete entry.role;
-        entry = await syncHourToPiCalendar(entry, 'upsert');
-        await putEntry(id, entry);
-        state.entries[id] = entry;
+          'Removed from shared lab calendar.',
+          '已自共用實驗室行事曆移除。');
+        syncHourToPiCalendar(removing, 'delete').then(function () {
+          if (piCalendarReady()) {
+            setStatus('ok',
+              'Removed from shared calendar (Meet/host sync finished or skipped).',
+              '已自共用行事曆移除（Meet／主持人同步已完成或略過）。');
+          }
+        });
+      } catch (err) {
+        state.entries[id] = removing;
         renderGrid();
-        setStatus('ok',
-          piCalendarReady()
-            ? (entry.meetLink
-              ? 'Saved. Google Meet created and emailed to johnnylin99@gmail.com: ' + entry.meetLink
-              : 'Saved to shared calendar; Meet/host email runs when the Apps Script bridge succeeds.')
-            : 'Saved to shared lab calendar. Meet + host email is not live until the PI sets bookingEndpoint (see pi-meeting-booking.md).',
-          piCalendarReady()
-            ? (entry.meetLink
-              ? '已儲存。已建立 Google Meet 並寄給 johnnylin99@gmail.com：' + entry.meetLink
-              : '已寫入共用行事曆；Apps Script 成功後會建立 Meet 並寄給主持人。')
-            : '已寫入共用實驗室行事曆。主持人設定 bookingEndpoint 前，Meet／寄信尚未上線（見 pi-meeting-booking.md）。');
+        setStatus('error',
+          'Could not save (' + (err && err.message ? err.message : 'error') + '). Check Firebase URL and rules.',
+          '無法儲存（' + (err && err.message ? err.message : '錯誤') + '）。請檢查 Firebase URL 與規則。');
       }
+      return;
+    }
+
+    var entry = {
+      user: state.user,
+      role: primaryRole(state.roles) || undefined,
+      date: date,
+      hour: hour,
+      updatedAt: new Date().toISOString()
+    };
+    if (!entry.role) delete entry.role;
+    state.entries[id] = entry;
+    renderGrid();
+    setStatus('busy', 'Saving…', '儲存中…');
+    try {
+      await putEntry(id, entry);
+      setStatus('ok',
+        'Marked on the shared calendar.',
+        '已標記於共用行事曆。');
+      syncHourToPiCalendar(entry, 'upsert').then(function (updated) {
+        if (updated && state.entries[id] && updated.user === state.user) {
+          state.entries[id] = updated;
+        }
+        if (!piCalendarReady()) return;
+        if (updated && updated.meetLink) {
+          setStatus('ok',
+            'Saved. Google Meet emailed to johnnylin99@gmail.com: ' + updated.meetLink,
+            '已儲存。已寄 Google Meet 給 johnnylin99@gmail.com：' + updated.meetLink);
+        } else {
+          setStatus('ok',
+            'Marked on the shared calendar. Meet/host email sync finished or was skipped.',
+            '已標記於共用行事曆。Meet／主持人寄信同步已完成或略過。');
+        }
+      });
     } catch (err) {
+      delete state.entries[id];
+      renderGrid();
       setStatus('error',
         'Could not save (' + (err && err.message ? err.message : 'error') + '). Check Firebase URL and rules.',
         '無法儲存（' + (err && err.message ? err.message : '錯誤') + '）。請檢查 Firebase URL 與規則。');

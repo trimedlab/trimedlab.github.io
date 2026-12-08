@@ -23,20 +23,30 @@
     'Booking could not create the Meet because Calendar is not authorized yet.';
   var CAL_AUTH_ZH =
     '無法建立 Meet：主持人尚未在 Apps Script 授權 Calendar。';
-  var BRIDGE_EN =
-    'Meeting bridge is temporarily unavailable. Please try again later.';
-  var BRIDGE_ZH =
-    '會議橋接暫時無法使用，請稍後再試。';
+  var REACH_EN =
+    'Could not reach the meeting bridge. Check your connection.';
+  var REACH_ZH =
+    '無法連線會議橋接，請檢查網路。';
+  var BAD_RESP_EN =
+    'Meeting bridge returned an unexpected response.';
+  var BAD_RESP_ZH =
+    '會議橋接回傳了無法解析的回應。';
 
   function looksLikeAppsScriptPermissionDump(text) {
     var s = String(text || '');
-    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|does not have permission|Calendar is not defined|redeploy Apps Script|Execute as Me/i.test(s);
+    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|does not have permission|Authorization is required|authorization-is|Calendar is not defined|CalendarApp|oauth|scope/i.test(s);
+  }
+
+  function looksLikeGenericBridgeExcuse(text) {
+    return /temporarily unavailable|try again later|會議橋接暫時無法使用|請稍後再試/i.test(String(text || ''));
   }
 
   function setStatus(kind, en, zh) {
     var el = document.getElementById('meeting-book-status');
     if (!el) return;
-    if (looksLikeAppsScriptPermissionDump(en) || looksLikeAppsScriptPermissionDump(zh)) {
+    if (looksLikeAppsScriptPermissionDump(en) || looksLikeAppsScriptPermissionDump(zh) ||
+        looksLikeGenericBridgeExcuse(en) || looksLikeGenericBridgeExcuse(zh)) {
+      /* Never leave a false “try again later” when Calendar auth is the real cause. */
       kind = kind === 'ok' ? 'error' : (kind || 'error');
       en = CAL_AUTH_EN;
       zh = CAL_AUTH_ZH;
@@ -147,14 +157,27 @@
       }
       setStatus('ok', enOk, zhOk);
     } catch (e) {
-      /* Never show raw Apps Script permission URLs or redeploy instructions. */
+      /* Live /exec returns SCRIPT_ERROR with Calendar OAuth text when PI has not
+         authorized scopes. Never map that to a false “try again later”. */
       console.warn('TriMED meeting booking bridge failed', e);
       var raw = String((e && (e.messageEn || e.message)) || '');
-      var isCalAuth = looksLikeAppsScriptPermissionDump(raw) ||
-        /Calendar is not defined/i.test(raw);
-      var isBridgeAccess = e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT' || e.code === 'SCRIPT_ERROR' || e.code === 'BAD_JSON');
-      var en = isCalAuth ? CAL_AUTH_EN : (isBridgeAccess ? BRIDGE_EN : 'Booking failed. Please try again later.');
-      var zh = isCalAuth ? CAL_AUTH_ZH : (isBridgeAccess ? BRIDGE_ZH : '預約失敗，請稍後再試。');
+      var code = e && e.code;
+      var en;
+      var zh;
+      if (code === 'SCRIPT_ERROR' || looksLikeAppsScriptPermissionDump(raw) ||
+          /Calendar is not defined/i.test(raw)) {
+        en = CAL_AUTH_EN;
+        zh = CAL_AUTH_ZH;
+      } else if (code === 'LOAD_FAILED' || code === 'AUTH_REDIRECT') {
+        en = REACH_EN;
+        zh = REACH_ZH;
+      } else if (code === 'BAD_JSON') {
+        en = BAD_RESP_EN;
+        zh = BAD_RESP_ZH;
+      } else {
+        en = 'Booking failed.';
+        zh = '預約失敗。';
+      }
       setStatus('error', en, zh);
     } finally {
       updateConfigBanner();

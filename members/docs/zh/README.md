@@ -21,6 +21,7 @@
 | [data-ethics-and-compute.md](./data-ethics-and-compute.md) | IRB、去識別、資料駐留、氣隙、核准工具 |
 | [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) | 對齊 PMP® ECO 之精簡實驗室習慣（People／Process／Business Environment）；非應考教材 |
 | [edeline-yusuf-onboarding-pack.md](./edeline-yusuf-onboarding-pack.md) | Edeline 大學部個人化資料包 |
+| [minori-yamashita-onboarding-pack.md](./minori-yamashita-onboarding-pack.md) | Minori 大學部／研究志工實習個人化資料包 |
 | [alexander-ye-onboarding-pack.md](./alexander-ye-onboarding-pack.md) | Alexander 研究生／合作者個人化資料包 |
 | [templates/undergraduate-research-agreement.md](./templates/undergraduate-research-agreement.md) | 大學部協議空白範本 |
 | [templates/masters-research-agreement.md](./templates/masters-research-agreement.md) | 碩士班協議空白範本 |
@@ -49,6 +50,7 @@
 - [data-ethics-and-compute-zh.pdf](../downloads/zh/data-ethics-and-compute-zh.pdf)
 - [pmp-aligned-lab-practices-zh.pdf](../downloads/zh/pmp-aligned-lab-practices-zh.pdf)
 - [edeline-yusuf-onboarding-pack-zh.pdf](../downloads/zh/edeline-yusuf-onboarding-pack-zh.pdf)
+- [minori-yamashita-onboarding-pack-zh.pdf](../downloads/zh/minori-yamashita-onboarding-pack-zh.pdf)
 - [alexander-ye-onboarding-pack-zh.pdf](../downloads/zh/alexander-ye-onboarding-pack-zh.pdf)
 
 ### 範本 PDF
@@ -62,6 +64,7 @@
 
 ### Word（.docx）
 - [edeline-yusuf-onboarding-pack-zh.docx](../downloads/zh/edeline-yusuf-onboarding-pack-zh.docx)
+- [minori-yamashita-onboarding-pack-zh.docx](../downloads/zh/minori-yamashita-onboarding-pack-zh.docx)
 - [alexander-ye-onboarding-pack-zh.docx](../downloads/zh/alexander-ye-onboarding-pack-zh.docx)
 - [templates/undergraduate-research-agreement-zh.docx](../downloads/zh/templates/undergraduate-research-agreement-zh.docx)
 - [templates/masters-research-agreement-zh.docx](../downloads/zh/templates/masters-research-agreement-zh.docx)

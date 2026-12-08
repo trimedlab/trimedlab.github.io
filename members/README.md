@@ -21,6 +21,7 @@ Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Re
 | [data-ethics-and-compute.md](./data-ethics-and-compute.md) | IRB, de-identification, residency, air-gap, approved tools |
 | [pmp-aligned-lab-practices.md](./pmp-aligned-lab-practices.md) | Concise PMP® ECO–aligned lab habits (People / Process / Business Environment); not a study guide |
 | [edeline-yusuf-onboarding-pack.md](./edeline-yusuf-onboarding-pack.md) | Personalized undergrad pack (Edeline) |
+| [minori-yamashita-onboarding-pack.md](./minori-yamashita-onboarding-pack.md) | Personalized undergrad / volunteer-intern pack (Minori) |
 | [alexander-ye-onboarding-pack.md](./alexander-ye-onboarding-pack.md) | Personalized graduate/collaborator pack (Alexander) |
 | [templates/undergraduate-research-agreement.md](./templates/undergraduate-research-agreement.md) | Blank undergrad agreement |
 | [templates/masters-research-agreement.md](./templates/masters-research-agreement.md) | Blank master’s agreement |

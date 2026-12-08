@@ -746,6 +746,40 @@
     }
     .form-tbd strong { color: var(--text); font-weight: 600; }
 
+    .form-link {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1rem 0 0.25rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(180deg, #f8fafc 0%, #fff 55%);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+    }
+    .form-link .form-title { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+    .form-link .form-meta { display: block; font-size: 0.82rem; color: var(--text-light); }
+    .form-link .form-badge {
+      flex-shrink: 0;
+      align-self: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+    }
+
     .gate-note {
       margin-top: 2rem;
       padding: 1rem 1.1rem;
@@ -1128,18 +1162,23 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="form-tbd" data-roles="shared">
-                <span class="tbd-badge">TBD</span>
-                <span class="en">Microsoft Form — <strong>Onboarding Checklist</strong> fill/share link not published yet.</span>
-                <span class="zh">Microsoft 表單 — <strong>到職檢核表</strong> 填寫／分享連結尚未公布。</span>
-              </div>
+              <a class="form-link" data-roles="shared" target="_blank" rel="noopener noreferrer"
+                 href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=C4YqkRWKtU22gKc2gsnNStfcPKbcwHZCgjw7-kXYeVxUODY2UFUwNVpBSU5DNVVDTTg2VFQ0N1g4Ty4u">
+                <span>
+                  <span class="form-title en">TriMED Lab — Shared Onboarding Checklist</span>
+                  <span class="form-title zh">TriMED Lab — 共用到職檢核表</span>
+                  <span class="form-meta en">Microsoft Form · 19 questions · fill / submit online</span>
+                  <span class="form-meta zh">Microsoft 表單 · 19 題 · 線上填寫／送出</span>
+                </span>
+                <span class="form-badge"><span class="en">Open form</span><span class="zh">開啟表單</span></span>
+              </a>
             </div>
 
             <div id="agreements" class="content-block section-anchor">
               <p class="section-kicker"><span class="step-pill">4</span><span class="en">Agreements</span><span class="zh">協議</span></p>
               <h2><span class="en">Agreements &amp; acknowledgments</span><span class="zh">協議與確認</span></h2>
-              <p class="muted en-block">PI and trainee fill the matching blank template (or a personalized pack), then sign. Live Microsoft Forms will appear here when share links are published.</p>
-              <p class="muted zh-block">指導教授與成員填寫空白範本或個人化資料包並簽名。Microsoft 線上表單分享連結公布後會顯示於此。</p>
+              <p class="muted en-block">PI and trainee fill the matching blank template (or a personalized pack), then sign. Use the Microsoft Forms below for online submission when your track applies.</p>
+              <p class="muted zh-block">指導教授與成員填寫空白範本或個人化資料包並簽名。適用軌道請使用下方 Microsoft 表單線上送出。</p>
               <table class="doc-table">
                 <thead>
                   <tr>
@@ -1213,16 +1252,26 @@
                   </tr>
                 </tbody>
               </table>
-              <div class="form-tbd" data-roles="undergrad">
-                <span class="tbd-badge">TBD</span>
-                <span class="en">Microsoft Form — <strong>Undergraduate Research Agreement</strong> fill/share link not published yet.</span>
-                <span class="zh">Microsoft 表單 — <strong>大學部研究協議</strong> 填寫／分享連結尚未公布。</span>
-              </div>
-              <div class="form-tbd" data-roles="shared">
-                <span class="tbd-badge">TBD</span>
-                <span class="en">Microsoft Form — <strong>Data Ethics &amp; Compute Acknowledgment</strong> fill/share link not published yet.</span>
-                <span class="zh">Microsoft 表單 — <strong>資料倫理與運算確認</strong> 填寫／分享連結尚未公布。</span>
-              </div>
+              <a class="form-link" data-roles="undergrad" target="_blank" rel="noopener noreferrer"
+                 href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=C4YqkRWKtU22gKc2gsnNStfcPKbcwHZCgjw7-kXYeVxUMkhVWllFMkUyU0kyTUFSRTBKTUw5WFQ4Sy4u">
+                <span>
+                  <span class="form-title en">TriMED Lab — Undergraduate Research Agreement</span>
+                  <span class="form-title zh">TriMED Lab — 大學部研究協議</span>
+                  <span class="form-meta en">Microsoft Form · 37 questions · undergrad track</span>
+                  <span class="form-meta zh">Microsoft 表單 · 37 題 · 大學部軌道</span>
+                </span>
+                <span class="form-badge"><span class="en">Open form</span><span class="zh">開啟表單</span></span>
+              </a>
+              <a class="form-link" data-roles="shared" target="_blank" rel="noopener noreferrer"
+                 href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=C4YqkRWKtU22gKc2gsnNStfcPKbcwHZCgjw7-kXYeVxUNDMxUjFFUVMyQkFDUDRFTlc4R1FITjFBUi4u">
+                <span>
+                  <span class="form-title en">TriMED Lab — Data Ethics and Compute Rules Acknowledgment</span>
+                  <span class="form-title zh">TriMED Lab — 資料倫理與運算規範確認</span>
+                  <span class="form-meta en">Microsoft Form · 13 questions · required for members who handle lab data rules</span>
+                  <span class="form-meta zh">Microsoft 表單 · 13 題 · 需遵守資料規範的成員適用</span>
+                </span>
+                <span class="form-badge"><span class="en">Open form</span><span class="zh">開啟表單</span></span>
+              </a>
             </div>
 
             <div id="downloads" class="content-block section-anchor">

@@ -14,7 +14,7 @@ window.TRIMED_CALENDAR_CONFIG = {
      'https://YOUR-PROJECT-default-rtdb.firebaseio.com'
      or regional: 'https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app'
   */
-  databaseURL: '',
+  databaseURL: 'https://trimed-weekly-calendar-default-rtdb.firebaseio.com',
   /* Optional Firebase app config if you use the JS SDK beyond REST. */
   firebaseConfig: {
     apiKey: '',

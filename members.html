@@ -1740,9 +1740,9 @@
               <p class="muted en-block">Request a Google Meet with <strong>Prof. Yen-Sheng (Johnny) Lin</strong>. Choose 30, 45, or 60 minutes. When the Google backend is configured, a Meet link is created, emailed to you and <strong>johnnylin99@gmail.com</strong>, and placed on the PI calendar with a <strong>15-minute</strong> email reminder.</p>
               <p class="muted zh-block">預約與<strong>林彥聖教授（Prof. Yen-Sheng / Johnny Lin）</strong>之 Google Meet。可選 30、45 或 60 分鐘。完成 Google 後端設定後，系統會建立 Meet 連結、寄給您與 <strong>johnnylin99@gmail.com</strong>，並寫入主持人事曆（含 <strong>15 分鐘</strong>電子郵件提醒）。</p>
 
-              <div id="meeting-book-config-banner" class="meeting-book-banner" role="status">
-                <span class="en"><strong>Google Meet booking is not live yet.</strong> The booking form is ready, but <code>bookingEndpoint</code> is empty — no OAuth client was invented in this repo. PI setup: <a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>.</span>
-                <span class="zh"><strong>Google Meet 預約尚未上線。</strong>表單已就緒，但 <code>bookingEndpoint</code> 仍為空——本倉庫未虛構 OAuth 用戶端。主持人設定見：<a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>。</span>
+              <div id="meeting-book-config-banner" class="meeting-book-banner" role="status" hidden>
+                <span class="en"><strong>bookingEndpoint is empty.</strong> Set the Apps Script <code>/exec</code> URL in <code>meeting-booking-config.js</code>. Deploy as <strong>Execute as Me</strong> · <strong>Anyone</strong>. Setup: <a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>.</span>
+                <span class="zh"><strong>bookingEndpoint 為空。</strong>請在 <code>meeting-booking-config.js</code> 填入 Apps Script <code>/exec</code> 網址。部署須為<strong>以「我」執行</strong>·<strong>任何人</strong>。設定：<a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>。</span>
               </div>
 
               <form id="meeting-book-form" class="meeting-book-form" novalidate>
@@ -1806,8 +1806,9 @@
   </footer>
 
   <script src="members/js/calendar-config.js"></script>
-  <script src="members/js/weekly-hours-calendar.js"></script>
   <script src="members/js/meeting-booking-config.js"></script>
+  <script src="members/js/apps-script-bridge.js"></script>
+  <script src="members/js/weekly-hours-calendar.js"></script>
   <script src="members/js/meeting-booking.js"></script>
   <script>
     /* Credential check stores only SHA-256(username + password). No plaintext password in source. */

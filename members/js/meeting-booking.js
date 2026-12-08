@@ -30,6 +30,7 @@
   function updateConfigBanner() {
     var banner = document.getElementById('meeting-book-config-banner');
     var submit = document.getElementById('meeting-book-submit');
+    /* Banner is only for empty bookingEndpoint — hide whenever URL is set. */
     if (banner) banner.hidden = endpointReady();
     if (submit) submit.disabled = !endpointReady() || !state.user;
   }
@@ -39,7 +40,6 @@
   }
 
   function localInputToIso(dateStr, timeStr) {
-    /* Interpret form values as Asia/Taipei wall time → ISO with +08:00 */
     if (!dateStr || !timeStr) return null;
     return dateStr + 'T' + timeStr + ':00+08:00';
   }
@@ -75,8 +75,8 @@
     if (!state.user) return { en: 'Sign in to book a meeting.', zh: '請先登入後再預約會議。' };
     if (!endpointReady()) {
       return {
-        en: 'Google Meet booking is not live yet. PI must deploy the Apps Script and set bookingEndpoint (see pi-meeting-booking.md).',
-        zh: 'Google Meet 預約尚未上線。主持人須部署 Apps Script 並設定 bookingEndpoint（見 pi-meeting-booking.md）。'
+        en: 'bookingEndpoint is empty. Set the Apps Script /exec URL in meeting-booking-config.js.',
+        zh: 'bookingEndpoint 為空。請在 meeting-booking-config.js 填入 Apps Script /exec 網址。'
       };
     }
     if (!payload.memberEmail || payload.memberEmail.indexOf('@') === -1) {
@@ -107,18 +107,13 @@
     if (submit) submit.disabled = true;
     setStatus('busy', 'Requesting meeting…', '正在送出預約…');
     try {
-      var res = await fetch(String(cfg().bookingEndpoint).trim(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      var text = await res.text();
-      var data = null;
-      try { data = JSON.parse(text); } catch (e) { data = null; }
-      if (!res.ok || (data && data.ok === false)) {
-        var msg = (data && (data.error || data.message)) || ('HTTP ' + res.status);
-        throw new Error(msg);
+      if (!window.TriMEDAppsScriptBridge || !window.TriMEDAppsScriptBridge.postJson) {
+        throw new Error('Apps Script bridge not loaded');
       }
+      var data = await window.TriMEDAppsScriptBridge.postJson(
+        String(cfg().bookingEndpoint).trim(),
+        payload
+      );
       var meet = data && (data.meetLink || data.hangoutLink);
       var enOk = 'Meeting requested. Calendar invite + Meet link will email you and the PI when the backend succeeds.';
       var zhOk = '已送出預約。後端成功時，行事曆邀請與 Meet 連結會寄給您與主持人。';
@@ -131,9 +126,15 @@
       }
       setStatus('ok', enOk, zhOk);
     } catch (e) {
-      setStatus('error',
-        'Booking failed (' + (e && e.message ? e.message : 'error') + '). Meet is only live after Google setup.',
-        '預約失敗（' + (e && e.message ? e.message : '錯誤') + '）。完成 Google 設定前 Meet 不會上線。');
+      var en = (e && e.messageEn) || ('Booking failed (' + (e && e.message ? e.message : 'error') + ').');
+      var zh = (e && e.messageZh) || ('預約失敗（' + (e && e.message ? e.message : '錯誤') + '）。');
+      if (e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT')) {
+        /* Keep redeploy guidance; do not append stale “Google setup” copy. */
+      } else if (endpointReady()) {
+        en += ' If this persists, redeploy Apps Script: Execute as Me · Anyone.';
+        zh += ' 若持續失敗，請重新部署 Apps Script：以「我」執行 ·「任何人」。';
+      }
+      setStatus('error', en, zh);
     } finally {
       updateConfigBanner();
     }
@@ -164,7 +165,6 @@
     var dateEl = document.getElementById('meeting-date');
     if (dateEl && !dateEl.value) {
       var now = new Date();
-      /* tomorrow in local browser; lab expects Taipei but date-only is fine */
       now.setDate(now.getDate() + 1);
       dateEl.value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
       dateEl.min = dateEl.value;
@@ -179,8 +179,8 @@
       updateConfigBanner();
       if (!endpointReady()) {
         setStatus('warn',
-          'UI ready — Google Meet / Calendar backend not configured. Bookings will not create meetings yet.',
-          '介面已就緒 — 尚未設定 Google Meet／行事曆後端，目前不會真正建立會議。');
+          'bookingEndpoint is empty — set the Apps Script /exec URL to enable Meet booking.',
+          'bookingEndpoint 為空 — 填入 Apps Script /exec 網址後即可啟用 Meet 預約。');
       } else {
         setStatus('ok',
           'Choose duration, time, and your email to request a 1:1 with the PI.',

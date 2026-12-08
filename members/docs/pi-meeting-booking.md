@@ -60,12 +60,24 @@ Until step 9 is done, **do not** tell members that Meet booking or hour→Meet/h
 ### What the PI must deploy (exact)
 
 1. Open [script.google.com](https://script.google.com/) signed in as **johnnylin99@gmail.com**.
-2. New project → paste **all** of [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example) into `Code.gs` (replace any older copy).
+2. New project (or open the existing TriMED bridge project) → paste **all** of [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example) into `Code.gs`.
 3. **Services** → add **Google Calendar API**.
-4. Deploy → **New deployment** → Web app → Execute as **Me** → Who has access **Anyone** → Authorize (Calendar + Gmail/MailApp when prompted).
-5. Copy the Web App URL ending in `/exec`.
-6. Set `members/js/meeting-booking-config.js` → `bookingEndpoint` to that URL → commit → push `main`.
-7. Mark a test hour while signed in as any member; check Gmail for the Meet link.
+4. **Deploy → New deployment** → Type **Web app**:
+   - **Execute as: Me** (johnnylin99@gmail.com)
+   - **Who has access: Anyone** ← required so Members (GitHub Pages) can POST without Google login
+5. Authorize Calendar + Mail when prompted.
+6. Copy the Web App URL ending in `/exec` into `members/js/meeting-booking-config.js` → `bookingEndpoint` → commit → push `main` (if the URL changed).
+7. Smoke-test: book a 1:1 or mark one weekly hour; Meet email should arrive.
+
+### If the browser shows “Load failed” / Google sign-in
+
+The `/exec` URL is redirecting to `accounts.google.com` (access is not **Anyone**, or an old deployment is still locked).
+
+1. In Apps Script → **Deploy → Manage deployments** → edit the Web app deployment.  
+2. Set **Who has access** to **Anyone** (not “Anyone with a Google account”, not “Only myself”).  
+3. **Execute as: Me**.  
+4. Deploy → copy the **new** `/exec` URL if Google rotated it → update `bookingEndpoint` on the site.  
+5. Hard-refresh Members. The site posts `text/plain` JSON (CORS-safe); a reachable **Anyone** script should return JSON, not a login HTML page.
 
 ### CORS note
 

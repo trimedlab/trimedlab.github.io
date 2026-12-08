@@ -96,8 +96,15 @@
       timezone: piBridgeCfg().timezone || 'Asia/Taipei',
       piEmail: piBridgeCfg().piEmail || 'johnnylin99@gmail.com'
     }, payload);
+    if (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.postJson) {
+      return window.TriMEDAppsScriptBridge.postJson(url, body);
+    }
+    /* Fallback if bridge script failed to load */
     var res = await fetch(url, {
       method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     });
@@ -139,8 +146,13 @@
       }
       return entry;
     } catch (err) {
-      /* Firebase mark still saved; PI Calendar sync is best-effort until script is live */
+      /* Firebase mark still saved; surface Apps Script access errors in the hours status */
       console.warn('TriMED PI Calendar hour sync failed', err);
+      if (err && (err.code === 'LOAD_FAILED' || err.code === 'AUTH_REDIRECT')) {
+        setStatus('warn',
+          err.messageEn || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployEn) || String(err.message || err),
+          err.messageZh || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployZh) || String(err.message || err));
+      }
       return entry;
     }
   }

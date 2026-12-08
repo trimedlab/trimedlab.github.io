@@ -128,17 +128,17 @@
       }
       setStatus('ok', enOk, zhOk);
     } catch (e) {
-      var en = (e && e.messageEn) || ('Booking failed (' + (e && e.message ? e.message : 'error') + ').');
-      var zh = (e && e.messageZh) || ('預約失敗（' + (e && e.message ? e.message : '錯誤') + '）。');
-      if (e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT')) {
-        /* Keep redeploy guidance from the bridge; do not append extra copy. */
-      } else if (/Calendar is not defined/i.test(String((e && e.message) || en))) {
-        en = 'Apps Script error: Calendar is not defined. In script.google.com paste members/scripts/pi-meeting-booking.gs.example, add Services → Google Calendar API (optional but needed for Meet), then Deploy → Web app → Execute as Me · Anyone, and put the new /exec URL in bookingEndpoint (never /dev).';
-        zh = 'Apps Script 錯誤：Calendar is not defined。請在 script.google.com 貼上 members/scripts/pi-meeting-booking.gs.example，新增「服務 → Google Calendar API」（Meet 需要），接著「部署 → 網頁應用 → 以我執行 · 任何人」，並把新的 /exec 網址填入 bookingEndpoint（不要用 /dev）。';
-      } else if (endpointReady()) {
-        en += ' If this persists, redeploy Apps Script: Execute as Me · Anyone (use /exec, not /dev).';
-        zh += ' 若持續失敗，請重新部署 Apps Script：以「我」執行 ·「任何人」（用 /exec，不要用 /dev）。';
-      }
+      /* Never show raw Apps Script errors (e.g. "Calendar is not defined") or redeploy copy. */
+      console.warn('TriMED meeting booking bridge failed', e);
+      var raw = String((e && (e.messageEn || e.message)) || '');
+      var isCalendar = /Calendar is not defined/i.test(raw);
+      var isBridgeAccess = e && (e.code === 'LOAD_FAILED' || e.code === 'AUTH_REDIRECT' || e.code === 'SCRIPT_ERROR' || e.code === 'BAD_JSON');
+      var en = (isCalendar || isBridgeAccess)
+        ? 'Meeting bridge is temporarily unavailable. Please try again later.'
+        : 'Booking failed. Please try again later.';
+      var zh = (isCalendar || isBridgeAccess)
+        ? '會議橋接暫時無法使用，請稍後再試。'
+        : '預約失敗，請稍後再試。';
       setStatus('error', en, zh);
     } finally {
       updateConfigBanner();

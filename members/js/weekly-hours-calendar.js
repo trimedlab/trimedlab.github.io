@@ -154,21 +154,9 @@
       }
       return { entry: entry, warning: false };
     } catch (err) {
-      /* Firebase mark already saved + painted. Meet/host sync is background-only. */
-      console.warn('TriMED PI Calendar hour sync failed', err);
-      var detail = (err && (err.messageEn || err.message)) || 'sync error';
-      var detailZh = (err && (err.messageZh || err.message)) || '同步錯誤';
-      if (err && err.code === 'SCRIPT_ERROR' && /Calendar is not defined/i.test(String(detail))) {
-        detail = 'Hour kept. PI script still uses undefined Calendar — paste the latest pi-meeting-booking.gs.example, enable Services → Google Calendar API (for Meet), deploy Web app /exec (Anyone).';
-        detailZh = '時段已保留。PI 腳本仍使用未定義的 Calendar — 請貼上最新 pi-meeting-booking.gs.example，啟用「服務 → Google Calendar API」（Meet），並部署網頁應用 /exec（任何人）。';
-      } else if (err && (err.code === 'LOAD_FAILED' || err.code === 'AUTH_REDIRECT')) {
-        detail = err.messageEn || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployEn) || detail;
-        detailZh = err.messageZh || (window.TriMEDAppsScriptBridge && window.TriMEDAppsScriptBridge.redeployZh) || detailZh;
-      } else {
-        detail = 'Hour kept on the shared calendar. Meet/host sync deferred (' + detail + ').';
-        detailZh = '時段已留在共用行事曆。Meet／主持人同步延後（' + detailZh + '）。';
-      }
-      setStatus('warn', detail, detailZh);
+      /* Firebase mark already saved + painted. Never surface Apps Script / Calendar
+         failures in the hours status (incl. "Calendar is not defined" + redeploy copy). */
+      console.warn('TriMED PI Calendar hour sync failed (silent)', err);
       return { entry: entry, warning: true };
     }
   }
@@ -305,18 +293,22 @@
     });
 
     body.innerHTML = '';
+    /* Snapshot hour per row — `var hour` in a for-loop is function-scoped; click
+       handlers must not close over the live loop variable (it ends as HOUR_END+1 = 22). */
     for (var hour = HOUR_START; hour <= HOUR_END; hour++) {
+      var rowHour = hour;
       var tr = document.createElement('tr');
       var th = document.createElement('th');
-      th.textContent = pad2(hour) + ':00';
+      th.textContent = pad2(rowHour) + ':00';
       tr.appendChild(th);
 
       days.forEach(function (d) {
         var date = toISODate(d);
+        var cellHour = rowHour;
         var td = document.createElement('td');
         td.className = 'hours-cell';
         td.dataset.date = date;
-        td.dataset.hour = String(hour);
+        td.dataset.hour = String(cellHour);
 
         var stack = document.createElement('div');
         stack.className = 'hours-stack';
@@ -324,7 +316,7 @@
         var marks = [];
         Object.keys(state.entries).forEach(function (id) {
           var e = state.entries[id];
-          if (e && e.date === date && Number(e.hour) === hour) marks.push(e);
+          if (e && e.date === date && Number(e.hour) === cellHour) marks.push(e);
         });
         marks.sort(function (a, b) { return a.user.localeCompare(b.user); });
 
@@ -343,7 +335,7 @@
           if (m.user === state.user) {
             chip.addEventListener('click', function (ev) {
               ev.stopPropagation();
-              toggleSlot(date, hour);
+              toggleSlot(date, cellHour);
             });
           }
           stack.appendChild(chip);
@@ -357,13 +349,13 @@
           add.innerHTML = '<span class="en">+</span><span class="zh">＋</span>';
           add.addEventListener('click', function (ev) {
             ev.stopPropagation();
-            toggleSlot(date, hour);
+            toggleSlot(date, cellHour);
           });
           stack.appendChild(add);
         }
 
         td.appendChild(stack);
-        td.addEventListener('click', function () { toggleSlot(date, hour); });
+        td.addEventListener('click', function () { toggleSlot(date, cellHour); });
         tr.appendChild(td);
       });
 

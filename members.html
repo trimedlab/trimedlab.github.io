@@ -407,6 +407,82 @@
     .hours-add:hover { border-color: var(--accent); color: var(--accent); }
     .hours-help { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-light); }
 
+    .meeting-book-form {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+      padding: 1.1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #fff 48%);
+    }
+    .meeting-book-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .meeting-book-row label.field-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .meeting-book-row input[type="email"],
+    .meeting-book-row input[type="date"],
+    .meeting-book-row input[type="time"],
+    .meeting-book-row input[type="text"] {
+      width: 100%;
+      max-width: 28rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    .meeting-duration-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .meeting-duration-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      min-height: 0;
+    }
+    .meeting-duration-option:has(input:checked) {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.25);
+    }
+    .meeting-book-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .meeting-book-status {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      color: var(--text-light);
+    }
+    .meeting-book-status[data-kind="error"] { color: #b91c1c; }
+    .meeting-book-status[data-kind="warn"] { color: #b45309; }
+    .meeting-book-status[data-kind="ok"] { color: #047857; }
+    .meeting-book-status[data-kind="busy"] { color: var(--accent); }
+    .meeting-book-banner {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 0.86rem;
+    }
+    .meeting-book-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+
     .download-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -856,6 +932,7 @@
               <li><a href="#agreements"><span class="toc-num">4</span><span class="en">Agreements</span><span class="zh">協議</span></a></li>
               <li><a href="#downloads"><span class="toc-num">5</span><span class="en">Downloads</span><span class="zh">下載</span></a></li>
               <li><a href="#weekly-hours"><span class="toc-num">6</span><span class="en">Weekly hours</span><span class="zh">每週時數</span></a></li>
+              <li><a href="#meeting-booking"><span class="toc-num">7</span><span class="en">Book 1:1 with PI</span><span class="zh">預約主持人一對一</span></a></li>
             </ol>
           </nav>
 
@@ -1431,6 +1508,56 @@
               <p class="hours-help zh-block">點選格子（或 ＋）以切換您的時段。色塊顯示成員身分。使用<strong>下載 .ics</strong>可將本週共用時數匯入 Apple 行事曆。設定說明：<a href="members/docs/weekly-hours-calendar.md">weekly-hours-calendar.md</a>。</p>
             </div>
 
+            <div id="meeting-booking" class="content-block section-anchor">
+              <p class="section-kicker"><span class="step-pill">7</span><span class="en">PI meetings</span><span class="zh">主持人面談</span></p>
+              <h2>
+                <span class="en">Book a 1:1 with the PI</span>
+                <span class="zh">預約與主持人之一對一面談</span>
+              </h2>
+              <p class="muted en-block">Request a Google Meet with <strong>Prof. Yen-Sheng (Johnny) Lin</strong>. Choose 30, 45, or 60 minutes. When the Google backend is configured, a Meet link is created, emailed to you and <strong>johnnylin99@gmail.com</strong>, and placed on the PI calendar with a <strong>15-minute</strong> email reminder.</p>
+              <p class="muted zh-block">預約與<strong>林彥聖教授（Prof. Yen-Sheng / Johnny Lin）</strong>之 Google Meet。可選 30、45 或 60 分鐘。完成 Google 後端設定後，系統會建立 Meet 連結、寄給您與 <strong>johnnylin99@gmail.com</strong>，並寫入主持人事曆（含 <strong>15 分鐘</strong>電子郵件提醒）。</p>
+
+              <div id="meeting-book-config-banner" class="meeting-book-banner" role="status">
+                <span class="en"><strong>Google Meet booking is not live yet.</strong> The booking form is ready, but <code>bookingEndpoint</code> is empty — no OAuth client was invented in this repo. PI setup: <a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>.</span>
+                <span class="zh"><strong>Google Meet 預約尚未上線。</strong>表單已就緒，但 <code>bookingEndpoint</code> 仍為空——本倉庫未虛構 OAuth 用戶端。主持人設定見：<a href="members/docs/pi-meeting-booking.md">pi-meeting-booking.md</a>。</span>
+              </div>
+
+              <form id="meeting-book-form" class="meeting-book-form" novalidate>
+                <div class="meeting-book-row">
+                  <span class="field-label"><span class="en">Duration with PI</span><span class="zh">與主持人時長</span></span>
+                  <div class="meeting-duration-options" id="meeting-duration-options" role="radiogroup" aria-label="Meeting duration"></div>
+                </div>
+                <div class="meeting-book-row">
+                  <label class="field-label" for="meeting-date"><span class="en">Date (Asia/Taipei)</span><span class="zh">日期（台北時間）</span></label>
+                  <input id="meeting-date" name="meeting-date" type="date" required>
+                </div>
+                <div class="meeting-book-row">
+                  <label class="field-label" for="meeting-time"><span class="en">Start time (Asia/Taipei)</span><span class="zh">開始時間（台北時間）</span></label>
+                  <input id="meeting-time" name="meeting-time" type="time" value="14:00" required>
+                </div>
+                <div class="meeting-book-row">
+                  <label class="field-label" for="meeting-member-email"><span class="en">Your email (for Meet invite)</span><span class="zh">您的電子郵件（接收 Meet 邀請）</span></label>
+                  <input id="meeting-member-email" name="meeting-member-email" type="email" autocomplete="email" required placeholder="you@example.com">
+                </div>
+                <div class="meeting-book-row">
+                  <label class="field-label" for="meeting-topic"><span class="en">Topic (optional)</span><span class="zh">主題（選填）</span></label>
+                  <input id="meeting-topic" name="meeting-topic" type="text" maxlength="200" placeholder="Milestone check-in">
+                </div>
+                <p class="meeting-book-meta">
+                  <span class="en">Also invited: johnnylin99@gmail.com · Reminder: 15 minutes before (PI calendar email)</span>
+                  <span class="zh">同步邀請：johnnylin99@gmail.com · 提醒：開始前 15 分鐘（主持人事曆電子郵件）</span>
+                </p>
+                <div class="meeting-book-actions">
+                  <button type="submit" class="members-btn" id="meeting-book-submit" disabled>
+                    <span class="en">Request meeting</span><span class="zh">送出預約</span>
+                  </button>
+                </div>
+                <p class="meeting-book-status" id="meeting-book-status" role="status">
+                  <span class="en"></span><span class="zh"></span>
+                </p>
+              </form>
+            </div>
+
             <p class="gate-note">
               <span class="en">This members area is a lightweight browser gate for GitHub Pages. It is not strong server-side authentication; asset URLs remain reachable on a static host.</span>
               <span class="zh">此會員區為 GitHub Pages 的輕量瀏覽器門禁，並非伺服器端強認證；靜態託管上的檔案網址仍可能被直接存取。</span>
@@ -1457,6 +1584,8 @@
 
   <script src="members/js/calendar-config.js"></script>
   <script src="members/js/weekly-hours-calendar.js"></script>
+  <script src="members/js/meeting-booking-config.js"></script>
+  <script src="members/js/meeting-booking.js"></script>
   <script>
     /* Credential check stores only SHA-256(username + password). No plaintext password in source. */
     /* roles: admin sees all; others see shared + their role-tagged docs only. */
@@ -1619,6 +1748,7 @@
       document.getElementById('hero-lead-logged-in').hidden = false;
       applyRoleVisibility(username, roles);
       if (window.TriMEDWeeklyHours) window.TriMEDWeeklyHours.start(username);
+      if (window.TriMEDMeetingBooking) window.TriMEDMeetingBooking.start(username, roles);
     }
 
     function showLoggedOut() {
@@ -1628,6 +1758,7 @@
       document.getElementById('hero-lead-logged-out').hidden = false;
       document.getElementById('hero-lead-logged-in').hidden = true;
       if (window.TriMEDWeeklyHours) window.TriMEDWeeklyHours.stop();
+      if (window.TriMEDMeetingBooking) window.TriMEDMeetingBooking.stop();
     }
 
     function persistSession(username, roles) {

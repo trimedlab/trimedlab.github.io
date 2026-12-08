@@ -1,0 +1,113 @@
+/**
+ * TriMED Lab — PI 1:1 meeting booking (Google Apps Script template)
+ *
+ * What this does when deployed:
+ * - Creates a Calendar event on the PI's calendar (script owner)
+ * - Adds a Google Meet link (conferenceData)
+ * - Invites the member email + johnnylin99@gmail.com (sendUpdates: 'all' → email)
+ * - Sets a 15-minute email reminder on the PI calendar event
+ *
+ * THIS FILE IS AN EXAMPLE. It is not executed by GitHub Pages.
+ * Copy into https://script.google.com/ under the PI Google account, then deploy.
+ *
+ * Exact setup steps: members/docs/pi-meeting-booking.md
+ */
+
+var PI_EMAIL = 'johnnylin99@gmail.com';
+var TIMEZONE = 'Asia/Taipei';
+/** Optional: set the same value in members/js/meeting-booking-config.js → sharedToken */
+var SHARED_TOKEN = '';
+
+function doPost(e) {
+  try {
+    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    var body = JSON.parse(raw);
+    if (SHARED_TOKEN && body.token !== SHARED_TOKEN) {
+      return jsonOut_({ ok: false, error: 'Unauthorized' });
+    }
+    var memberEmail = String(body.memberEmail || '').trim();
+    var durationMin = Number(body.durationMin);
+    var startIso = String(body.startIso || '');
+    var topic = String(body.topic || 'TriMED 1:1');
+    var username = String(body.username || 'member');
+    var reminderMinutes = Number(body.reminderMinutes || 15);
+
+    if (!memberEmail || memberEmail.indexOf('@') === -1) {
+      return jsonOut_({ ok: false, error: 'memberEmail required' });
+    }
+    if ([30, 45, 60].indexOf(durationMin) === -1) {
+      return jsonOut_({ ok: false, error: 'durationMin must be 30, 45, or 60' });
+    }
+    var start = new Date(startIso);
+    if (isNaN(start.getTime())) {
+      return jsonOut_({ ok: false, error: 'Invalid startIso' });
+    }
+    var end = new Date(start.getTime() + durationMin * 60 * 1000);
+
+    var event = {
+      summary: 'TriMED 1:1 — ' + username + (topic ? ' — ' + topic : ''),
+      description:
+        'Booked from TriMED Members page.\n' +
+        'Member username: ' + username + '\n' +
+        'Member email: ' + memberEmail + '\n' +
+        'Duration: ' + durationMin + ' minutes\n' +
+        'Topic: ' + topic,
+      start: { dateTime: start.toISOString(), timeZone: TIMEZONE },
+      end: { dateTime: end.toISOString(), timeZone: TIMEZONE },
+      attendees: [
+        { email: memberEmail },
+        { email: PI_EMAIL }
+      ],
+      reminders: {
+        useDefault: false,
+        overrides: [
+          { method: 'email', minutes: reminderMinutes },
+          { method: 'popup', minutes: reminderMinutes }
+        ]
+      },
+      conferenceData: {
+        createRequest: {
+          requestId: 'trimed-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+          conferenceSolutionKey: { type: 'hangoutsMeet' }
+        }
+      }
+    };
+
+    var created = Calendar.Events.insert(event, 'primary', {
+      conferenceDataVersion: 1,
+      sendUpdates: 'all'
+    });
+
+    var meetLink =
+      (created.hangoutLink) ||
+      (created.conferenceData &&
+        created.conferenceData.entryPoints &&
+        created.conferenceData.entryPoints[0] &&
+        created.conferenceData.entryPoints[0].uri) ||
+      '';
+
+    return jsonOut_({
+      ok: true,
+      eventId: created.id,
+      meetLink: meetLink,
+      htmlLink: created.htmlLink || ''
+    });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}
+
+function doGet() {
+  return jsonOut_({
+    ok: true,
+    service: 'TriMED PI meeting booking',
+    meetLive: true,
+    piEmail: PI_EMAIL
+  });
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}

@@ -1,0 +1,90 @@
+# TriMED — PI one-on-one meeting booking (Google Meet)
+
+Signed-in members can request a **30 / 45 / 60 minute** 1:1 with the PI from the Members page (`#meeting-booking`).
+
+## Status on the public site
+
+| Piece | Status |
+|---|---|
+| Members booking UI (duration, Taipei date/time, member email, topic) | Shipped in `members.html` |
+| Automatic Google Meet + Calendar invite + email | **Not live** until the PI deploys a Google backend and pastes its URL |
+| OAuth client ID / client secret in this repo | **Not invented / not present** (by design) |
+
+GitHub Pages is static. Creating Meet links, emailing invites, and attaching calendar reminders requires Google APIs running as the PI (or a backend the PI controls). Cursor app secrets for this workspace are currently empty.
+
+## What the UI does today
+
+1. After login, open **Book 1:1 with PI**.
+2. Choose **30 / 45 / 60** minutes, date + start time (**Asia/Taipei**), your email, optional topic.
+3. If `members/js/meeting-booking-config.js` → `bookingEndpoint` is **empty**, submit stays disabled and the page shows that Meet is **not configured**.
+4. When `bookingEndpoint` is set to a deployed Apps Script Web App URL, the browser POSTs JSON and shows the returned Meet link (if any).
+
+PI email for invites / reminders: **johnnylin99@gmail.com**  
+Reminder target: **15-minute email reminder** on the PI calendar event.
+
+## Exact Google setup (recommended: Apps Script)
+
+Do this on the PI Google account that owns the calendar (`johnnylin99@gmail.com`).
+
+1. Open [Google Apps Script](https://script.google.com/) → **New project**.
+2. Project name example: `TriMED PI meeting booking`.
+3. Replace `Code.gs` with the contents of [`../scripts/pi-meeting-booking.gs.example`](../scripts/pi-meeting-booking.gs.example).
+4. **Services** (left sidebar) → **Add a service** → **Google Calendar API** → Add.  
+   (Advanced Calendar service is required for `conferenceData` / Meet.)
+5. Optional: set `SHARED_TOKEN` in the script to a random string; put the **same** value in `meeting-booking-config.js` → `sharedToken` only if you accept that the static site exposes it (lab-trusted gate only).
+6. **Deploy** → **New deployment** → Type **Web app**:
+   - Execute as: **Me** (PI)
+   - Who has access: **Anyone** (GitHub Pages cannot use Google user OAuth for members; the Members login is the lab gate)
+7. Authorize the script when prompted (Calendar create / Meet).
+8. Copy the Web App URL (`…/exec`).
+9. Set that URL in [`../js/meeting-booking-config.js`](../js/meeting-booking-config.js) → `bookingEndpoint`, commit, and push.
+10. Smoke-test: signed-in member books a short slot; confirm:
+    - Event on PI Google Calendar with Meet link  
+    - Email to member + `johnnylin99@gmail.com`  
+    - 15-minute email reminder for the PI  
+
+Until step 9 is done, **do not** tell members that Meet booking is live.
+
+### CORS note
+
+Apps Script Web Apps accept `text/plain` POST bodies from browsers more reliably than `application/json` (avoids preflight). The Members client already POSTs `text/plain;charset=utf-8` with a JSON body.
+
+## Alternative (not configured here): Google Cloud OAuth / Calendar API
+
+If you prefer Cloud Functions / Cloud Run instead of Apps Script:
+
+1. Create a Google Cloud project.
+2. Enable **Google Calendar API**.
+3. Configure **OAuth consent** and an **OAuth 2.0 Client ID** (Web application) **owned by the lab** — do not invent placeholders in this repo.
+4. Store client secret / refresh token only in a private backend or Cursor app secrets — never in `trimedlab.github.io`.
+5. Backend must: create event with `conferenceDataVersion=1` + `hangoutsMeet`, attendees `[memberEmail, johnnylin99@gmail.com]`, `reminders.overrides` email **15** minutes, `sendUpdates=all`.
+6. Point `bookingEndpoint` at that HTTPS API.
+
+No OAuth client was added to this repository.
+
+## Files
+
+| Path | Role |
+|---|---|
+| `members.html` `#meeting-booking` | Signed-in UI |
+| `members/js/meeting-booking-config.js` | Endpoint + PI email + durations (empty endpoint = not live) |
+| `members/js/meeting-booking.js` | Client validation + POST |
+| `members/scripts/pi-meeting-booking.gs.example` | Copy-paste Apps Script |
+| This doc | Setup checklist |
+
+## Payload (POST JSON)
+
+```json
+{
+  "username": "EdelineY",
+  "roles": ["undergrad"],
+  "memberEmail": "student@example.com",
+  "piEmail": "johnnylin99@gmail.com",
+  "durationMin": 30,
+  "startIso": "2026-12-10T14:00:00+08:00",
+  "timezone": "Asia/Taipei",
+  "topic": "Milestone check-in",
+  "reminderMinutes": 15,
+  "token": ""
+}
+```

@@ -31,6 +31,11 @@ Tracks covered: undergraduate, master’s, PhD, postdoctoral fellow, Clinical Re
 | [templates/clinical-research-coordinator-agreement.md](./templates/clinical-research-coordinator-agreement.md) | Blank Clinical Research Coordinator agreement |
 | [templates/graduate-collaborator-agreement.md](./templates/graduate-collaborator-agreement.md) | Blank graduate/collaborator agreement |
 
+## PI 1:1 meeting booking
+
+Signed-in UI: [`../members.html`](../members.html)#meeting-booking (30 / 45 / 60 min).  
+Google Meet + Calendar email is **not live** until the PI sets `bookingEndpoint` — see [docs/pi-meeting-booking.md](./docs/pi-meeting-booking.md) and [scripts/pi-meeting-booking.gs.example](./scripts/pi-meeting-booking.gs.example). No OAuth client is stored in this repo.
+
 ## Downloads
 
 Printable exports live in [`downloads/`](./downloads/):

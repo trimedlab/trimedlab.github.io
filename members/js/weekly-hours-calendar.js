@@ -157,9 +157,7 @@
       /* Firebase mark already saved + painted. Never dump Apps Script permission URLs
          or raw bridge errors into the members UI. */
       console.warn('TriMED PI Calendar hour sync failed', err);
-      setStatus('warn',
-        'Hour saved on the shared calendar. Meet email will work after the PI authorizes Calendar access in Apps Script.',
-        '時段已儲存於共用行事曆。主持人於 Apps Script 授權 Calendar 後，Meet 寄信才會生效。');
+      setStatus('warn', MEET_AUTH_EN, MEET_AUTH_ZH);
       return { entry: entry, warning: true };
     }
   }
@@ -232,9 +230,25 @@
     if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
   }
 
+  var MEET_AUTH_EN =
+    'Hour saved on the shared calendar. Meet email will work after the PI authorizes Calendar access in Apps Script.';
+  var MEET_AUTH_ZH =
+    '時段已儲存於共用行事曆。主持人於 Apps Script 授權 Calendar 後，Meet 寄信才會生效。';
+
+  /** Never show Apps Script OAuth / permission URL dumps in the members hours status. */
+  function looksLikeAppsScriptPermissionDump(text) {
+    var s = String(text || '');
+    return /googleapis\.com\/auth\/calendar|www\.google\.com\/calendar\/feeds|Required permissions|Meet\/host sync deferred|Calendar is not defined/i.test(s);
+  }
+
   function setStatus(kind, en, zh) {
     var el = document.getElementById('hours-status');
     if (!el) return;
+    if (looksLikeAppsScriptPermissionDump(en) || looksLikeAppsScriptPermissionDump(zh)) {
+      kind = (kind === 'error') ? 'warn' : (kind || 'warn');
+      en = MEET_AUTH_EN;
+      zh = MEET_AUTH_ZH;
+    }
     el.dataset.kind = kind || '';
     el.querySelector('.en').textContent = en || '';
     el.querySelector('.zh').textContent = zh || '';

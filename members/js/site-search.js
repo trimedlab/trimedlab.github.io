@@ -62,7 +62,7 @@
   }
 
   function buttonHtml() {
-    return '<button type="button" class="site-search-btn" id="search-toggle" title="Search (⌘K)" aria-label="Search site content">' +
+    return '<button type="button" class="site-search-btn" id="search-toggle" title="Search (⌘ K)" aria-label="Search site content, ⌘ K">' +
       '<kbd>⌘ K</kbd>' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>' +
       '</button>';

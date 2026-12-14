@@ -2,7 +2,7 @@
   if (window.TriMEDSiteSearch) return;
   window.TriMEDSiteSearch = true;
 
-  var INDEX_URL = 'search-index.json';
+  var INDEX_URL = 'search-index.json?v=public';
   var indexPromise = null;
   var activeIndex = -1;
   var currentHits = [];
@@ -160,6 +160,8 @@
       var hits = [];
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
+        var url = String(row.url || '');
+        if (url.indexOf('members.html') === 0 || url.indexOf('members/') === 0) continue;
         var title = (row.title || '').toLowerCase();
         var hay = (title + ' ' + (row.text || '')).toLowerCase();
         var ok = parts.every(function (p) { return hay.indexOf(p) !== -1; });

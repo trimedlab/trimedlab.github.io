@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build search-index.json from current TriMED site pages and member documents."""
+"""Build search-index.json from public TriMED pages only."""
 
 import json
 import re
@@ -12,7 +12,7 @@ HEADINGS = {"h1", "h2", "h3", "h4"}
 PAGES = [
     ("index.html", "Home", "index.html"),
     ("team.html", "Team", "team.html"),
-    ("members.html", "Members", "members.html"),
+    ("index-oct2026.html", "Home archive", "index-oct2026.html"),
 ]
 
 
@@ -196,39 +196,10 @@ def index_html(path, page_name, page_file):
     return parser.chunks
 
 
-def md_title(text, fallback):
-    for line in text.splitlines():
-        if line.startswith("#"):
-            return clean(line.lstrip("# "))
-    return fallback
-
-
-def index_markdown():
-    rows = []
-    for path in sorted((ROOT / "members").rglob("*.md")):
-        rel = path.relative_to(ROOT).as_posix()
-        raw = path.read_text(encoding="utf-8")
-        title = md_title(raw, path.name)
-        parts = re.split(r"\n(?=#{1,3} )", raw)
-        for part in parts:
-            text = clean(re.sub(r"[#*_`>\[\]()]", " ", part))
-            if len(text) < 8:
-                continue
-            heading = md_title(part, title)
-            rows.append({
-                "title": heading[:140],
-                "page": rel,
-                "url": rel,
-                "text": text[:1800],
-            })
-    return rows
-
-
 def main():
     rows = []
     for filename, page_name, page_file in PAGES:
         rows.extend(index_html(ROOT / filename, page_name, page_file))
-    rows.extend(index_markdown())
     out = ROOT / "search-index.json"
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {len(rows)} chunks to {out}")

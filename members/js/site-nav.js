@@ -1,4 +1,4 @@
-/* groups3: People flattened — Alumni/Courses/Members are top-level */
+/* groups4: Team▾ = Team, Alumni, Members; Courses stays top-level */
 (function () {
   if (window.TriMEDSiteNav) return;
   window.TriMEDSiteNav = true;

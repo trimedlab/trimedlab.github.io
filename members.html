@@ -896,7 +896,14 @@
     <ul class="nav-links">
       <li><a href="index.html#home"><span class="en">Home</span><span class="zh">首頁</span></a></li>
       <li><a href="index.html#about"><span class="en">About</span><span class="zh">關於</span></a></li>
-      <li><a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle active-link" aria-expanded="false"><span class="en">Team</span><span class="zh">團隊</span><span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+          <li><a href="team.html#alumni"><span class="en">Alumni</span><span class="zh">校友</span></a></li>
+          <li><a href="members.html" class="active-link"><span class="en">Members</span><span class="zh">會員</span></a></li>
+        </ul>
+      </li>
       <li class="nav-dropdown">
         <button type="button" class="nav-dropdown-toggle" aria-expanded="false"><span class="en">Research</span><span class="zh">研究</span><span class="nav-caret" aria-hidden="true"></span></button>
         <ul class="nav-dropdown-menu">
@@ -905,9 +912,7 @@
           <li><a href="funding.html"><span class="en">Funding</span><span class="zh">經費</span></a></li>
         </ul>
       </li>
-      <li><a href="team.html#alumni"><span class="en">Alumni</span><span class="zh">校友</span></a></li>
       <li><a href="team.html#teaching"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
-      <li><a href="members.html" class="active-link"><span class="en">Members</span><span class="zh">會員</span></a></li>
       <li class="nav-dropdown">
         <button type="button" class="nav-dropdown-toggle" aria-expanded="false"><span class="en">Connect</span><span class="zh">聯繫</span><span class="nav-caret" aria-hidden="true"></span></button>
         <ul class="nav-dropdown-menu">
@@ -2078,7 +2083,7 @@
       }
     })();
   </script>
-  <script src="members/js/site-nav.js?v=groups3"></script>
+  <script src="members/js/site-nav.js?v=groups4"></script>
   <script src="members/js/site-search.js?v=groups2"></script>
 </body>
 </html>

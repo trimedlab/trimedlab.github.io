@@ -12,6 +12,7 @@ HEADINGS = {"h1", "h2", "h3", "h4"}
 PAGES = [
     ("index.html", "Home", "index.html"),
     ("team.html", "Team", "team.html"),
+    ("funding.html", "Funding", "funding.html"),
     ("index-oct2026.html", "Home archive", "index-oct2026.html"),
 ]
 

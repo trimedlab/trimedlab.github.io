@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Funding | TriMED Lab | National Defense Medical University</title>
+  <meta name="description" content="Research funding for TriMED Lab — Theranostic Research and Intelligent Medicine, National Defense Medical University.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0a0a0a;
+      --accent: #3b82f6;
+      --text: #1a1a1a;
+      --text-light: #6b7280;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --line: #e2e8f0;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a, button, .lang-toggle button, .hamburger, .nav-links a, .mobile-overlay-nav a {
+      min-height: 44px; min-width: 44px;
+    }
+    .lang-zh .en { display: none; }
+    .lang-zh .zh { display: inline; }
+    .lang-zh .en-block { display: none; }
+    .lang-zh .zh-block { display: block; }
+    .en { display: inline; }
+    .zh { display: none; }
+    .en-block { display: block; }
+    .zh-block { display: none; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000;
+      padding: 1rem 3rem; display: flex; justify-content: space-between;
+      align-items: center; background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px); box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+    .nav-logo { display: inline-flex; align-items: center; line-height: 0; text-decoration: none; }
+    .nav-logo img {
+      height: 46px; width: 42px; object-fit: contain; display: block;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light); font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.05em; position: relative;
+      display: inline-flex; align-items: center;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: currentColor; transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active-link { color: var(--accent); }
+    .nav-links a.active-link::after { width: 100%; background: var(--accent); }
+    .lang-toggle {
+      display: flex; background: rgba(0,0,0,0.06); border-radius: 6px; overflow: hidden;
+    }
+    .lang-toggle button {
+      background: transparent; color: var(--text-light); border: none;
+      padding: 0.4rem 0.75rem; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+      font-family: inherit;
+    }
+    .lang-toggle button.active { background: var(--accent); color: white; }
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; align-items: center;
+      width: 44px; height: 44px; background: none; border: none; cursor: pointer;
+      position: relative;
+    }
+    .hamburger-line {
+      display: block; width: 24px; height: 2px; background: var(--primary); border-radius: 2px;
+      position: absolute;
+    }
+    .hamburger-line:nth-child(1) { transform: translateY(-7px); }
+    .hamburger-line:nth-child(2) { transform: translateY(0); }
+    .hamburger-line:nth-child(3) { transform: translateY(7px); }
+    .hamburger.active .hamburger-line:nth-child(1) { transform: rotate(45deg); }
+    .hamburger.active .hamburger-line:nth-child(2) { opacity: 0; }
+    .hamburger.active .hamburger-line:nth-child(3) { transform: rotate(-45deg); }
+
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.97);
+      z-index: 1001; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .mobile-overlay.active { display: flex; }
+    .mobile-overlay-nav { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 1.5rem; }
+    .mobile-overlay-nav a {
+      text-decoration: none; color: white; font-size: 1.5rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mobile-overlay .lang-toggle { margin-top: 2.5rem; background: rgba(255,255,255,0.1); }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      padding: 9rem 3rem 4.5rem; color: white;
+    }
+    .page-hero .wrap { max-width: 960px; margin: 0 auto; }
+    .page-hero .label {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); font-weight: 600; margin-bottom: 1rem;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+    }
+    .page-hero p {
+      max-width: 42rem; color: rgba(255,255,255,0.75); font-size: 1.05rem;
+    }
+
+    .funding-section { background: var(--bg-alt); padding: 4rem 3rem 5rem; }
+    .funding-wrap { max-width: 960px; margin: 0 auto; }
+    .funding-note {
+      color: var(--text-light); font-size: 0.95rem; margin-bottom: 2.5rem;
+      max-width: 46rem;
+    }
+
+    .fund-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .fund-item {
+      background: white; border: 1px solid var(--line); border-radius: 12px;
+      padding: 1.35rem 1.5rem 1.45rem; display: grid;
+      grid-template-columns: 7.5rem 1fr; gap: 1rem 1.25rem;
+    }
+    .fund-years {
+      font-size: 0.92rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .fund-role {
+      display: inline-block; margin-bottom: 0.45rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #1d4ed8;
+      background: #eff6ff; border-radius: 999px; padding: 0.25rem 0.65rem;
+    }
+    .fund-title {
+      font-size: 1.05rem; font-weight: 650; line-height: 1.4; margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+    .fund-meta {
+      font-size: 0.92rem; color: var(--text-light); line-height: 1.45;
+    }
+    .fund-amount {
+      margin-top: 0.55rem; font-size: 0.95rem; font-weight: 700; color: #0f172a;
+    }
+
+    .totals {
+      margin-top: 3rem; padding: 1.5rem 1.6rem; background: white;
+      border: 1px solid var(--line); border-radius: 12px;
+    }
+    .totals h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 0.75rem;
+    }
+    .totals ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .totals li { color: var(--text); font-size: 0.98rem; }
+    .totals .gap {
+      margin-top: 0.85rem; font-size: 0.88rem; color: var(--text-light);
+    }
+
+    footer {
+      background: var(--primary); color: white; padding: 4rem 3rem;
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); text-align: center;
+    }
+    footer p { font-size: 0.9rem; opacity: 0.5; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 1.1rem; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; }
+      nav { padding: 0.65rem 1rem; }
+      .page-hero, .funding-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .fund-item { grid-template-columns: 1fr; gap: 0.35rem; }
+      .fund-years { margin-bottom: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo"><img src="images/trimed-mark.png?v=mark" alt="TriMED Lab — 診療合一與智慧醫療實驗室" width="578" height="640"></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home"><span class="en">Home</span><span class="zh">首頁</span></a></li>
+      <li><a href="index.html#about"><span class="en">About</span><span class="zh">關於</span></a></li>
+      <li><a href="index.html#research"><span class="en">Research</span><span class="zh">研究</span></a></li>
+      <li><a href="index.html#publications"><span class="en">Publications</span><span class="zh">論文</span></a></li>
+      <li><a href="funding.html" class="active-link"><span class="en">Funding</span><span class="zh">經費</span></a></li>
+      <li><a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+      <li><a href="team.html#teaching"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
+      <li><a href="members.html"><span class="en">Members</span><span class="zh">會員</span></a></li>
+      <li><a href="index.html#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="index.html#donate"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-zh" onclick="setLang('zh')">中</button>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <div class="mobile-overlay" id="mobile-overlay">
+    <ul class="mobile-overlay-nav">
+      <li><a href="index.html#home" class="mobile-nav-link"><span class="en">Home</span><span class="zh">首頁</span></a></li>
+      <li><a href="index.html#about" class="mobile-nav-link"><span class="en">About</span><span class="zh">關於</span></a></li>
+      <li><a href="index.html#research" class="mobile-nav-link"><span class="en">Research</span><span class="zh">研究</span></a></li>
+      <li><a href="index.html#publications" class="mobile-nav-link"><span class="en">Publications</span><span class="zh">論文</span></a></li>
+      <li><a href="funding.html" class="mobile-nav-link"><span class="en">Funding</span><span class="zh">經費</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link"><span class="en">Team</span><span class="zh">團隊</span></a></li>
+      <li><a href="team.html#teaching" class="mobile-nav-link"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a></li>
+      <li><a href="members.html" class="mobile-nav-link"><span class="en">Members</span><span class="zh">會員</span></a></li>
+      <li><a href="index.html#contact" class="mobile-nav-link"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
+      <li><a href="index.html#donate" class="mobile-nav-link"><span class="en">Donate</span><span class="zh">捐款</span></a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button id="btn-en-mobile" onclick="setLang('en')">EN</button>
+      <button id="btn-zh-mobile" onclick="setLang('zh')">中</button>
+    </div>
+  </div>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="label"><span class="en">TriMED Lab</span><span class="zh">診療合一與智慧醫療實驗室</span></div>
+      <h1><span class="en">Funding</span><span class="zh">研究經費</span></h1>
+      <p>
+        <span class="en">Selected research grants and awards stated on the TriMED site. Each entry lists role, title, sponsor, and years when the source provides them.</span>
+        <span class="zh">以下為 TriMED 網站已公開之研究計畫與獎助。來源有載明時，列出角色、題目、資助單位與期間。</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="funding-section">
+    <div class="funding-wrap">
+      <p class="funding-note en-block">Amounts are shown only when the site states them. Overlapping announcements (news vs. selected grants) are merged into one entry.</p>
+      <p class="funding-note zh-block">金額僅在網站已載明時列出。新聞與「精選計畫」重疊者合併為一筆。</p>
+
+      <ul class="fund-list">
+        <li class="fund-item">
+          <div class="fund-years">2027–2029</div>
+          <div>
+            <span class="fund-role">Co-PI</span>
+            <div class="fund-title"><span class="en">AI Musculoskeletal Ultrasound Sub-project</span><span class="zh">AI 肌肉骨骼超音波子計畫</span></div>
+            <div class="fund-meta"><span class="en">Healthy Taiwan Deep Cultivation Plan, Ministry of Health and Welfare</span><span class="zh">衛生福利部健康台灣深耕計畫</span></div>
+            <div class="fund-amount">NT$3,000,000</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years"><span class="en">Oct 17–Nov 4, 2027</span><span class="zh">2027年10月17日–11月4日</span></div>
+          <div>
+            <span class="fund-role">PI</span>
+            <div class="fund-title"><span class="en">Super Intelligence Rehabilitation Medicine: Dallas Clinical Translation, Combat-Injury Rehabilitation, and the Taiwan–U.S. Youth Academic Forum</span><span class="zh">超智能復健醫學：達拉斯臨床轉譯、戰傷復健與臺美青年學術論壇</span></div>
+            <div class="fund-meta"><span class="en">Youth Overseas Dream Fund, Youth Development Administration, Ministry of Education</span><span class="zh">教育部青年發展署青年海外圓夢計畫</span></div>
+            <div class="fund-amount">NT$8,304,900</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2027</div>
+          <div>
+            <span class="fund-role">Co-PI</span>
+            <div class="fund-title"><span class="en">A multimodal predictive model for sarcopenia in older adults, combining ultrasound elastography, biomarkers, and electronic medical records</span><span class="zh">結合超音波彈性成像、生物標記與電子病歷之高齡肌少症多模態預測模式</span></div>
+            <div class="fund-meta"><span class="en">Tri-Service General Hospital Medical Research and Development Program</span><span class="zh">三軍總醫院醫學研究發展計畫</span></div>
+            <div class="fund-amount">NT$455,000</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2025–2027</div>
+          <div>
+            <span class="fund-role">PI</span>
+            <div class="fund-title"><span class="en">Novel Shoulder Muscle Quality Measures to Guide Just-in-time Perioperative Strategies of Reverse Shoulder Arthroplasty</span><span class="zh">肩部肌肉品質用於反向肩關節置換術術中策略</span></div>
+            <div class="fund-meta"><span class="en">Trauma Research &amp; Combat Casualty Care Collaborative</span><span class="zh">創傷研究與戰傷護理協作計畫</span></div>
+            <div class="fund-amount">$100K</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2025–2027</div>
+          <div>
+            <span class="fund-role">Co-PI</span>
+            <div class="fund-title"><span class="en">Impact of Sarcopenia on Adjacent Segment Disease after Lumbar Spine Fusion Surgery</span><span class="zh">肌少症對腰椎融合術後鄰近節段病變之影響</span></div>
+            <div class="fund-meta"><span class="en">University of Texas System and University Academic Alliance in Taiwan</span><span class="zh">德州大學系統與台灣大學學術聯盟</span></div>
+            <div class="fund-amount">$100K</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2024–2027</div>
+          <div>
+            <span class="fund-role">PI</span>
+            <div class="fund-title"><span class="en">SWE Radiomics for SCI-Induced Heterotopic Ossification</span><span class="zh">剪力波彈性成像影像組學偵測脊髓損傷異位骨化</span></div>
+            <div class="fund-meta">PVA</div>
+            <div class="fund-amount">$200K</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2016–2018</div>
+          <div>
+            <span class="fund-role">PI</span>
+            <div class="fund-title"><span class="en">tDCS for Cerebral Palsy</span><span class="zh">經顱直流電刺激治療腦性麻痺</span></div>
+            <div class="fund-meta"><span class="en">NIH TL1 Award</span><span class="zh">NIH TL1 獎助</span></div>
+            <div class="fund-amount">$100K</div>
+          </div>
+        </li>
+
+        <li class="fund-item">
+          <div class="fund-years">2014–2016</div>
+          <div>
+            <span class="fund-role">PI</span>
+            <div class="fund-title"><span class="en">Freehand Ultrasound for Scapular Kinematics</span><span class="zh">徒手超音波評估肩胛骨運動學</span></div>
+            <div class="fund-meta">Craig H. Neilsen Foundation</div>
+            <div class="fund-amount">$150K</div>
+          </div>
+        </li>
+      </ul>
+
+      <section class="totals" aria-labelledby="totals-heading">
+        <h2 id="totals-heading"><span class="en">Laboratory totals stated on the site</span><span class="zh">網站載明之實驗室合計</span></h2>
+        <ul>
+          <li><span class="en">More than USD $300,000 — Research Funding</span><span class="zh">超過美元 30 萬元 — 研究經費</span></li>
+          <li><span class="en">USD $300,000 — Postdoctoral Training Awards, as PI</span><span class="zh">美元 30 萬元 — 博士後培訓獎助（計畫主持人）</span></li>
+          <li><span class="en">TWD $8.76M — Awards</span><span class="zh">新臺幣 876 萬元 — 獎助</span></li>
+        </ul>
+        <p class="gap en-block">These totals are site-stated aggregates. Individual titles and years for the postdoctoral training awards and the TWD awards line are not broken out on the public pages.</p>
+        <p class="gap zh-block">以上為網站合計數字。博士後培訓獎助與新臺幣獎助合計未在公開頁面逐筆拆列題目與年度。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html#about"><span class="en">About</span><span class="zh">關於</span></a>
+      <a href="index.html#research"><span class="en">Research</span><span class="zh">研究</span></a>
+      <a href="index.html#publications"><span class="en">Publications</span><span class="zh">論文</span></a>
+      <a href="funding.html"><span class="en">Funding</span><span class="zh">經費</span></a>
+      <a href="team.html"><span class="en">Team</span><span class="zh">團隊</span></a>
+      <a href="team.html#teaching"><span class="en">Courses &amp; Instruction</span><span class="zh">課程與教學</span></a>
+      <a href="members.html"><span class="en">Members</span><span class="zh">會員</span></a>
+      <a href="index.html#donate"><span class="en">Donate</span><span class="zh">捐款</span></a>
+      <a href="index.html#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+    </div>
+    <p><span class="en">&copy; 2026 TriMED Lab, National Defense Medical University. All rights reserved.</span><span class="zh">&copy; 2026 診療合一與智慧醫療實驗室，國防醫學大學。版權所有。</span></p>
+  </footer>
+
+  <script src="members/js/site-search.js?v=public"></script>
+  <script>
+    function setLang(lang) {
+      if (lang === 'zh') {
+        document.body.classList.add('lang-zh');
+        document.getElementById('btn-zh').classList.add('active');
+        document.getElementById('btn-en').classList.remove('active');
+        var mobileZh = document.getElementById('btn-zh-mobile');
+        var mobileEn = document.getElementById('btn-en-mobile');
+        if (mobileZh) mobileZh.classList.add('active');
+        if (mobileEn) mobileEn.classList.remove('active');
+      } else {
+        document.body.classList.remove('lang-zh');
+        document.getElementById('btn-en').classList.add('active');
+        document.getElementById('btn-zh').classList.remove('active');
+        var mobileZh = document.getElementById('btn-zh-mobile');
+        var mobileEn = document.getElementById('btn-en-mobile');
+        if (mobileEn) mobileEn.classList.add('active');
+        if (mobileZh) mobileZh.classList.remove('active');
+      }
+    }
+    var hamburgerBtn = document.getElementById('hamburger-btn');
+    var mobileOverlay = document.getElementById('mobile-overlay');
+    var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    function closeMobileMenu() {
+      hamburgerBtn.classList.remove('active');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function toggleMobileMenu() {
+      hamburgerBtn.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : '';
+    }
+    hamburgerBtn.addEventListener('click', toggleMobileMenu);
+    mobileNavLinks.forEach(function(link) {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  </script>
+</body>
+</html>

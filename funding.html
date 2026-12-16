@@ -118,46 +118,62 @@
       max-width: 42rem; color: rgba(255,255,255,0.75); font-size: 1.05rem;
     }
 
-    .funding-section { background: var(--bg-alt); padding: 4rem 3rem 5rem; }
-    .funding-wrap { max-width: 960px; margin: 0 auto; }
-    .funding-note {
-      color: var(--text-light); font-size: 0.95rem; margin-bottom: 2.5rem;
-      max-width: 46rem;
+    .funding-section { background: var(--bg); padding: 4rem 3rem 5rem; }
+    .funding-wrap { max-width: 760px; margin: 0 auto; }
+    .gratitude {
+      font-size: 1.08rem; color: var(--text); line-height: 1.7;
+      margin-bottom: 3rem; max-width: 42rem;
     }
 
-    .fund-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
-    .fund-item {
-      background: white; border: 1px solid var(--line); border-radius: 12px;
-      padding: 1.35rem 1.5rem 1.45rem; display: grid;
-      grid-template-columns: 7.5rem 1fr; gap: 1rem 1.25rem;
+    .funder {
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--line);
     }
-    .fund-years {
-      font-size: 0.92rem; font-weight: 700; color: var(--accent);
-      letter-spacing: 0.02em;
+    .funder:last-of-type { border-bottom: 1px solid var(--line); }
+    .funder-head {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 0.85rem;
     }
-    .fund-role {
-      display: inline-block; margin-bottom: 0.45rem;
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
+    .funder-logo {
+      height: 48px; width: auto; max-width: 140px; object-fit: contain;
+    }
+    .funder-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 700; line-height: 1.25; color: var(--primary);
+      text-decoration: none;
+    }
+    .funder-name:hover { color: var(--accent); }
+    .funder-sep { color: var(--text-light); font-size: 1.2rem; font-weight: 400; }
+    .funder-about {
+      color: var(--text); font-size: 0.98rem; line-height: 1.7;
+      margin-bottom: 1.15rem;
+    }
+    .funder-about + .funder-about { margin-top: -0.55rem; }
+    .award {
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1rem 1.15rem 1.1rem; margin-top: 0.35rem;
+    }
+    .award-role {
+      display: inline-block; margin-bottom: 0.4rem;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em;
       text-transform: uppercase; color: #1d4ed8;
-      background: #eff6ff; border-radius: 999px; padding: 0.25rem 0.65rem;
+      background: #eff6ff; border-radius: 999px; padding: 0.22rem 0.6rem;
     }
-    .fund-title {
-      font-size: 1.05rem; font-weight: 650; line-height: 1.4; margin-bottom: 0.45rem;
-      color: var(--text);
+    .award-title {
+      font-size: 1rem; font-weight: 650; line-height: 1.4; margin-bottom: 0.35rem;
     }
-    .fund-meta {
-      font-size: 0.92rem; color: var(--text-light); line-height: 1.45;
+    .award-meta {
+      font-size: 0.9rem; color: var(--text-light); line-height: 1.45;
     }
-    .fund-amount {
-      margin-top: 0.55rem; font-size: 0.95rem; font-weight: 700; color: #0f172a;
-    }
+    .award-meta strong { color: var(--text); font-weight: 650; }
 
     .totals {
-      margin-top: 3rem; padding: 1.5rem 1.6rem; background: white;
+      margin-top: 3rem; padding: 1.5rem 1.6rem; background: var(--bg-alt);
       border: 1px solid var(--line); border-radius: 12px;
     }
     .totals h2 {
-      font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 0.75rem;
+      font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 0.75rem;
     }
     .totals ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
     .totals li { color: var(--text); font-size: 0.98rem; }
@@ -182,8 +198,6 @@
       .nav-links { display: none; }
       nav { padding: 0.65rem 1rem; }
       .page-hero, .funding-section { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .fund-item { grid-template-columns: 1fr; gap: 0.35rem; }
-      .fund-years { margin-bottom: 0.35rem; }
     }
   </style>
 </head>
@@ -236,99 +250,129 @@
     <div class="wrap">
       <div class="label"><span class="en">TriMED Lab</span><span class="zh">診療合一與智慧醫療實驗室</span></div>
       <h1><span class="en">Funding</span><span class="zh">研究經費</span></h1>
-      <p>
-        <span class="en">Selected research grants and awards stated on the TriMED site. Each entry lists role, title, sponsor, and years when the source provides them.</span>
-        <span class="zh">以下為 TriMED 網站已公開之研究計畫與獎助。來源有載明時，列出角色、題目、資助單位與期間。</span>
-      </p>
     </div>
   </header>
 
   <main class="funding-section">
     <div class="funding-wrap">
-      <p class="funding-note en-block">Amounts are shown only when the site states them. Overlapping announcements (news vs. selected grants) are merged into one entry.</p>
-      <p class="funding-note zh-block">金額僅在網站已載明時列出。新聞與「精選計畫」重疊者合併為一筆。</p>
+      <p class="gratitude en-block">We are grateful to the sponsors and partners who support TriMED Lab and its members. The organizations below have helped advance quantitative ultrasound imaging, rehabilitation science, and clinical translation.</p>
+      <p class="gratitude zh-block">感謝支持診療合一與智慧醫療實驗室及其成員的資助單位與合作夥伴。下列機構協助推動定量超音波影像、復健科學與臨床轉譯研究。</p>
 
-      <ul class="fund-list">
-        <li class="fund-item">
-          <div class="fund-years">2027–2029</div>
-          <div>
-            <span class="fund-role">Co-PI</span>
-            <div class="fund-title"><span class="en">AI Musculoskeletal Ultrasound Sub-project</span><span class="zh">AI 肌肉骨骼超音波子計畫</span></div>
-            <div class="fund-meta"><span class="en">Healthy Taiwan Deep Cultivation Plan, Ministry of Health and Welfare</span><span class="zh">衛生福利部健康台灣深耕計畫</span></div>
-            <div class="fund-amount">NT$3,000,000</div>
-          </div>
-        </li>
+      <!-- Craig H. Neilsen Foundation -->
+      <article class="funder" id="neilsen">
+        <div class="funder-head">
+          <a class="funder-name" href="https://chnfoundation.org/our-story/" target="_blank" rel="noopener noreferrer">Craig H. Neilsen Foundation</a>
+        </div>
+        <p class="funder-about en-block">Inspired by its founder, Craig H. Neilsen, the Foundation is committed to changing the world for those living with spinal cord injuries. Its funding is dedicated to supporting both programs and scientific research to improve the quality of life for those living with spinal cord injury. Its vision is that individuals with spinal cord injuries, and those who care for them, live full and productive lives as active participants in their communities.</p>
+        <p class="funder-about zh-block">Craig H. Neilsen Foundation 秉持創辦人 Craig H. Neilsen 的願景，致力改善脊髓損傷者的生活。基金會經費同時支持服務計畫與科學研究，目標是提升脊髓損傷者的生活品質，並期待損傷者及其照護者能作為社區的積極參與者，過充實而有生產力的生活。</p>
+        <div class="award">
+          <span class="award-role">PI</span>
+          <div class="award-title"><span class="en">Freehand Ultrasound for Scapular Kinematics</span><span class="zh">徒手超音波評估肩胛骨運動學</span></div>
+          <div class="award-meta"><strong>2014–2016</strong> · $150K</div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years"><span class="en">Oct 17–Nov 4, 2027</span><span class="zh">2027年10月17日–11月4日</span></div>
-          <div>
-            <span class="fund-role">PI</span>
-            <div class="fund-title"><span class="en">Super Intelligence Rehabilitation Medicine: Dallas Clinical Translation, Combat-Injury Rehabilitation, and the Taiwan–U.S. Youth Academic Forum</span><span class="zh">超智能復健醫學：達拉斯臨床轉譯、戰傷復健與臺美青年學術論壇</span></div>
-            <div class="fund-meta"><span class="en">Youth Overseas Dream Fund, Youth Development Administration, Ministry of Education</span><span class="zh">教育部青年發展署青年海外圓夢計畫</span></div>
-            <div class="fund-amount">NT$8,304,900</div>
-          </div>
-        </li>
+      <!-- Healthy Taiwan / MOHW -->
+      <article class="funder" id="healthy-taiwan">
+        <div class="funder-head">
+          <a class="funder-name" href="https://htsprout.nhri.org.tw/v2/" target="_blank" rel="noopener noreferrer"><span class="en">Healthy Taiwan Deep Cultivation Plan</span><span class="zh">健康台灣深耕計畫</span></a>
+        </div>
+        <p class="funder-about en-block">In response to demographic change and rising care needs, and to support the sustainability of National Health Insurance, the government launched the Healthy Taiwan Deep Cultivation Plan (years 114–118 of the Republic of China calendar), with total funding of NT$48.9 billion. The plan spans optimizing clinical working conditions, diversifying talent development, smart and technology-enabled care, and socially responsible, sustainable medicine. Through graded care and vertical integration, workforce training and retention, and renewal of care environments, it aims to advance systemic reform from the ground up and strengthen Taiwan’s health system.</p>
+        <p class="funder-about zh-block">因應我國人口結構變遷與醫療照護需求增加，並促進健保永續，政府啟動「健康臺灣深耕計畫」（114–118年），總經費489億元，從優化醫療工作條件、多元人才培育、智慧科技醫療、社會責任醫療永續四大範疇，提出落實分級醫療與垂直整合、醫事人力人才培育留任、醫療環境再造等之創新規劃，期由下而上進行系統性改革，全面提升醫療環境體系，增進全民健康福祉。</p>
+        <div class="award">
+          <span class="award-role">Co-PI</span>
+          <div class="award-title"><span class="en">AI Musculoskeletal Ultrasound Sub-project</span><span class="zh">AI 肌肉骨骼超音波子計畫</span></div>
+          <div class="award-meta"><strong>2027–2029</strong> · NT$3,000,000 · <span class="en">Ministry of Health and Welfare</span><span class="zh">衛生福利部</span></div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2027</div>
-          <div>
-            <span class="fund-role">Co-PI</span>
-            <div class="fund-title"><span class="en">A multimodal predictive model for sarcopenia in older adults, combining ultrasound elastography, biomarkers, and electronic medical records</span><span class="zh">結合超音波彈性成像、生物標記與電子病歷之高齡肌少症多模態預測模式</span></div>
-            <div class="fund-meta"><span class="en">Tri-Service General Hospital Medical Research and Development Program</span><span class="zh">三軍總醫院醫學研究發展計畫</span></div>
-            <div class="fund-amount">NT$455,000</div>
-          </div>
-        </li>
+      <!-- NIH -->
+      <article class="funder" id="nih">
+        <div class="funder-head">
+          <a class="funder-name" href="https://www.nih.gov/about-nih" target="_blank" rel="noopener noreferrer"><span class="en">National Institutes of Health</span><span class="zh">美國國立衛生研究院</span></a>
+        </div>
+        <p class="funder-about en-block">The National Institutes of Health (NIH), a part of the U.S. Department of Health and Human Services, is the nation’s medical research agency—making important discoveries that improve health and save lives. NIH’s mission is to seek fundamental knowledge about the nature and behavior of living systems and the application of that knowledge to enhance health, lengthen life, and reduce illness and disability.</p>
+        <p class="funder-about zh-block">美國國立衛生研究院（NIH）隸屬美國衛生及公共服務部，是美國的醫學研究機構，透過重要發現改善健康並拯救生命。其使命為探求生命系統本質與行為的基礎知識，並應用該知識以增進健康、延長壽命、減少疾病與失能。</p>
+        <div class="award">
+          <span class="award-role">PI</span>
+          <div class="award-title"><span class="en">tDCS for Cerebral Palsy</span><span class="zh">經顱直流電刺激治療腦性麻痺</span></div>
+          <div class="award-meta"><strong>2016–2018</strong> · $100K · <span class="en">NIH TL1 Award</span><span class="zh">NIH TL1 獎助</span></div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2025–2027</div>
-          <div>
-            <span class="fund-role">PI</span>
-            <div class="fund-title"><span class="en">Novel Shoulder Muscle Quality Measures to Guide Just-in-time Perioperative Strategies of Reverse Shoulder Arthroplasty</span><span class="zh">肩部肌肉品質用於反向肩關節置換術術中策略</span></div>
-            <div class="fund-meta"><span class="en">Trauma Research &amp; Combat Casualty Care Collaborative</span><span class="zh">創傷研究與戰傷護理協作計畫</span></div>
-            <div class="fund-amount">$100K</div>
-          </div>
-        </li>
+      <!-- PVA -->
+      <article class="funder" id="pva">
+        <div class="funder-head">
+          <a class="funder-name" href="https://pva.org/about-us/" target="_blank" rel="noopener noreferrer"><span class="en">Paralyzed Veterans of America</span><span class="zh">美國癱瘓退伍軍人協會</span></a>
+        </div>
+        <p class="funder-about en-block">Paralyzed Veterans of America is the only nonprofit Veteran Service Organization dedicated solely to helping Veterans with spinal cord injuries and disorders (SCI/D), and diseases like MS and ALS. Its mission is to ensure that every Veteran of every age, every branch, and every conflict regains what they fought for: their freedom and independence.</p>
+        <p class="funder-about zh-block">美國癱瘓退伍軍人協會（Paralyzed Veterans of America）是唯一專注協助脊髓損傷與相關疾患（含多發性硬化症、肌萎縮側索硬化症）退伍軍人的非營利退伍軍人服務組織。其使命是確保各年齡、各軍種、各戰役的退伍軍人，都能重獲其曾奮戰守護的自由與獨立。</p>
+        <div class="award">
+          <span class="award-role">PI</span>
+          <div class="award-title"><span class="en">SWE Radiomics for SCI-Induced Heterotopic Ossification</span><span class="zh">剪力波彈性成像影像組學偵測脊髓損傷異位骨化</span></div>
+          <div class="award-meta"><strong>2024–2027</strong> · $200K · <span class="en">Listed on the TriMED site as PVA</span><span class="zh">TriMED 網站記載為 PVA</span></div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2025–2027</div>
-          <div>
-            <span class="fund-role">Co-PI</span>
-            <div class="fund-title"><span class="en">Impact of Sarcopenia on Adjacent Segment Disease after Lumbar Spine Fusion Surgery</span><span class="zh">肌少症對腰椎融合術後鄰近節段病變之影響</span></div>
-            <div class="fund-meta"><span class="en">University of Texas System and University Academic Alliance in Taiwan</span><span class="zh">德州大學系統與台灣大學學術聯盟</span></div>
-            <div class="fund-amount">$100K</div>
-          </div>
-        </li>
+      <!-- TRC4 -->
+      <article class="funder" id="trc4">
+        <div class="funder-head">
+          <a class="funder-name" href="https://trc4.utsystem.edu/about/" target="_blank" rel="noopener noreferrer"><span class="en">Trauma Research &amp; Combat Casualty Care Collaborative</span><span class="zh">創傷研究與戰傷護理協作計畫</span></a>
+        </div>
+        <p class="funder-about en-block">The Trauma Research and Combat Casualty Care Collaborative (TRC4) is an initiative of The University of Texas System. Its mission is to harness the power of the University of Texas System to transform trauma care both on the battlefield and in the civilian sector. Its vision is to fund transformative inter-institutional collaborative basic, clinical, and translational research that can be rapidly translated to improve trauma care throughout the state of Texas, and ultimately nationally and internationally.</p>
+        <p class="funder-about zh-block">創傷研究與戰傷護理協作計畫（TRC4）為德州大學系統之倡議。其使命是發揮德州大學系統的力量，轉化戰場與民間的創傷照護；願景是資助可快速轉譯的跨機構基礎、臨床與轉譯研究，以改善德州以至全國與國際的創傷照護。</p>
+        <div class="award">
+          <span class="award-role">PI</span>
+          <div class="award-title"><span class="en">Novel Shoulder Muscle Quality Measures to Guide Just-in-time Perioperative Strategies of Reverse Shoulder Arthroplasty</span><span class="zh">肩部肌肉品質用於反向肩關節置換術術中策略</span></div>
+          <div class="award-meta"><strong>2025–2027</strong> · $100K</div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2024–2027</div>
-          <div>
-            <span class="fund-role">PI</span>
-            <div class="fund-title"><span class="en">SWE Radiomics for SCI-Induced Heterotopic Ossification</span><span class="zh">剪力波彈性成像影像組學偵測脊髓損傷異位骨化</span></div>
-            <div class="fund-meta">PVA</div>
-            <div class="fund-amount">$200K</div>
-          </div>
-        </li>
+      <!-- TSGH -->
+      <article class="funder" id="tsgh">
+        <div class="funder-head">
+          <a class="funder-name" href="https://wwwv.tsgh.ndmutsgh.edu.tw/uniten/102559/32566" target="_blank" rel="noopener noreferrer"><span class="en">Tri-Service General Hospital</span><span class="zh">三軍總醫院</span></a>
+        </div>
+        <p class="funder-about en-block">Established in 1946 and reorganized as Tri-Service General Hospital in 1967, the hospital serves as a teaching hospital under the National Defense Medical Center. It provides clinical care, teaching, and research for military personnel, their families, and civilians, and is assessed as a medical center–level teaching hospital. Beyond routine care and defense medical education, it is also charged in wartime with mobilizing support and integrating control of health-care resources.</p>
+        <p class="funder-about zh-block">本院成立於民國35年，民國56年7月改組為「三軍總醫院」。編制上屬國防醫學院之教學醫院，負有臨床醫療、教學與研究之責，服務現役軍人、軍眷及一般民眾，為醫學中心級教學醫院。平時提供醫療服務與臨床教學實習，戰時並負有動員支援及整合管制醫療資源的任務。</p>
+        <div class="award">
+          <span class="award-role">Co-PI</span>
+          <div class="award-title"><span class="en">A multimodal predictive model for sarcopenia in older adults, combining ultrasound elastography, biomarkers, and electronic medical records</span><span class="zh">結合超音波彈性成像、生物標記與電子病歷之高齡肌少症多模態預測模式</span></div>
+          <div class="award-meta"><strong>2027</strong> · NT$455,000 · <span class="en">Medical Research and Development Program</span><span class="zh">醫學研究發展計畫</span></div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2016–2018</div>
-          <div>
-            <span class="fund-role">PI</span>
-            <div class="fund-title"><span class="en">tDCS for Cerebral Palsy</span><span class="zh">經顱直流電刺激治療腦性麻痺</span></div>
-            <div class="fund-meta"><span class="en">NIH TL1 Award</span><span class="zh">NIH TL1 獎助</span></div>
-            <div class="fund-amount">$100K</div>
-          </div>
-        </li>
+      <!-- UT System + UAAT -->
+      <article class="funder" id="ut-uaat">
+        <div class="funder-head">
+          <a class="funder-name" href="https://www.utsystem.edu/about" target="_blank" rel="noopener noreferrer"><span class="en">University of Texas System</span><span class="zh">德州大學系統</span></a>
+          <span class="funder-sep" aria-hidden="true">&amp;</span>
+          <a class="funder-name" href="https://uaat.ntu.edu.tw/English/cp_n_186342.html" target="_blank" rel="noopener noreferrer"><span class="en">University Academic Alliance in Taiwan</span><span class="zh">台灣大學學術聯盟</span></a>
+        </div>
+        <p class="funder-about en-block">For more than 140 years, The University of Texas System has improved lives through education, health care, and research. With an enrollment of more than 270,000 students across academic and health institutions and an operating budget of $36.6 billion, it is one of the largest public university systems in the nation. Creating a healthier Texas is a fundamental mission of UT institutions, and the System’s nearly $4.8 billion research enterprise ranks among the nation’s most innovative.</p>
+        <p class="funder-about zh-block">德州大學系統逾140年來透過教育、醫療與研究改善生活。系統涵蓋學術與醫學機構、註冊學生逾27萬人，營運預算約366億美元，為美國最大公立大學系統之一。打造更健康的德州是各校核心使命之一，其近48億美元的研究體系亦居全美創新前列。</p>
+        <p class="funder-about en-block">The Ministry of Education of Taiwan established the University Academic Alliance in Taiwan (UAAT) to integrate universities into an alliance and establish overseas hubs that foster talent circulation and exchange. Twelve universities with key research institutes form UAAT and collaborate worldwide across semiconductors, engineering, science, life sciences, agriculture, social science, humanities, and the arts, consolidating resources for research, curriculum development, and faculty exchange.</p>
+        <p class="funder-about zh-block">教育部成立「台灣大學學術聯盟」（UAAT），整合大學並建立海外據點，以促進人才循環與交流。聯盟由12所具重點研究機構之大學組成，與全球學研產業合作，涵蓋半導體、工程、科學、生命科學、農業、社會科學、人文藝術等領域，整合資源推動研究、課程發展與師資交流。</p>
+        <div class="award">
+          <span class="award-role">Co-PI</span>
+          <div class="award-title"><span class="en">Impact of Sarcopenia on Adjacent Segment Disease after Lumbar Spine Fusion Surgery</span><span class="zh">肌少症對腰椎融合術後鄰近節段病變之影響</span></div>
+          <div class="award-meta"><strong>2025–2027</strong> · $100K</div>
+        </div>
+      </article>
 
-        <li class="fund-item">
-          <div class="fund-years">2014–2016</div>
-          <div>
-            <span class="fund-role">PI</span>
-            <div class="fund-title"><span class="en">Freehand Ultrasound for Scapular Kinematics</span><span class="zh">徒手超音波評估肩胛骨運動學</span></div>
-            <div class="fund-meta">Craig H. Neilsen Foundation</div>
-            <div class="fund-amount">$150K</div>
-          </div>
-        </li>
-      </ul>
+      <!-- Youth Overseas Dream Fund -->
+      <article class="funder" id="yda">
+        <div class="funder-head">
+          <a class="funder-name" href="https://twpathfinder.yda.gov.tw/about" target="_blank" rel="noopener noreferrer"><span class="en">Youth Overseas Dream Fund</span><span class="zh">青年百億海外圓夢基金計畫</span></a>
+        </div>
+        <p class="funder-about en-block">The Youth Overseas Dream Fund, administered by the Youth Development Administration of Taiwan’s Ministry of Education, focuses on expanding international connections and exchange, enabling youth to drive innovation across industries, and supporting diverse creative action. It aims to help Taiwanese youth show creativity, vitality, and resilience on the world stage and raise their international competitiveness. The program serves youth ages 15 to 30 through the Dream Workshop track and the Overseas Soar track (including annual flagship projects).</p>
+        <p class="funder-about zh-block">教育部青年發展署「青年百億海外圓夢基金計畫」以期盼拓展國際鏈結交流、青年帶動百工百業創新成長、引領青年多元創意行動為推動重點，讓臺灣青年在國際舞臺上展現創造力、活力與韌性，提升國際競爭力。計畫對象為15至30歲青年，分為築夢工場組與海外翱翔組（含年度旗艦計畫）。</p>
+        <div class="award">
+          <span class="award-role">PI</span>
+          <div class="award-title"><span class="en">Super Intelligence Rehabilitation Medicine: Dallas Clinical Translation, Combat-Injury Rehabilitation, and the Taiwan–U.S. Youth Academic Forum</span><span class="zh">超智能復健醫學：達拉斯臨床轉譯、戰傷復健與臺美青年學術論壇</span></div>
+          <div class="award-meta"><strong><span class="en">Oct 17–Nov 4, 2027</span><span class="zh">2027年10月17日–11月4日</span></strong> · NT$8,304,900 · <span class="en">Youth Development Administration, Ministry of Education</span><span class="zh">教育部青年發展署</span></div>
+        </div>
+      </article>
 
       <section class="totals" aria-labelledby="totals-heading">
         <h2 id="totals-heading"><span class="en">Laboratory totals stated on the site</span><span class="zh">網站載明之實驗室合計</span></h2>

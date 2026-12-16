@@ -1,3 +1,4 @@
+/* groups3: People flattened — Alumni/Courses/Members are top-level */
 (function () {
   if (window.TriMEDSiteNav) return;
   window.TriMEDSiteNav = true;
